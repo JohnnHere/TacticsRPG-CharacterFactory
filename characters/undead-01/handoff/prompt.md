@@ -11,21 +11,27 @@ Job: Archer; papel: Distância. Afinidades sao contexto, sem bloqueio racial.
 Ficha completa: character.json anexado. Campos TBD sao lacunas/propostas, nunca fatos aprovados.
 
 - Proporcoes compactas taticas, maturidade, silhueta legivel no zoom do jogo.
-- Clusters intencionais, materiais distintos, luz coerente com a ancora observada, detalhe controlado.
+- Clusters intencionais, materiais distintos, luz coerente com a referencia vigente (OrcWarrior), detalhe controlado.
 - Raca, individuo, Job, cultura, faccao, equipamento e forma sao eixos independentes.
 - Sem espelhamento entre vistas; preservar mao dominante e assimetrias.
+- Conceitos e sprites corporais do personagem ficam sem armas; armas sao assets separados, exibidos somente quando equipados e invocados por uma acao (politica attack-only-v1).
 - Conceito e sprite nativo sao entregas diferentes. Reduzir conceito nao cria sprite pronto.
 - Camadas 2D precisam de canvas, registro e timeline identicos; sobrepor imagens arbitrarias nao produz roupa compativel.
 - Cores de pele, presas, cultura e ornamentacao racial ausentes nas fontes permanecem TBD/proposta.
 - Gera-se conceito, depois base nativa, depois vistas, depois animacoes por lotes revisados.
 
 
-Hero e referencia opcional de leitura e implementacao. Seu cabelo, armadura, arma e cores nao sao um uniforme do jogo.
+OrcWarrior (orc-v1) e a referencia vigente de qualidade pixel art e integracao; sua anatomia, pele verde e armadura pertencem a esse individuo/classe e nao sao uniforme universal.
 
-## Geracao na conversa
+## Autoria obrigatoria no Aseprite
 
-Se image_gen estiver disponivel, usar a ferramenta de imagem com estas referencias e salvar o resultado no workspace. Verificar a skill de imagem da sessao. Sem ferramenta, entregar instrucoes e registrar NOT_RUN; nao simular criacao com texto/SVG ou recoloracao do Hero.
-Nao acionar APIs pagas ou automatizar login em Google/ChatGPT. O pacote tambem pode ser usado manualmente em outra ferramenta disponivel ao criador.
+Decisao expressa do criador em 2026-10-22: TODA a producao de arte deve acontecer no Aseprite, incluindo conceitos, sprites, poses, animacoes e acabamento. A fonte .aseprite salva e o arquivo mestre; PNGs/folhas sao derivados. Autoria por scripts Lua executados no Aseprite e permitida, com codigo, procedencia e referencias registrados; declarar que e autoria programatica do agente, nao desenho manual nem geracao inteligente do editor.
+Nao usar image_gen ou outra geracao externa para produzir arte nova sem nova instrucao explicita do criador. Nao desenhar/reconstruir/recolorir pixels fora do Aseprite. Ferramentas externas podem organizar metadados, comparar hashes/pixels e montar previews sem alterar a arte. Legados aprovados preservam sua procedencia original.
+Usar processos batch ocultos enquanto o criador usa a maquina; nao disputar a GUI. Sem Aseprite disponivel, registrar NOT_RUN e o bloqueio real; nao substituir a ferramenta. Preservar gates e copiar referencias sem promover historicos rejeitados.
+
+## PADRAO FIXO OBRIGATORIO DE IDLE
+
+Todos os personagens novos e variantes devem seguir docs/IDLE_ART_STANDARD.md e config/idle-art-standard-v1.json (idle-balanced-v1): mesmas cinco fases, 400/450/500/450/400 ms, total 2200 ms; intensidade equivalente a 2 px na cabeca de humanoide 128x128. Nao criar ritmo/estilo individual por Job, roupa, personalidade ou raca. Ajustar somente encaixe anatomico/escala preservando o mesmo padrao. Excecao exige autorizacao explicita do criador registrada. Se um perfil/receita historica divergir, alinhar o contrato local antes de produzir o novo Idle, preservando historicos e gates; nao tratar o legado como excecao. Este padrao de movimento nao autoriza copiar a identidade visual do Infante.
 
 ## Entrega
 
@@ -62,7 +68,7 @@ Salvar candidatos PNG sem substituir refs aprovadas, registrar prompt/modelo qua
     "palette": [],
     "dominantHand": "TBD",
     "asymmetries": [],
-    "lighting": "Observar a ancora; direcao numerica nao canonizada."
+    "lighting": "Observar a referencia visual vigente (OrcWarrior); direcao numerica nao canonizada."
   },
   "outfit": {
     "id": "archer-candidate",
@@ -82,12 +88,12 @@ Salvar candidatos PNG sem substituir refs aprovadas, registrar prompt/modelo qua
       "Hit": 3,
       "Defeat": 5
     },
-    "note": "Baseline do piloto humanoide 1 tile; anatomias diferentes exigem perfil e revisao. Walk atual usa 3 quadros/tile."
+    "note": "Perfil legado de 97 slots. Novos pacotes seguem idle-balanced-v1 e factory-manifest.json como em OrcWarrior."
   },
   "references": [
     {
-      "path": "references/tacticsrpg/Docs/Art/References/character_style_anchor_v1.png",
-      "role": "global-style-anchor"
+      "path": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+      "role": "active-visual-reference"
     }
   ],
   "derivedFrom": null,
@@ -95,7 +101,7 @@ Salvar candidatos PNG sem substituir refs aprovadas, registrar prompt/modelo qua
     {
       "component": "rendering/reference contract",
       "category": "REUSE_DIRECT",
-      "evidence": "Docs/ART_DIRECTION.md + ancora",
+      "evidence": "Docs/ART_DIRECTION.md + OrcWarrior (orc-v1)",
       "adaptation": "Aplicar ao novo corpo; revisar em escala de jogo."
     },
     {
@@ -123,7 +129,7 @@ Salvar candidatos PNG sem substituir refs aprovadas, registrar prompt/modelo qua
     {
       "component": "Unity registration",
       "category": "REQUIRES_EXTENSION",
-      "evidence": "UnitVisuals fixa WarriorPilot.",
+      "evidence": "UnitVisuals resolve perfis explicitos (atualmente OrcWarrior); novos personagens exigem registro proprio.",
       "adaptation": "Registro multi-personagem externo a esta fabrica.",
       "validation": "NOT_RUN"
     }

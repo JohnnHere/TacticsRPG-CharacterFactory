@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pixel-here"
+version = "0.1.0"
+description = "Motor universal de Pixel Art (Agent-First, Pós-Processador Pixel-Perfect, Ponte Aseprite e Fábrica de Datasets para Fine-Tuning)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0.0",
+    "pillow>=10.4.0",
+    "typer>=0.12.5",
+    "rich>=13.9.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+bg = [
+    "rembg[cpu]>=2.0.60",
+    "onnxruntime>=1.20.0",
+]
+train = [
+    "diffusers>=0.32.0",
+    "transformers>=4.46.0",
+    "accelerate>=1.0.0",
+    "peft>=0.13.0",
+    "safetensors>=0.4.5",
+    "huggingface-hub>=0.26.0",
+]
+vlm = [
+    "transformers>=4.46.0",
+    "accelerate>=1.0.0",
+    "einops>=0.8.0",
+    "timm>=1.0.0",
+]
+mcp = [
+    "mcp>=1.2.0",
+]
+
+[project.scripts]
+pxh = "pixel_here.cli:main"
+pixel-here-mcp = "pixel_here.mcp_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pixel_here"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

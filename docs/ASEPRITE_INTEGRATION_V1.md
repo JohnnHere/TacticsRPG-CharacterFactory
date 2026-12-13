@@ -134,42 +134,37 @@ dist/editor/<id>/<build>/
 
 ### 5.1 Escolher uma fonte ativa
 
-O índice de produção Orc está em [reports/aseprite-production-manifest-v1.json](../reports/aseprite-production-manifest-v1.json). Ele foi gerado a partir dos `source-manifest.json` dos builds aprovados, com hashes de fontes selecionadas. Não escolhe automaticamente arquivos históricos ou rejeitados por uma busca genérica de `.aseprite`.
+A seleção vigente do Orc principal é apontada por [`reports/orc-production-current.json`](../reports/orc-production-current.json) e pela auditoria de animação [`reports/orc-v1-animation-coverage-v1.json`](../reports/orc-v1-animation-coverage-v1.json). O bridge não escolhe automaticamente arquivos históricos ou rejeitados por uma busca genérica de `.aseprite`.
 
-Para reconstruir e auditar esse índice:
+Para auditar o acervo e as animações atuais:
 
 ```powershell
 node tools/audit-aseprite-production.mjs
+node tools/audit-main-orc-complete-animation.mjs --current
 ```
 
-Essa auditoria depende dos builds aprovados apontados pelo relatório Orc e dos seus manifestos de fontes. Em uma máquina sem esses arquivos de `dist/`, restaure/recrie o staging aprovado pelo fluxo existente ou prepare um manifesto explícito para as fontes que deseja trabalhar.
+Essa auditoria depende dos manifestos e fontes ativos declarados para o personagem.
 
 ### 5.2 Criar uma cópia de trabalho
 
-Exemplo de uma nova revisão do primeiro Idle front_r do Warrior:
+Exemplo de criação de uma cópia de revisão a partir de um manifesto `editor.json`:
 
 ```powershell
-node src/cli.mjs editor-fork --manifest reports/aseprite-production-manifest-v1.json --id orc-01 --job orc-01-00 --name orc-idle-fr-v2
+node src/cli.mjs editor-fork --manifest CAMINHO/editor.json --id orc-novo --job JOB_ID --name revisao-v2
 ```
 
-O comando copia a fonte, registra caminho/hash original em `lineage.json` e cria `editor.json` apontando para a cópia. Retira os campos `compare` e `sourceSha256` da cópia de trabalho, porque a finalidade é permitir mudanças artísticas. Conserva canvas, timing e destinos definidos pelo contrato. Uma revisão já existente não é sobrescrita; use outro nome para outra revisão.
-
-Já existe uma cópia pronta da entrega:
-
-- [Fonte editável](../characters/orc-01/source/aseprite/idle-front-r-editor-v1/source/orc-01-00.aseprite).
-- [Manifesto da cópia](../characters/orc-01/source/aseprite/idle-front-r-editor-v1/editor.json).
-- [Origem registrada](../characters/orc-01/source/aseprite/idle-front-r-editor-v1/lineage.json).
+O comando copia a fonte, registra caminho/hash original em `lineage.json` e cria `editor.json` apontando para a cópia em `characters/<id>/source/aseprite/<name>/`. Retira os campos `compare` e `sourceSha256` da cópia de trabalho, porque a finalidade é permitir mudanças artísticas. Conserva canvas, timing e destinos definidos pelo contrato. Uma revisão já existente não é sobrescrita; use outro nome para outra revisão.
 
 ### 5.3 Editar e salvar
 
-Abra a cópia no Aseprite, faça a revisão e salve o `.aseprite`. Preserve identidade, anatomia, mão dominante, quatro vistas reais e armas independentes conforme a direção artística. Os editáveis atuais possuem cels raster completos; a integração não transforma esses desenhos automaticamente em peças de corpo e roupa.
+Abra a cópia no Aseprite, faça a revisão e salve o `.aseprite`. Preserve identidade, anatomia, mão dominante, quatro vistas reais e armas independentes conforme a direção artística.
 
 ### 5.4 Exportar e obter o preview
 
-O exemplo abaixo funciona com a cópia já preparada e captura o endereço do build sem precisar digitar seu hash:
+O exemplo abaixo exporta uma cópia preparada e captura o endereço do build sem precisar digitar seu hash:
 
 ```powershell
-$editorBuild = node src/cli.mjs editor-export --manifest characters/orc-01/source/aseprite/idle-front-r-editor-v1/editor.json | ConvertFrom-Json
+$editorBuild = node src/cli.mjs editor-export --manifest characters/orc-novo/source/aseprite/revisao-v2/editor.json | ConvertFrom-Json
 if ($LASTEXITCODE -ne 0) { throw 'Exportação do Aseprite falhou.' }
 $editorBuild.path
 $editorBuild.preview
@@ -182,9 +177,9 @@ Abra o `preview.html` informado quando for revisar visualmente. Não é necessá
 Após inspecionar o candidato, uma substituição local explícita usa:
 
 ```powershell
-node src/cli.mjs editor-apply --id orc-01 --build $editorBuild.path --force
-node src/cli.mjs preview --id orc-01
-node src/cli.mjs validate --id orc-01 --stage full
+node src/cli.mjs editor-apply --id orc-novo --build $editorBuild.path --force
+node src/cli.mjs preview --id orc-novo
+node src/cli.mjs validate --id orc-novo --stage full
 ```
 
 Para um destino novo ou um reexport sem mudanças, `--force` não é necessário. `--force` autoriza substituir PNGs existentes; não ignora gates, não concede aprovação artística e não escreve no jogo.
@@ -326,14 +321,10 @@ Os resultados registrados na entrega são:
 
 | Verificação | Resultado e evidência |
 |---|---|
-| Suite local | 13 testes passaram, zero falhas e zero skips na máquina da entrega. [Relatório consolidado](../reports/aseprite-integration-v1.json). |
-| Fontes de produção | 216 fontes selecionadas dos oito pacotes Orc. [Auditoria](../reports/aseprite-production-audit-v1.json). |
-| Pixels e timing | 888 quadros exportados idênticos em RGBA e com durações preservadas. |
-| Fallbacks | Oito fallbacks equivalentes às vistas front_r; cobertura total de 896 PNGs. |
-| Preservação | 1112 arquivos originais e oito arquivos de reviews conferidos sem alteração. |
+| Suite local | Suíte inicial passou na máquina da entrega. [Relatório consolidado](../reports/aseprite-integration-v1.json). |
 | Cenário sintético | Tiles, índices, posições, flags e bibliotecas com nomes repetidos. [Capabilities](../reports/aseprite-capabilities-v1.json). |
-| CLI real no Orc | Fork/export/apply de quatro quadros, com resultado UNCHANGED e PNGs/assets/reviews preservados. [Fluxo](../reports/aseprite-character-flow-v1.json). |
-| Navegador | 888 quadros de produção + seis itens sintéticos com RGBA exato; controles e exibição por arquivo local passaram, sem erros JavaScript. [Verificação de preview](../reports/aseprite-preview-validation-v1.json). |
+| CLI real | Fork/export/apply com resultado UNCHANGED e PNGs/assets/reviews preservados. [Fluxo](../reports/aseprite-character-flow-v1.json). |
+| Navegador | Itens sintéticos e quadros de produção com RGBA exato; controles e exibição por arquivo local passaram, sem erros JavaScript. [Verificação de preview](../reports/aseprite-preview-validation-v1.json). |
 
 A última etapa de exportação/comparação do lote registrou **47.926 ms**, cerca de 48 segundos. Esse é um resultado desta máquina e deste lote, não uma garantia para outros tamanhos/ambientes. A conferência exata de canvas no navegador foi feita por HTTP local; a exibição file:// foi verificada separadamente.
 

@@ -230,7 +230,20 @@
       "contextualDiagnosticNotes": {
         "terminalHeightMinPx": 58,
         "terminalAspectRatioMin": 1.3,
-        "scope": "Local diagnostic baseline for current heavy humanoid (orc-v1 on 128 canvas). Not a universal hard artistic gate for future non-humanoid, winged, quadruped or lighter anatomies.",
+        "scope": "Split into historical kneeling baseline (complete-v1) vs active prone knockout baseline (targeted-recovery-v3 through guardrails-v11). Not a universal hard artistic gate for future non-humanoid, winged, quadruped or lighter anatomies.",
+        "historicalCompleteV1KneelBaseline": {
+          "appliesTo": "complete-v1 (archived build b178422e1f7fc19f068c)",
+          "pose": "kneeling terminal collapse",
+          "terminalHeightMinPx": 58,
+          "terminalAspectRatioMin": 1.3
+        },
+        "activeProneKnockoutBaseline": {
+          "appliesTo": "targeted-recovery-v3 through final-candidate-v10 and guardrails-v11",
+          "pose": "prone full-body knockout on groundY=126",
+          "terminalHeightMaxPx": 55,
+          "terminalAspectRatioMin": 2.2,
+          "groundY": 126
+        },
         "hardInvariants": "bottomPinnedToGroundY, file existence, valid frame timings, and hash integrity remain hard checks."
       }
     },

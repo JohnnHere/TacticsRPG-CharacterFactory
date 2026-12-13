@@ -1,32 +1,47 @@
 {
   "schemaVersion": 1,
-  "createdAt": "2026-10-18T23:20:23.974Z",
+  "createdAt": "2026-11-23T05:16:07.799Z",
   "character": "characters/undead-01/character.json",
   "purpose": "concept",
   "state": "Idle",
+  "idleStandard": {
+    "id": "idle-balanced-v1",
+    "required": true,
+    "contract": "config/idle-art-standard-v1.json",
+    "document": "docs/IDLE_ART_STANDARD.md",
+    "playback": {
+      "keyPoses": 5,
+      "cycleMs": 2200,
+      "durationsMs": [
+        400,
+        450,
+        500,
+        450,
+        400
+      ],
+      "headExcursionAt128Px": 2
+    },
+    "exceptionPolicy": "Explicit creator authorization with reason, scope and evidence recorded; agent preference, Job, armor or personality do not grant an exception."
+  },
   "referenceRoot": "Caminhos relativos a raiz deste repositorio",
   "images": [
     {
-      "path": "references/tacticsrpg/Docs/Art/References/character_style_anchor_v1.png",
-      "role": "Linguagem visual global; nao copiar identidade, roupa ou paleta do Hero para outras racas."
-    },
-    {
-      "path": "references/tacticsrpg/Assets/Resources/Characters/WarriorPilot/warrior_pilot_mvp1_static_128.png",
-      "role": "Human Warrior Pilot representa Hero no sandbox; referencia de implementacao e leitura, nao protagonista definitivo nem padrao universal."
+      "path": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+      "role": "Referencia visual vigente (OrcWarrior / orc-v1): linguagem pixel art, qualidade de materiais e sombreamento, leitura tatica e politica attack-only-v1; nao copiar anatomia, pele verde ou armadura Orc para outras racas e Jobs."
     }
   ],
   "documents": [
     {
       "path": "references/tacticsrpg/Docs/ART_DIRECTION.md",
-      "sha256": "12eaced9f4bf2207bf9755f5b043a6291b5df8bddc5100646135ae700933af1c"
+      "sha256": "997e27e5305a1d14f8d3cfb40cd1928b6c8c8be075cf02750095a677dac09510"
     },
     {
       "path": "references/tacticsrpg/Docs/GameDesign/DESIGN_DECISIONS.md",
-      "sha256": "b77079f03847c047a8ef33b43abf14d7faa9bc5d371a01f5d1678418a590fa00"
+      "sha256": "8e9685ada2c1f7f5d88d89502df72fe15c869b71aa0c6c5d34ecc9b3ab51c70d"
     },
     {
       "path": "references/tacticsrpg/Docs/GameDesign/RACES.md",
-      "sha256": "1ff901a200bd175dabeaab8163e8d0cd23170590f8796f350c191a94605721ea"
+      "sha256": "79933cc273c07573f8aeef2b8ec666c839c4a17a290b90249e558c6b89f73ff6"
     },
     {
       "path": "references/tacticsrpg/Docs/GameDesign/JOB_CATALOG.md",
@@ -38,24 +53,44 @@
     },
     {
       "path": "references/tacticsrpg/Docs/Art/CHARACTER_PIPELINE.md",
-      "sha256": "eb8c55dad2a27c2c0cc6feb77c47c3b6e83285f95f376e3775cd97c54ba341f9"
+      "sha256": "3afd8154f985db6006dd674a9b97cce652d042b6053ea17001bb5c48c149f397"
     },
     {
       "path": "references/tacticsrpg/Docs/Art/Characters/CHARACTER_TEMPLATE.md",
-      "sha256": "36238ccea06681030440b086009af2920d6e9e65abc8b5dd5931503acc437022"
+      "sha256": "06b2aeddb8ea242d62645eb17405a00a49f81457bf74d2b312ef96ce4c7480f7"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/Art/Characters/ORC_WARRIOR_MVP.md",
+      "sha256": "faf58a5503981483126fac6ec1509858ddaf4eccd83ccf161abb643cf800b2e9"
     },
     {
       "path": "references/tacticsrpg/.agents/skills/character-art-design/SKILL.md",
-      "sha256": "03c663d8a520aa55f2f2d920a0ef34269a94f553e1b49398f8cb4cbb8fefc09a"
+      "sha256": "49cd0c30aa8842c3a72f14cc7a3fdd7096461d606a750d04f9382af328239e7c"
     },
     {
       "path": "references/tacticsrpg/.agents/skills/character-art-design/references/design-and-reuse.md",
-      "sha256": "a9ded3aa9e2b27fb05582f12e8b617571a955dc130a01ba8257f1e161b851f5d"
+      "sha256": "c125d4ab9b990e53cc0cb20c35794d2d08efa74e8c83a4b1bb84dfcef2257514"
     },
     {
       "path": "references/tacticsrpg/.agents/skills/character-art-design/references/production.md",
-      "sha256": "3d4d433352141826819762ac88bbd0b203a9bbfb91690cbba145400f5ab3fdd0"
+      "sha256": "e69d145b8c5187ba8b940d56774b82df4de8c03d5d23910f9eb718c3011824dc"
+    },
+    {
+      "path": "docs/IDLE_ART_STANDARD.md",
+      "sha256": "329f4f324ae1da82a8a0d7cbcb4fff0f49df8e4665c9db9b36022ca272fb4224"
+    },
+    {
+      "path": "config/idle-art-standard-v1.json",
+      "sha256": "1391cae6fb3508bd8719bebfb4cade2acafc881d69255df7b763ae7c1315aaed"
+    },
+    {
+      "path": "docs/WEAPON_ART_STANDARD.md",
+      "sha256": "7cf6e106471d7b39901e56c37e350fccd9700430fd8c47cd3db60d55e1fe5974"
+    },
+    {
+      "path": "docs/MAIN_ORC_ONE_HANDED_RESCUE.md",
+      "sha256": "c283b0fbd45269d6acfd4c37c673b3f84c1b247758d9bd2feae326fae426a6fd"
     }
   ],
-  "specSha256": "4137f11e7372461e923c9f75e98274c2f1f2333000fad2b26505498f5ba6a786"
+  "specSha256": "fac2957e8754be1e657d3ed871c651c3217c1c493b1f36ee361943c3bce4b526"
 }

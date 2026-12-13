@@ -1,21 +1,23 @@
-# Preparar integracao Unity
+# Preparar integração Unity (Factory → Quarentena → Game)
 
-Export e uma entrega de staging para revisao. O comando nao altera cenas, sprites, metas ou codigo no TacticsRPG. Requisitos tecnicos so cobrem o perfil piloto compativel: 128x128, PPU100, Walk6 e os estados Idle/Walk/Attack/Hit/Defeat. Outros perfis podem ser especificados/validados; export bloqueia os que exigem extensao arquitetural.
+Para o [playtest do OrcBrawler desarmado nos dois times](ORC_BRAWLER_PLAYTEST.md), use o importador dedicado e o estágio de quarentena com destino fixo. A autorização cobre somente o teste. A promoção da V3 está bloqueada.
 
-O pacote dist/<id>/<build>/ contem Assets/Resources/Characters/<id>/ com os PNGs e factory-manifest.json, mais Assets/Editor/CharacterFactoryImporter.cs. O importador opcional ajusta PNGs de pastas que possuem esse manifesto: Sprite/Single, PPU100, Point, alfa, sem mipmaps e compressao Uncompressed. Unity gera metas/GUIDs novos em arquivos novos e preserva metas existentes. O pacote nunca copia metas do Hero para evitar GUIDs duplicados.
+`export` entrega um pacote imutável de staging em `dist/<id>/<build>/` com `factory-manifest.json`, `hashes.json`, `unity-handoff-contract.json` (`packageTreeSha256`), `guardrails-report.json` (`0 FAIL` obrigatório em modo estrito) e `Assets/Editor/CharacterFactoryImporter.cs`. Nenhum comando da fábrica escreve diretamente em `../TacticsRPG/Assets/Resources/`.
 
-O importador nao foi compilado/executado no Editor nesta entrega. Verificar API/compilacao, configuracoes de plataforma e import real na versao do jogo quando houver integracao autorizada. Guardar o .meta junto de cada asset depois da primeira importacao. Nao apagar metas existentes nem permitir GUIDs duplicados. Sobrescrever arte aprovada exige tarefa explicita de migracao/rollback.
+## 1. Entrada obrigatória por Quarentena
 
-## Registro runtime pendente
+1. Copiar o build verificado para a quarentena do Unity com:
+   ```powershell
+   node src/cli.mjs stage-quarantine --build dist/<id>/<build> --target "../TacticsRPG/Assets/Art/Quarantine/<RuntimeId>"
+   ```
+   O comando valida 100% dos hashes do build (falha se qualquer arquivo foi adulterado), proíbe `.meta` clonado e verifica o `packageTreeSha256` após a cópia.
+2. No Unity (`../TacticsRPG`):
+   - `CharacterFactoryTexturePostprocessor` aplica automaticamente `FullRect`, `Point`, `Uncompressed`, `PPU 100` e Custom Pivot por dimensão (`128×128 → 2/128`, `256×256 → 66/256`, `96×96 → 0.5`) também em `Assets/Art/Quarantine/<RuntimeId>/`.
+   - Executar o menu **`Tactics/Inspecionar Quarentena (PlayMode Isolado)`** (`QuarantinePreviewHarness.cs`) para inspecionar fora de `Assets/Resources/` com câmera real (`TacticsCamera`, `Q`/`E`, MSAA desligado), pós-processamento (`SampleSceneProfile.asset`, `Bloom 1.25`), os 4 pisos de `Proving Grounds`, escala e velocidade `1×`, corpo sem arma e transição `128↔256`.
 
-UnitVisuals no snapshot usa Characters/WarriorPilot e predicado Hero/time0/IsKey. Precisa de um registro characterVisualId -> pasta/escala/fallback e associacao da unidade ao perfil visual. A fabrica nao implementa esse registro no jogo. UnitView ja suporta billboard, quatro vistas e animacoes do piloto, com ressalvas historicas documentadas. Um unico SpriteRenderer recebe cada PNG composto.
+## 2. Promoção para `Assets/Resources/` e Registro no Runtime
 
-Troca dinamica de roupa pode usar pacotes completos por variante registrados separadamente. Roupas/armas como SpriteRenderers independentes exigem outra extensao de rendering, oclusao e sincronizacao. Novo Job no catalogo de design nao implementa gameplay nem animacao nova.
-
-Diretriz visual aprovada para novos personagens: os sprites de corpo sao weaponless; assets de arma ficam separados e so aparecem quando a unidade tem a arma equipada e uma acao a invoca. A excecao historica e o Human Warrior Pilot. O `UnitView` atual desenha um unico sprite composto e nao suporta esse comportamento; serao necessarios overlay, ponto de encaixe, ordem de oclusao e sincronizacao com a animacao/acao. A documentacao nao declara essa extensao implementada.
-
-## Revisao em jogo
-
-O contrato complementar de integracao e [EQUIPMENT_AND_ACTIONS.md](EQUIPMENT_AND_ACTIONS.md). A auditoria de2026-10-19 verificou tambem Core/Unit.cs, Combat.cs, BattleSave.cs e BattleFeedback.cs reais do jogo: WeaponKind so tem Sword/Axe/Bow e nenhum estado desarmado; o valor0/default representa Sword. Implementacao futura precisa de representacao explicita sem arma, regras Core e migracao preservando IDs/saves, selecao visual por acao/equipamento, renderer de partes e relogio/eventos. O modulo local src/action-contract.mjs e validacao offline da fabrica, nao uma alteracao de runtime. Suplementos actions/ nao entram no export legado. Nenhuma integracao Unity foi realizada.
-
-Depois de integracao autorizada: compilar; verificar Resources.Load, quatro vistas e Q/E, zooms, chao/desniveis, Idle/Walk multi-tile e contatos, Attack/Hit/Defeat, falhas de vista, cores/sombra, undo e snapshots conforme politica atual (sem save livre F5/F9). Registrar NOT_RUN para o que nao foi exercitado. Gate 3 e decisao visual explicita do criador com evidencia. Nenhum teste de arquivos substitui PlayMode.
+- **Gate de promoção (`CharacterPromotionGate.cs`):** qualquer novo pacote em `Assets/Resources/` exige registro externo em `../TacticsRPG/Assets/Art/Quarantine/promoted-packages.json` com `packageTreeSha256`/`manifestSha256`/`hashes.json` válidos, decisão humana **6/6 (`CREATOR_APPROVED`)** vinculada ao build e **Gate 3 PlayMode (`CREATOR_APPROVED`)** vinculado ao mesmo build. Cópias diretas sob qualquer nome em `Assets/Resources/`, pacotes alterados após aceite, aprovações obsoletas e candidatos rejeitados (Nível 3) são bloqueados pela auditoria.
+- **Âncora congelada (`OrcWarrior` / `orc-v1.guardrails-v11`):** preservada em `Assets/Resources/Characters/OrcWarrior/` por hash (`packageTreeSha256 = e2a4a55cc2bf00e21369f2988c5b5bd5203d886fb6dd83d25e4c3e27861c426e`, `292` arquivos). Aprovação de referência de estilo (`CREATOR_APPROVED`) fica registrada separadamente do Gate 3 PlayMode (`PENDING_CREATOR`).
+- **Seleção em `UnitVisuals.cs`:** preserva integralmente o fallback legado do `OrcWarrior` para `RaceId == "orc"` sem override e suporta IDs visuais explícitos (`VisualProfileDefinition`, `SetVisualProfileId`, `RegisterCharacterIdVisualProfile`, `RegisterVisualProfile`) inteiramente na `Presentation`, distinguindo indivíduos da mesma raça sem alterar `Core`.
+- **Validação pós-promoção:** compilar com `0` erros/warnings, rodar EditMode (`VisualGuardrailsAuditTests`, `OrcWarriorIntegrationTests`, suíte completa) e PlayMode (`OrcWarriorPlayModeTests`).

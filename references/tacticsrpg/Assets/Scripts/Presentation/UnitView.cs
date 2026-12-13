@@ -7,10 +7,9 @@ namespace TacticsRPG.Presentation
 {
     /// <summary>
     /// Boneco genérico (cápsula com "nariz" indicando a frente) que reflete uma <see cref="Core.Unit"/>.
-    /// MVP 2: um sprite opcional (ex.: Human Warrior Pilot) substitui visualmente a cápsula —
-    /// billboard de câmera em filho próprio; a vista do sprite é o indicador de direção em jogo.
-    /// MVP 3D: nas unidades com sprite o cubo branco "Front" fica com o renderer desligado
-    /// (o facing tático continua no Core e no debug F3); cápsulas mantêm o indicador como antes.
+    /// Unidades com perfil visual (ex.: <c>OrcWarrior</c>) substituem a cápsula por um billboard de
+    /// câmera em filho próprio; a vista do sprite é o indicador de direção em jogo e o cubo branco
+    /// "Front" fica com o renderer desligado (facing tático continua no Core e no debug F3).
     /// </summary>
     public sealed class UnitView : MonoBehaviour
     {
@@ -32,14 +31,18 @@ namespace TacticsRPG.Presentation
         Sprite[] _directions;
         Sprite _fallbackSprite;
         Sprite[][] _idleByDirection;
+        int[][] _idleDurationsByDirection;
         Sprite[][] _walkByDirection;
         float _scale = 1f;
+        bool _groundPivot;
+        bool _halfCycleWalkSteps;
         int _dirIndex = -1;
         float _idleTime;
         bool _moving;
         int _stepIndex;
         float _stepT;
         Sprite[][] _overrideByDirection;   // MVP 4: clipe transitório de combate (Attack/Hit/Defeat)
+        int[][] _overrideDurationsByDirection;
         float _overrideTime;
         float _overrideSecondsPerFrame = 0.1f;
         bool _overrideEnds;                // true = one-shot (expira); false = Defeat (trava até sumir)
@@ -49,8 +52,8 @@ namespace TacticsRPG.Presentation
         public const float HitSecondsPerFrame = 0.08f;
         public const float DefeatSecondsPerFrame = 0.12f;
 
-        // MVP 3 (HUMAN_WARRIOR_ANIMATIONS.md §4): Idle de 4 quadros a 0,24 s (ciclo ~0,96 s @1×);
-        // Walk de 6 quadros, 3 por passo (ciclo = 2 passos = 0,44 s @1×).
+        // Fallbacks padrão quando o perfil não fornece durações por quadro via manifesto
+        // (`Docs/Art/CHARACTER_PIPELINE.md`): Idle 0,24 s/quadro, Walk 3 quadros/passo.
         const float IdleSecondsPerFrame = 0.24f;
         const int WalkFramesPerStep = 3;
 
@@ -70,13 +73,13 @@ namespace TacticsRPG.Presentation
 
             var body = GameObject.CreatePrimitive(PrimitiveType.Capsule);
             body.name = "Body";
-            Destroy(body.GetComponent<Collider>());
+            DestroyComponentSafe(body.GetComponent<Collider>());
             body.transform.SetParent(go.transform, false);
             body.transform.localScale = new Vector3(0.6f, BodyHalfHeight, 0.6f);
 
             var nose = GameObject.CreatePrimitive(PrimitiveType.Cube);
             nose.name = "Front";
-            Destroy(nose.GetComponent<Collider>());
+            DestroyComponentSafe(nose.GetComponent<Collider>());
             nose.transform.SetParent(body.transform, false);
             nose.transform.localPosition = new Vector3(0f, 0.3f, 0.6f);
             nose.transform.localScale = new Vector3(0.4f, 0.4f, 0.4f);
@@ -140,14 +143,38 @@ namespace TacticsRPG.Presentation
         }
 
         /// <summary>
+        /// Perfis com Custom Pivot cravado na linha dos pés (ex.: <c>OrcWarrior</c>: 128×128 em
+        /// <c>y = 2/128</c> e 256×256 em <c>y = 66/256</c>) ancoram <c>_spriteHolder</c> diretamente em
+        /// <c>(0, -BodyHalfHeight, 0)</c>, eliminando qualquer pulo vertical quando a lâmina desce abaixo
+        /// da linha dos pés nos ataques <c>256×256</c>. Perfis sem pivô de chão mantêm <c>false</c>.
+        /// </summary>
+        public void UseGroundPivot(bool groundPivot)
+        {
+            _groundPivot = groundPivot;
+            if (_sprite != null && _sprite.sprite != null)
+                UpdateSpritePosition(_sprite.sprite);
+        }
+
+        /// <summary>
+        /// Quando ativo (ex.: <c>OrcWarrior</c> com 16 quadros nas vistas <c>front_*</c> e 8 nas <c>back_*</c>),
+        /// usa <c>framesPerStep = framesForDir.Length / 2</c> por vista para sincronizar os 2 passos do ciclo
+        /// com <see cref="MoveAlong"/>. Quando falso, preserva <see cref="WalkFramesPerStep"/> fixo (3).
+        /// </summary>
+        public void UseHalfCycleWalkSteps(bool enabled)
+        {
+            _halfCycleWalkSteps = enabled;
+        }
+
+        /// <summary>
         /// MVP 3A: quadros de Idle por índice de direção (entradas null → estático do MVP 2).
         /// Toca em loop enquanto a unidade está parada; o clock não reinicia ao trocar de vista.
-        /// Requer UseSprite já chamado. Estrutura tolera o Walk futuro (estado por clipe).
+        /// Aceita durações por quadro (<paramref name="durationsMsByDirection"/>) ou usa <see cref="IdleSecondsPerFrame"/>.
         /// </summary>
-        public void UseIdleFrames(Sprite[][] idleByDirection)
+        public void UseIdleFrames(Sprite[][] idleByDirection, int[][] durationsMsByDirection = null)
         {
             if (_spriteHolder == null) return;
             _idleByDirection = idleByDirection;
+            _idleDurationsByDirection = durationsMsByDirection;
         }
 
         /// <summary>
@@ -163,30 +190,49 @@ namespace TacticsRPG.Presentation
         /// <summary>
         /// MVP 4: clipe de combate de UM shot (Attack no atacante; Hit no alvo quando o golpe
         /// acerta). Toca uma vez com o clock da velocidade de animação e devolve para
-        /// Idle/Walk/estático; a vista do quadro segue o DirectionIndex (giro de câmera ok).
-        /// Tabela null ou sem quadros = ignora (cápsulas e vistas sem arte não são afetadas).
+        /// Idle/Walk/estático; aceita durações variáveis em ms por quadro/direção ou fallback uniforme.
         /// </summary>
-        public void PlayOneShot(Sprite[][] byDirection, float secondsPerFrame)
+        public void PlayOneShot(Sprite[][] byDirection, float secondsPerFrame, int[][] durationsMsByDirection = null)
         {
             if (_spriteHolder == null || byDirection == null) return;
             _overrideByDirection = byDirection;
+            _overrideDurationsByDirection = durationsMsByDirection;
             _overrideSecondsPerFrame = Mathf.Max(0.01f, secondsPerFrame);
             _overrideTime = 0f;
             _overrideEnds = true;
         }
 
         /// <summary>
-        /// MVP 4: clipe de Defeat — como PlayOneShot, mas SEM expirar: trava o visual no clipe
-        /// até a view ser destruída (Idle/Walk/estático não retomam). Não altera o resultado do
-        /// gameplay; apenas dá tempo para a animação terminar antes do desaparecimento.
+        /// MVP 4: clipe de Defeat — como PlayOneShot, mas SEM expirar: trava o visual no último
+        /// quadro do clipe até a view ser destruída (Idle/Walk/estático não retomam).
         /// </summary>
-        public void PlayDefeat(Sprite[][] byDirection, float secondsPerFrame)
+        public void PlayDefeat(Sprite[][] byDirection, float secondsPerFrame, int[][] durationsMsByDirection = null)
         {
             if (_spriteHolder == null || byDirection == null) return;
             _overrideByDirection = byDirection;
+            _overrideDurationsByDirection = durationsMsByDirection;
             _overrideSecondsPerFrame = Mathf.Max(0.01f, secondsPerFrame);
             _overrideTime = 0f;
             _overrideEnds = false;
+        }
+
+        /// <summary>
+        /// Tempo restante (já escalado por <see cref="GameSettings.AnimationSpeed"/>) para o clipe de
+        /// Defeat concluir antes do início do <see cref="Vanish"/>; zero quando não está em Defeat.
+        /// </summary>
+        public float RemainingDefeatSeconds
+        {
+            get
+            {
+                if (_spriteHolder == null || _overrideByDirection == null || _overrideEnds) return 0f;
+                int idx = _dirIndex >= 0 && _dirIndex < 4 ? _dirIndex : UnitVisuals.FrontRight;
+                Sprite[] clip = _overrideByDirection[idx];
+                if (clip == null) return 0f;
+                float total = ClipDurationSeconds(clip.Length, _overrideDurationsByDirection?[idx], _overrideSecondsPerFrame);
+                float remaining = total - _overrideTime;
+                if (remaining <= 0f) return 0f;
+                return remaining / Mathf.Max(0.01f, GameSettings.AnimationSpeed);
+            }
         }
 
         /// <summary>
@@ -195,6 +241,67 @@ namespace TacticsRPG.Presentation
         /// </summary>
         public static int IdleFrameIndex(float elapsedSeconds, int frameCount, float secondsPerFrame) =>
             frameCount <= 0 ? 0 : Mathf.FloorToInt(elapsedSeconds / Mathf.Max(0.001f, secondsPerFrame)) % frameCount;
+
+        /// <summary>
+        /// Duração total de um clipe em segundos a partir do array <paramref name="durationsMs"/> ou
+        /// do fallback uniforme <paramref name="fallbackSecondsPerFrame"/>. Pura e testável.
+        /// </summary>
+        public static float ClipDurationSeconds(int frameCount, IReadOnlyList<int> durationsMs, float fallbackSecondsPerFrame)
+        {
+            if (frameCount <= 0) return 0f;
+            if (durationsMs == null || durationsMs.Count == 0)
+                return frameCount * Mathf.Max(0.001f, fallbackSecondsPerFrame);
+
+            float fallbackMs = Mathf.Max(1f, fallbackSecondsPerFrame * 1000f);
+            float totalMs = 0f;
+            for (int i = 0; i < frameCount; i++)
+                totalMs += i < durationsMs.Count ? Mathf.Max(1, durationsMs[i]) : fallbackMs;
+            return totalMs * 0.001f;
+        }
+
+        /// <summary>
+        /// Índice de quadro para clipes com durações variáveis em ms (<c>factory-manifest.json</c>) ou
+        /// fallback uniforme em segundos. Quando <paramref name="loop"/> é <c>false</c> (ex.: Attack, Hit,
+        /// Defeat), trava no último quadro (<c>frameCount - 1</c>) ao atingir o tempo total.
+        /// </summary>
+        public static int TimedFrameIndex(float elapsedSeconds, int frameCount, IReadOnlyList<int> durationsMs,
+            float fallbackSecondsPerFrame, bool loop)
+        {
+            if (frameCount <= 0) return 0;
+            if (durationsMs == null || durationsMs.Count == 0)
+            {
+                if (loop) return IdleFrameIndex(elapsedSeconds, frameCount, fallbackSecondsPerFrame);
+                int raw = Mathf.FloorToInt(Mathf.Max(0f, elapsedSeconds) / Mathf.Max(0.001f, fallbackSecondsPerFrame));
+                return Mathf.Clamp(raw, 0, frameCount - 1);
+            }
+
+            float fallbackMs = Mathf.Max(1f, fallbackSecondsPerFrame * 1000f);
+            float totalMs = 0f;
+            for (int i = 0; i < frameCount; i++)
+                totalMs += i < durationsMs.Count ? Mathf.Max(1, durationsMs[i]) : fallbackMs;
+            if (totalMs <= 0f) return 0;
+
+            float elapsedMs = Mathf.Max(0f, elapsedSeconds) * 1000f;
+            if (!loop && elapsedMs >= totalMs) return frameCount - 1;
+
+            float cursorMs = loop ? elapsedMs % totalMs : elapsedMs;
+            float accMs = 0f;
+            for (int i = 0; i < frameCount - 1; i++)
+            {
+                accMs += i < durationsMs.Count ? Mathf.Max(1, durationsMs[i]) : fallbackMs;
+                if (cursorMs < accMs) return i;
+            }
+
+            return frameCount - 1;
+        }
+
+        /// <summary>
+        /// Quantidade de quadros por passo do Walk: <c>frameCount / 2</c> em perfis de meio-ciclo por passo
+        /// (<c>OrcWarrior</c>: 8 nas vistas frontais de 16q, 4 nas vistas traseiras de 8q), ou
+        /// <see cref="WalkFramesPerStep"/> fixo (3) nos perfis legados sem meio-ciclo.
+        /// </summary>
+        public static int WalkFramesPerStepFor(int frameCount, bool halfCyclePerStep) =>
+            halfCyclePerStep ? Mathf.Max(1, frameCount / 2) : WalkFramesPerStep;
 
         /// <summary>
         /// MVP 3B: quadro de Walk a partir do passo CUMULATIVO do caminho e do `t` normalizado
@@ -211,27 +318,31 @@ namespace TacticsRPG.Presentation
             return Mathf.Abs(stepIndex * framesPerStep + inStep) % frameCount;
         }
 
-        // Aplica o sprite (e reposiciona os pés — cada vista tem bounds próprios) só quando muda.
+        // Aplica o sprite (e reposiciona os pés — cada vista tem bounds próprios ou pivô no chão) só quando muda.
         void ApplySprite(Sprite sprite)
         {
             if (sprite == null || _sprite.sprite == sprite) return;
             _sprite.sprite = sprite;
-            _spriteHolder.localPosition = new Vector3(0f, -BodyHalfHeight - sprite.bounds.min.y * _scale, 0f);
+            UpdateSpritePosition(sprite);
+        }
+
+        void UpdateSpritePosition(Sprite sprite)
+        {
+            float yOffset = _groundPivot ? 0f : -sprite.bounds.min.y * _scale;
+            _spriteHolder.localPosition = new Vector3(0f, -BodyHalfHeight + yOffset, 0f);
         }
 
         /// <summary>
         /// MVP 2: índice da vista direcional (rótulos de TELA) a partir dos yaws em graus da
-        /// unidade (raiz, definida pelo Core Facing) e da câmera. Vista mais próxima da direção
-        /// aparente em tela: setores de 90° centrados nas diagonais (45°+90k), limites nos
-        /// cardinais (0/90/180/270) — nos estados de repouso (câmera quantizada) d é exatamente
-        /// diagonal e o resultado é inteiro exato; durante o giro da câmera (ou numa futura
-        /// câmera livre) escolhe a vista vizinha mais próxima em vez de saltar 90°. O arredondamento
-        /// bancário do RoundToInt é inofensivo aqui: casos .5 caem só nos cardinais, onde ambos
-        /// os vizinhos são equidistantes. Tabela das 16 combinações congelada em DirectionMappingTests
-        /// e em `HUMAN_WARRIOR_DIRECTIONS.md` §2.
+        /// unidade (raiz, definida pelo Core Facing) e da câmera. Quatro setores simétricos de 90°
+        /// centrados nas diagonais de repouso (45°+90k): (0°,90°] → 1 (back_r), (90°,180°] → 2 (front_r),
+        /// (180°,270°] → 3 (front_l) e (270°,360°]/0° → 0 (back_l). Diferente de RoundToInt (que aplicava
+        /// arredondamento bancário assimétrico nos empates cardinais), CeilToInt mantém simetria rotacional
+        /// exata de 90° por vista tanto em repouso quanto em câmera girando/livre. Tabela congelada em
+        /// DirectionMappingTests e em `Docs/Art/CHARACTER_PIPELINE.md` §5.
         /// </summary>
         public static int DirectionIndex(float unitYaw, float cameraYaw) =>
-            Mathf.RoundToInt((Mathf.Repeat(unitYaw - cameraYaw, 360f) + 45f) / 90f) & 3;
+            Mathf.CeilToInt(Mathf.Repeat(unitYaw - cameraYaw, 360f) / 90f) & 3;
 
         // Sombra de contato simples (disco transparente): ancora a leitura do sprite no tile.
         // Fica no chão mesmo durante o hop (segue o tile mais próximo) e encolhe junto no Vanish.
@@ -239,7 +350,7 @@ namespace TacticsRPG.Presentation
         {
             var disc = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             disc.name = "Shadow";
-            Destroy(disc.GetComponent<Collider>());
+            DestroyComponentSafe(disc.GetComponent<Collider>());
 
             _shadowMaterial ??= CreateShadowMaterial();
             Renderer r = disc.GetComponent<Renderer>();
@@ -304,13 +415,22 @@ namespace TacticsRPG.Presentation
                     if (clip == null)
                     {
                         _overrideByDirection = null;
+                        _overrideDurationsByDirection = null;
                     }
                     else
                     {
+                        int[] durationsMs = _overrideDurationsByDirection?[idx];
+                        float totalSeconds = ClipDurationSeconds(clip.Length, durationsMs, _overrideSecondsPerFrame);
                         _overrideTime += Time.deltaTime * GameSettings.AnimationSpeed;
-                        ApplySprite(clip[IdleFrameIndex(_overrideTime, clip.Length, _overrideSecondsPerFrame)]);
-                        if (_overrideEnds && _overrideTime >= clip.Length * _overrideSecondsPerFrame)
-                            _overrideByDirection = null; // terminou → Idle/Walk/estático retomam
+                        if (_overrideEnds && _overrideTime >= totalSeconds)
+                        {
+                            _overrideByDirection = null; // terminou → Idle/Walk/estático retomam neste quadro
+                            _overrideDurationsByDirection = null;
+                        }
+                        else
+                        {
+                            ApplySprite(clip[TimedFrameIndex(_overrideTime, clip.Length, durationsMs, _overrideSecondsPerFrame, loop: false)]);
+                        }
                     }
                 }
 
@@ -320,9 +440,14 @@ namespace TacticsRPG.Presentation
                     {
                         Sprite[] walk = _walkByDirection?[idx];
                         if (walk != null)
-                            ApplySprite(walk[WalkFrameIndex(_stepIndex, _stepT, WalkFramesPerStep, walk.Length)]);
+                        {
+                            int framesPerStep = WalkFramesPerStepFor(walk.Length, _halfCycleWalkSteps);
+                            ApplySprite(walk[WalkFrameIndex(_stepIndex, _stepT, framesPerStep, walk.Length)]);
+                        }
                         else
+                        {
                             ApplySprite(_directions[idx] ?? _fallbackSprite);
+                        }
                     }
                     else
                     {
@@ -330,7 +455,8 @@ namespace TacticsRPG.Presentation
                         if (idle != null)
                         {
                             _idleTime += Time.deltaTime * GameSettings.AnimationSpeed;
-                            ApplySprite(idle[IdleFrameIndex(_idleTime, idle.Length, IdleSecondsPerFrame)]);
+                            int[] idleDurationsMs = _idleDurationsByDirection?[idx];
+                            ApplySprite(idle[TimedFrameIndex(_idleTime, idle.Length, idleDurationsMs, IdleSecondsPerFrame, loop: true)]);
                         }
                         else
                         {
@@ -444,5 +570,12 @@ namespace TacticsRPG.Presentation
 
         static Vector3 StandPoint(BattleMap map, GridPos pos) =>
             MapView.TileTop(map, pos) + Vector3.up * BodyHalfHeight;
+
+        static void DestroyComponentSafe(Object component)
+        {
+            if (component == null) return;
+            if (Application.isPlaying) Destroy(component);
+            else DestroyImmediate(component);
+        }
     }
 }

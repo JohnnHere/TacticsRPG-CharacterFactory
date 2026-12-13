@@ -8,7 +8,7 @@ namespace TacticsRPG.Tests
     /// front_r=2, front_l=3) para as 16 combinações de facing de mundo (0/90/180/270) ×
     /// yaw da câmera (45/135/225/315). Derivado de: sen(d)>0 → direita da tela;
     /// −cos(d)>0 → frente (para a câmera), com d = (θu − θc) mod 360 — ver
-    /// `Docs/Art/Characters/HUMAN_WARRIOR_DIRECTIONS.md` §2. Sem Unity rendering: só a
+    /// `Docs/Art/CHARACTER_PIPELINE.md` §5. Sem Unity rendering: só a
     /// função pura `UnitView.DirectionIndex`.
     /// </summary>
     [TestFixture]

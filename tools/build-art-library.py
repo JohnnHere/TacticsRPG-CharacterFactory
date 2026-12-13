@@ -79,44 +79,37 @@ def render(cards,page,title):
     nav=''.join(f'<a href="#{c["id"]}">{esc(c["title"])}</a>' for c in cards)
     payload=json.dumps(data,ensure_ascii=False).replace('<','\\u003c')
     comparison_links=''.join('<a href="'+esc(url(c['path']))+'">'+esc(c['title'])+'</a>' for c in COMPARISONS)
-    page.write_text(f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><style>{STYLE}</style><main id="top"><h1>{esc(title)}</h1><p class="links"><a href="{esc(url('index.html'))}">Todos os Orcs atuais</a><a href="{esc(url('Ideias Futuras/index.html'))}">Vigia e Matriarca · ideias futuras</a><a href="{esc(url('LEIA-ME.md'))}">Como encontrar e atualizar os arquivos</a> <a href="{esc(url('Arquivo de Arte/index.html'))}">Arquivo de Arte · originais preservados</a> <a href="{esc(url('PADRAO-DE-IDLE.md'))}">Padrão de Idle aprovado</a></p><p class="links">{comparison_links}</p><div class="toolbar"><button id="play">Pausar</button><button id="step">Avançar quadro</button><label>Velocidade <select id="speed"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select></label><label>Zoom <select id="zoom"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label></div><nav class="nav">{nav}</nav>{''.join(rendered)}<p>V4 ativa e Reimaginado foram descartados e não fazem parte desta biblioteca de opções atuais. Ideias reservadas ficam separadas. Fontes e histórico originais foram preservados.</p></main><script>const data={payload};{SCRIPT}</script></html>''',encoding='utf-8')
+    page.write_text(f'''<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)}</title><style>{STYLE}</style><main id="top"><h1>{esc(title)}</h1><p class="links"><a href="{esc(url('index.html'))}">Todos os Orcs atuais</a><a href="{esc(url('Ideias Futuras/index.html'))}">Vigia e Matriarca · ideias futuras</a><a href="{esc(url('LEIA-ME.md'))}">Como encontrar e atualizar os arquivos</a> <a href="{esc(url('PADRAO-DE-IDLE.md'))}">Padrão de Idle aprovado</a></p><p class="links">{comparison_links}</p><div class="toolbar"><button id="play">Pausar</button><button id="step">Avançar quadro</button><label>Velocidade <select id="speed"><option value="1">1×</option><option value="0.5">0,5×</option><option value="0.25">0,25×</option></select></label><label>Zoom <select id="zoom"><option value="1">1×</option><option value="2" selected>2×</option><option value="3">3×</option></select></label></div><nav class="nav">{nav}</nav>{''.join(rendered)}<p>Conceitos descartados (V4 ativa e V4 Reimaginado) foram removidos do acervo atual. Ideias reservadas ficam separadas em Ideias Futuras.</p></main><script>const data={payload};{SCRIPT}</script></html>''',encoding='utf-8')
 
 render(current,'index.html','Biblioteca de Arte · Orcs atuais')
-render(archived,'Arquivo de Arte/index.html','Arquivo de Arte · originais preservados')
 render(ideas,'Ideias Futuras/index.html','Ideias futuras · únicos jogáveis e/ou NPCs')
-for c in current+ideas+archived:render([c],c['folder']+'/index.html',c['title']+' · conceito e animações')
+for c in current+ideas:render([c],c['folder']+'/index.html',c['title']+' · conceito e animações')
 (LIB/'LEIA-ME.md').write_text('''# Biblioteca de Arte
 
 Abra **index.html** para comparar os Orcs atuais, com conceito, Idle e Walk juntos. Os links no topo levam diretamente a cada personagem.
 
 ## Padrão de Idle aprovado — 2026-10-25
 
-PADRÃO FIXO OBRIGATÓRIO na criação de personagens: mesmo Idle normal do meio-termo aprovado, cinco fases 400/450/500/450/400 ms, ciclo 2,2 s e amplitude equivalente a 2 px na cabeça de humanoide 128×128. Não variar o padrão por personagem, Job, roupa ou personalidade. Ajustar somente o encaixe à anatomia/escala, mantendo a mesma cadência e sutileza. Qualquer exceção exige autorização explícita do criador. Diretriz completa em **PADRAO-DE-IDLE.md**. O Infante já exibe a versão aprovada; demais personagens não foram alterados automaticamente.
+PADRÃO FIXO OBRIGATÓRIO na criação de personagens: mesmo Idle normal do meio-termo aprovado (`idle-balanced-v1`), cinco fases 400/450/500/450/400 ms, ciclo 2,2 s e amplitude equivalente a 2 px na cabeça de humanoide 128×128. Não variar o padrão por personagem, Job, roupa ou personalidade. Ajustar somente o encaixe à anatomia/escala, mantendo a mesma cadência e sutileza. Qualquer exceção exige autorização explícita do criador. Diretriz completa em **PADRAO-DE-IDLE.md**.
 
 ## Pendência artística — 2026-10-25
 
-Precisamos trabalhar melhor a armadura do **Orc Ágil (Veterano Ágil, 04)** antes de fechar sua versão de produção. A pendência também aparece na ficha visual e em PENDENCIAS.md do personagem. Notas persistentes em docs/ART_LIBRARY_NOTES.json, preservadas ao reconstruir a biblioteca.
+Precisamos trabalhar melhor a armadura do **Orc Ágil (Veterano Ágil, 04)** antes de fechar sua versão de produção. A pendência também aparece na ficha visual e em PENDENCIAS.md do personagem. Notas persistentes em `docs/ART_LIBRARY_NOTES.json`, preservadas ao reconstruir a biblioteca.
 
 ## Pastas
 
-- **Orcs Atuais/**: inclui o **Orc V1**, pele Verde Warcraft selecionada para futura integração, e os demais candidatos.
-- **Infante de Ferro original**: permanece em **Orcs Atuais/**, com conceito, Idle, Walk e mestres, destinado a uma etapa mais avançada do jogo. **Orc V1** continua como primeiro jogável selecionado.
-- **Arquivo de Arte/**: reservado a históricos; não é a categoria atual do Infante de Ferro.
-- **Personagens Jogaveis/Orc V1/**: armas separadas e estudos equipados de golpe e caminhada; prévias locais, sem integração Unity.
-- **Conceito/**: PNG do conceito.
-- **Idle/Quadros/** e **Walk/Quadros/**: PNGs nativos em ordem. O clip.json da ação registra os tempos reais.
-- **Mestres Aseprite/**: arquivos editáveis de Conceito, Idle e Walk.
-- **Estudos Comparativos/**: versões alternativas lado a lado; inclui os três Idles do Infante de Ferro e **Infante de Ferro - Pele Verde/** (original × pele verde, conceito e Idle), com mestres e quadros por versão. Candidatos não substituem a seleção atual automaticamente.
-- **Ideias Futuras/**: Vigia do Passo e Matriarca, separados como ideias de NPC e/ou jogáveis exclusivos/únicos. Somente conceito nesta etapa.
-- **Historico de Entregas/**: criada nas atualizações quando uma cópia anterior precisa ser preservada.
+- **Orcs Atuais/**: inclui o **Orc V1** (Verde Warcraft, primeiro jogável selecionado para futura integração), o **05 - Infante de Ferro** (mantido para estágio mais avançado do jogo) e os demais candidatos atuais.
+- **Personagens Jogaveis/Orc V1/**: armas separadas e estudos do Orc principal; prévias locais, sem integração Unity.
+- **Estudos Comparativos/**: estúdios de revisão lado a lado, incluindo o candidato consolidado atual [**Orc principal - Candidato Final e Arquitetura C**](Estudos%20Comparativos/Orc%20principal%20-%20Candidato%20Final%20e%20Arquitetura%20C/index.html).
+- **Ideias Futuras/**: Vigia do Passo e Matriarca da Cinza, separados como ideias de NPC e/ou jogáveis exclusivos/únicos (`ideas/unique-characters-or-npcs/`). Somente conceito nesta etapa.
 
-Cada personagem tem seu próprio **index.html** e **ORIGEM.json**. Esta é uma cópia de consulta/entrega, autossuficiente para abrir os PNGs, mestres e páginas sem Internet. Fontes canônicas da pipeline continuam em characters/ e ideas/unique-characters-or-npcs/, identificadas em ORIGEM.json e catalogo.json. Para continuar a produção, editar a fonte canônica por fork e reconstruir a biblioteca.
+Cada personagem tem seu próprio **index.html** e **ORIGEM.json**. Esta é uma cópia de consulta/entrega, autossuficiente para abrir os PNGs, mestres e páginas sem Internet. Fontes canônicas da pipeline continuam em `characters/` e `ideas/unique-characters-or-npcs/`, identificadas em `ORIGEM.json` e `catalogo.json`.
 
 Atualizar após exportar/salvar no Aseprite:
 
 `tmp/pixel-venv/Scripts/python.exe tools/build-art-library.py`
 
-O construtor confere hashes, preserva versões anteriores e interrompe se detectar uma cópia de arte editada diretamente nesta biblioteca, para não sobrescrever seu trabalho. Não há integração ou alteração no jogo. V4 e Reimaginado descartados não são opções atuais. A limpeza dos pés do Atlético foi feita localmente no Aseprite, preservando as oito poses e os tempos.
+O construtor confere hashes e interrompe se detectar uma cópia de arte editada diretamente nesta biblioteca, para não sobrescrever seu trabalho. Não há integração ou alteração no jogo.
 ''',encoding='utf-8')
 # Archive obsolete generated frames when a revised clip has fewer poses.
 active_files={f['file'] for f in files}

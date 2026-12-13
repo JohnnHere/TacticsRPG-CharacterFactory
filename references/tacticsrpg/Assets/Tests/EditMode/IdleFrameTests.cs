@@ -4,7 +4,7 @@ using TacticsRPG.Presentation;
 namespace TacticsRPG.Tests
 {
     /// <summary>
-    /// Congela o contrato de timing do Idle do MVP 3 (`HUMAN_WARRIOR_ANIMATIONS.md` §4):
+    /// Congela o contrato de timing uniforme do Idle (fallback padrão em `UnitView`):
     /// 4 quadros a 0,24 s = ciclo de 0,96 s @1×, distribuição uniforme, loop e guardas.
     /// Função pura — sem rendering Unity.
     /// </summary>

@@ -26,7 +26,7 @@
     "palette": [],
     "dominantHand": "TBD",
     "asymmetries": [],
-    "lighting": "Observar a ancora; direcao numerica nao canonizada."
+    "lighting": "Observar a referencia visual vigente (OrcWarrior); direcao numerica nao canonizada."
   },
   "outfit": {
     "id": "archer-candidate",
@@ -46,12 +46,12 @@
       "Hit": 3,
       "Defeat": 5
     },
-    "note": "Baseline do piloto humanoide 1 tile; anatomias diferentes exigem perfil e revisao. Walk atual usa 3 quadros/tile."
+    "note": "Perfil legado de 97 slots. Novos pacotes seguem idle-balanced-v1 e factory-manifest.json como em OrcWarrior."
   },
   "references": [
     {
-      "path": "references/tacticsrpg/Docs/Art/References/character_style_anchor_v1.png",
-      "role": "global-style-anchor"
+      "path": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+      "role": "active-visual-reference"
     }
   ],
   "derivedFrom": null,
@@ -59,7 +59,7 @@
     {
       "component": "rendering/reference contract",
       "category": "REUSE_DIRECT",
-      "evidence": "Docs/ART_DIRECTION.md + ancora",
+      "evidence": "Docs/ART_DIRECTION.md + OrcWarrior (orc-v1)",
       "adaptation": "Aplicar ao novo corpo; revisar em escala de jogo."
     },
     {
@@ -87,7 +87,7 @@
     {
       "component": "Unity registration",
       "category": "REQUIRES_EXTENSION",
-      "evidence": "UnitVisuals fixa WarriorPilot.",
+      "evidence": "UnitVisuals resolve perfis explicitos (atualmente OrcWarrior); novos personagens exigem registro proprio.",
       "adaptation": "Registro multi-personagem externo a esta fabrica.",
       "validation": "NOT_RUN"
     }

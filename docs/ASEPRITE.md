@@ -1,28 +1,14 @@
-## Política vigente — Orc principal e armas somente no ataque, 2026-10-25
-
-O Orc principal atual é **orc-v1 / Verde Warcraft**, em characters/orc-v1/. O antigo Orc V4 está descartado e nunca é fonte de restauração ou direção atual. A identidade atual é a referência; poses de ataque defeituosas podem ser substituídas.
-
-Espada/machado ficam **ocultos no Idle, Walk, repouso, inspeção, Hit/Defeat e após a ação**. Aparecem somente no intervalo declarado do Attack. Os pedidos anteriores de Idle/Walk armados e o corte único compartilhado entre Sword/Axe estão **SUPERADOS**. São dois perfis: corte de espada e golpe de machado, reutilizáveis entre itens compatíveis da própria categoria. Sem sacar/embainhar, rig universal ou animação corporal por item.
-
-Guia atual: docs/MAIN_ORC_ONE_HANDED_RESCUE.md; autoridade de identidade: reports/orc-production-current.json. Armas seguem a linguagem visual do jogo, sem obrigação de copiar a paleta/cultura Orc. Aseprite continua mestre; PixelLab autorizado auxilia poses; toda edição/exportação artística é no Aseprite. Esta tarefa não modifica Unity nem concede aprovação artística. **Nos registros anteriores abaixo, toda afirmação conflitante de V4 ativa, nenhuma seleção, arma em Idle/Walk ou movimento universal é histórica e superada.**
-
 # Aseprite na Character Factory
 
-**Histórico superado — 2026-10-24:** V4 ativa e V4 Reimaginado descartados expressamente. Nenhuma seleção de produção ativa; arquivos abaixo são históricos. Novo Orc Atlético em estudo (`orc-pixellab-11`), referência Ágil autorizada; revisão corrente `reports/orc-current-review/review.html`. Não executar scripts antigos para reativar V4.
+> Política vigente: o Orc principal é **`orc-v1` (Verde Warcraft)** (`characters/orc-v1/`), com política `attack-only-v1` (armas separadas e ocultas fora do intervalo de ataque). Toda produção e retoque artístico acontecem no Aseprite (`.aseprite` é a fonte mestre; PNGs são derivados). PixelLab autorizado auxilia poses com acabamento e exportação no Aseprite. Conceitos antigos descartados (`orc-01*` V1–V4 e `orc-pixellab-07`) foram removidos.
 
-Atualização de 2026-10-23: [PixelLab via extensão oficial](PIXELLAB_ASEPRITE.md) autorizado para geração dentro do fluxo Aseprite. Experimento de três Orcs novos Tolkien/Warcraft sem usar a V4 ou referências legadas. O bridge batch usa `ASEPRITE_USER_FOLDER` apenas no subprocesso, apontando para `tmp/aseprite-batch-profile`; assim não carrega extensões de interface, credenciais ou preferências da sessão gráfica. GUI PixelLab usa o perfil normal do usuário. Essa decisão atualiza a restrição antiga a geração externa especificamente para PixelLab.
+## Politica de autoria vigente
 
-Produção HISTÓRICA SUPERADA: [Aseprite V4 aplicada](ORC_ASEPRITE_V4.md), com [ponteiro de selecao](../reports/orc-production-current.json). O auditor abaixo detecta a revisao ativa; a manifestacao V1 e seus builds sao historicos. Para novas edicoes, usar o editor.json V4 da propria roupa como entrada de editor-fork.
+Autoria por Lua no runtime do Aseprite é permitida e deve ser identificada como programática, com registro de script e hashes. Não usar geração de imagens ou processamento raster externo para produzir arte nova sem instrução explícita. Ferramentas externas podem montar previews e validar hashes/pixels sem alterar a arte.
 
-## Politica de autoria vigente — 2026-10-22
+Para a explicação completa da arquitetura do bridge, consulte [Integração Aseprite — documentação de ponta a ponta](ASEPRITE_INTEGRATION_V1.md). Este arquivo é o guia operacional resumido.
 
-Para aprimorar arte ja aprovada, usar fork e retoques sobre os pixels aprovados. A candidata [V4 sobre V2](../reports/orc-aseprite-v4/review.html) preserva o desenho, com referencias V2 ocultas nos masters e [documentacao auditavel](../reports/orc-aseprite-retouch-v4.md). O redesenho simplificado V3 nao e um modelo de qualidade a reutilizar.
-
-Por decisao do criador, toda producao artistica acontece no Aseprite e a fonte `.aseprite` salva e mestre. PNGs sao derivados. Autoria por Lua no runtime do editor e permitida e deve ser identificada como programatica. Nao usar geracao de imagens ou processamento raster externo para produzir arte nova sem nova instrucao explicita. Legados mantem procedencia; importar uma imagem gerada nao a transforma em autoria original Aseprite. Metadados, testes e previews externos sao permitidos sem alteracao da arte. Caso real: [V3 versus V2](../reports/orc-aseprite-v3/review.html), [procedencia](../reports/orc-aseprite-authorship-v3.json).
-
-Para a explicação completa da entrega, arquitetura, ciclo dos arquivos, evidências e recuperação de falhas, consulte [Integração Aseprite — documentação de ponta a ponta](ASEPRITE_INTEGRATION_V1.md). Este arquivo é o guia operacional resumido.
-
-Integracao local implementada em 2026-10-22 para Aseprite 1.3.x, inclusive Steam. Usa Node/pngjs existentes, sem dependencia nova ou API. Executa processos separados com `--batch --noinapp`, janela oculta e timeout. Nao controla mouse/teclado nem acessa buffers nao salvos. Salve no editor antes de exportar.
+Integracao local para Aseprite 1.3.x, inclusive Steam. Usa Node/pngjs existentes, sem dependencia nova ou API. Executa processos separados com `--batch --noinapp` (`ASEPRITE_USER_FOLDER=tmp/aseprite-batch-profile`), janela oculta e timeout. Nao controla mouse/teclado nem acessa buffers nao salvos. Salve no editor antes de exportar.
 
 ## Configuracao
 
@@ -40,21 +26,21 @@ Editor-config valida o caminho e grava config/aseprite.local.json, ignorado pelo
 
 ```powershell
 node tools/audit-aseprite-production.mjs
-node src/cli.mjs editor-fork --manifest reports/aseprite-production-manifest-v1.json --id orc-01 --job orc-01-00 --name orc-idle-fr-v2
+node src/cli.mjs editor-fork --manifest CAMINHO/editor.json --id orc-novo --job JOB_ID --name revisao-v2
 ```
 
-O exemplo cria `characters/orc-01/source/aseprite/orc-idle-fr-v2/source/orc-01-00.aseprite`, com editor.json e lineage.json na pasta acima. Abra essa copia no Aseprite, edite e salve. A fonte original e preservada. O fork remove compare/sourceSha256 do manifesto de trabalho e conserva o contrato de canvas/timing/destinos. As fontes atuais sao cels raster completos; corpo/roupa nao sao separados automaticamente.
+O comando cria uma cópia editável em `characters/<id>/source/aseprite/<name>/`, com `editor.json` e `lineage.json`. Abra essa cópia no Aseprite, edite e salve. A fonte original é preservada. O fork remove `compare`/`sourceSha256` do manifesto de trabalho e conserva o contrato de canvas/timing/destinos.
 
 ```powershell
-node src/cli.mjs editor-export --manifest characters/orc-01/source/aseprite/orc-idle-fr-v2/editor.json
+node src/cli.mjs editor-export --manifest characters/orc-novo/source/aseprite/revisao-v2/editor.json
 ```
 
-O comando informa um build e preview.html. Inspecione o candidato e use o caminho real retornado:
+O comando informa um build e `preview.html`. Inspecione o candidato e use o caminho real retornado:
 
 ```powershell
-node src/cli.mjs editor-apply --id orc-01 --build dist/editor/orc-idle-fr-v2/<hash> --force
-node src/cli.mjs preview --id orc-01
-node src/cli.mjs validate --id orc-01 --stage full
+node src/cli.mjs editor-apply --id orc-novo --build dist/editor/revisao-v2/<hash> --force
+node src/cli.mjs preview --id orc-novo
+node src/cli.mjs validate --id orc-novo --stage full
 ```
 
 `<hash>` e marcador de documentacao. Apply exige Gate concept atual e, para animacoes, Gate base. Confere identidade/base de roupas, integridade do build e todos os destinos antes de escrever. Substituicoes exigem --force. Pixels identicos preservam os bytes do PNG antigo mesmo com compressao diferente. Guarda backup em source/aseprite-history/ e proveniencia em assets.json; falha de escrita provoca rollback. Mudancas reais invalidam as revisoes dependentes dos PNGs; nenhuma aprovacao artistica e criada. O criador revisa e a evidencia e registrada pelo review existente.
@@ -110,12 +96,12 @@ movimento em 1×.
   "schemaVersion": 1,
   "id": "orc-idle-revision",
   "kind": "character",
-  "characterId": "orc-01",
+  "characterId": "orc-novo",
   "jobs": [{
     "id": "idle-front-r",
-    "source": "characters/orc-01/source/animations-v1/Idle/front_r/idle_front_r.aseprite",
-    "profile": {"width":128,"height":128,"frames":4,"durationMs":240,"groundY":126,"alpha":"binary","requireTransparency":true},
-    "targets": ["Animations/Idle/idle_front_r_00.png","Animations/Idle/idle_front_r_01.png","Animations/Idle/idle_front_r_02.png","Animations/Idle/idle_front_r_03.png"]
+    "source": "characters/orc-novo/source/aseprite/idle/idle_front_r.aseprite",
+    "profile": {"width":128,"height":128,"frames":5,"durationsMs":[400,450,500,450,400],"groundY":126,"alpha":"binary","requireTransparency":true},
+    "targets": ["Animations/Idle/idle_front_r_00.png","Animations/Idle/idle_front_r_01.png","Animations/Idle/idle_front_r_02.png","Animations/Idle/idle_front_r_03.png","Animations/Idle/idle_front_r_04.png"]
   }]
 }
 ```
@@ -150,10 +136,10 @@ node tools/verify-aseprite-character-flow.mjs
 & 'tmp/pixel-venv/Scripts/python.exe' tools/check-aseprite-preview.py
 ```
 
-Auditoria real: reports/aseprite-production-audit-v1.json; 216 fontes selecionadas pelos source-manifest.json imutaveis dos builds aprovados, 888 quadros RGBA/timing identicos +8 fallbacks, cobrindo896 PNGs. Confere fontes, PNGs e reviews intactos; nao seleciona fontes rejeitadas por glob. Indice: reports/aseprite-production-manifest-v1.json. Capabilities usa dados sinteticos para validar tileset/layout/flags/coordenadas sem produzir arte final. Testes reais em outra maquina sem Aseprite informam SKIP; os comandos legados continuam utilizaveis.
+Auditoria real: `node tools/audit-aseprite-production.mjs` verifica a seleção vigente em `reports/orc-production-current.json`, e `node tools/audit-main-orc-complete-animation.mjs --current` audita a matriz de animações do Orc V1. Capabilities usa dados sinteticos para validar tileset/layout/flags/coordenadas sem produzir arte final. Testes reais em outra maquina sem Aseprite informam SKIP; os comandos legados continuam utilizaveis.
 
 Exportacoes locais nao usam tokens de modelo. ElapsedMs do relatorio mede o lote; builds identicos sao reutilizados. Autoria/anatomia/clusters/consistencia exigem criacao/revisao. Camadas ajudam quando as pecas tiverem sido desenhadas e registradas. Nao foi presumida uma porcentagem de economia.
 
-Uma copia real ja esta pronta em `characters/orc-01/source/aseprite/idle-front-r-editor-v1/source/orc-01-00.aseprite`, com manifesto na pasta acima. O ciclo publico fork/export/apply desse clipe passou com resultado UNCHANGED, sem alterar PNGs, assets.json ou reviews. Evidencia:reports/aseprite-character-flow-v1.json. A verificacao de preview usa o Python/Playwright ja existente nesta maquina e Edge headless; nao e dependencia runtime do bridge. Evidencia:reports/aseprite-preview-validation-v1.json.
+A verificacao de preview usa o Python/Playwright ja existente nesta maquina e Edge headless; nao e dependencia runtime do bridge. Evidencia: `reports/aseprite-preview-validation-v1.json`.
 
 Fontes oficiais: [CLI/Steam](https://www.aseprite.org/docs/cli/), [API Lua](https://www.aseprite.org/api/), [Tilemaps](https://www.aseprite.org/docs/tilemap/), [Grid](https://www.aseprite.org/api/grid). O executavel nao e distribuido com a fabrica. Exportacoes nao escrevem no Unity nem alteram aprovacao artistica.

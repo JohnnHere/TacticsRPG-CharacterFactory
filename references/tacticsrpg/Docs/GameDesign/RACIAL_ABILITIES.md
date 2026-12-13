@@ -33,3 +33,15 @@ Texto de regra não ambíguo; custo; alcance; duração; stacking; interação c
 
 ## Retificação High Elf v1.0
 A antiga 'Maestria de Escola' como traço inato não é cânone. High Elf é uma identidade aristocrática com acesso institucional e recursos, não superioridade mágica biológica. Proposta: traço de **Rede de Influência** (benefícios narrativos/recrutamento/treinamento, não combate bruto) e ativa aprendida **Comando de Corte** (suporte tático obtido por educação).
+
+## Matriz Canônica de Cura, Reparo e Status (Pré-requisito da Etapa 3.5 — proposta v0.2)
+Para evitar gargalos de composição de grupo ou cheese contra chefes antes da implementação de **Undead**, **Constructo/Golem** e **Demon**, ficam estabelecidas as interações-base abaixo (sujeitas a ajuste fino numérico em playtest):
+
+| Fonte / Efeito | Humanoides vivos (padrão) | Undead | Constructo / Golem | Demon |
+|---|---|---|---|---|
+| **Cura Sagrada / Divina** (`HolyHeal`) | Cura `100%` | Causa **`50%` de dano radiante** (nunca one-shot trivial em chefes; respeita teto por ativação) | Cura reduzida **`50%`** (não inviabiliza o Golem sem Artificer, mas premia suporte dedicado) | Cura `100%` (sem inversão automática; contrajogo sagrado ocorre via magias ofensivas radiantes) |
+| **Reparo / Alquimia / Ervas** (`Repair`, `Herbal`) | Cura `100%` (`Repair` puro só afeta construtos/armaduras) | Cura `50%` (alquimia); `0%` em reparo mecânico | Cura **`100%`** | Cura `100%` (alquimia) |
+| **Drenagem / Reparo Profano** (`Drain`, `ProfaneMend`) | Autocura por drenagem `100%`; toque profano causa dano sombrio | Cura **`100%`** | `0%` em drenagem vital (sem sangue/essência orgânica) | Cura **`100%`** |
+| **Status Biológicos** (`Poison`, `Bleed`) | Normal | **Imune** | **Imune** | Normal (sem imunidade biológica gratuita) |
+| **Vulnerabilidades e Contrajogo explícito** | Padrão | Vulnerável a **Radiante / `Burn`** (`+25%` dano) e `Dispel` em *Persistência Profana* | Vulnerável a **Elétrico / Corrosão (`Decay`)** e penalidade de custo em lama/água profunda | Resistente a `Burn`/`Curse` leve, vulnerável a **Radiante / Selamento** |
+| **Ressurreição / Reerguer** | `Revive` padrão | `ReanimateSelf` / suporte necromântico (`Revive` sagrado falha) | `EmergencyReboot` / kit de reparo (`Revive` biológico falha) | `Revive` padrão ou pacto |

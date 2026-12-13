@@ -1,16 +1,16 @@
 # Memoria visual por raca e Job
 
-Uma ancora global mantem estilo; uma receita aprovada mantem a concepcao de Archer ou de Orc por meses. Receitas registram texto de regras e imagens copiadas para uma versao imutavel. Geracao por IA continua estocastica, mas as referencias aprovadas ficam guardadas.
+A referencia visual vigente (`OrcWarrior` / `orc-v1`) mantem a barra de qualidade e linguagem pixel art; uma receita aprovada mantem a concepcao de Archer ou de Orc por meses. Receitas registram texto de regras e imagens copiadas para uma versao imutavel. Geracao por IA continua estocastica, mas as referencias aprovadas ficam guardadas.
 
 Receitas de Job descrevem a identidade de classe na roupa, postura e silhueta do personagem sem depender de arma embutida. Armas permanecem assets independentes e sua aparicao depende de equipamento e acao; nao inclua arma como requisito visual de uma receita de personagem.
 
 Depois de criar/revisar o primeiro Orc Archer:
 
 ```powershell
-node src/cli.mjs recipe-save --kind jobs --from orc-01-archer
+node src/cli.mjs recipe-save --kind jobs --from orc-novo-archer
 ```
 
-Isso escreve recipes/jobs/archer.candidate.json. Edite rules: silhueta do Job, materiais, proporcao dos acessorios, paleta da roupa e variacao permitida. No contexto racial, `recipe-save --kind races --from orc-01` prepara rules para anatomia e variacoes, sem universalizar rosto, Job ou faccao. Campos extras nao sao aprovados automaticamente.
+Isso escreve `recipes/jobs/archer.candidate.json`. Edite `rules`: silhueta do Job, materiais, proporcao dos acessorios, paleta da roupa e variacao permitida. No contexto racial, `recipe-save --kind races --from orc-v1` prepara `rules` para anatomia e variacoes, sem universalizar rosto, Job ou faccao. Campos extras nao sao aprovados automaticamente.
 
 Receita candidata tem rules vazias de proposito; a fabrica nao inventa canone. Requer conceito de origem aprovado e ainda correspondente ao hash. Depois da aprovacao explicita do criador:
 
@@ -126,7 +126,7 @@ Ao redigir o campo `rules` de uma receita candidata (`recipes/<races|jobs>/<name
 13. **Verificação de igualdade composto-versus-nativo-versus-mestre (`composite-native-master-tri-equality`):**
    - Todo clipe publicado deve comprovar 0 pixels divergentes entre o recorte nativo do composto 256x256 (ou camada `body`), o PNG nativo 128x128 e o mestre `.aseprite`. Integridade de hash não substitui comparação raster real.
 
-Nesta entrega ainda nao existem anatomias raciais ou uniformes de classe aprovados alem das fontes gerais/piloto. As fichas Orc/Undead sao o ponto de partida para construir essas receitas.
+Nesta entrega ainda nao existem receitas raciais ou uniformes de classe aprovados além do pacote `orc-v1`. As fichas Orc/Undead sao o ponto de partida para construir essas receitas.
 
 ### Marco corporal v5 e leitura da mão no impacto — 29/10/2026
 

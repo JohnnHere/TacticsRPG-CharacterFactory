@@ -1,5 +1,12 @@
 # Registro de decisões — v2.1
 
+## Produção artística e integração `OrcWarrior` / `Proving Grounds` — 2026-11-19
+
+- Toda produção artística oficial de personagens e cenários é conduzida no projeto irmão `TacticsRPG-CharacterFactory` / Aseprite como ferramenta mestre, com procedência preservada e integração via `factory-manifest.json` / `provenance.json`.
+- O piloto rudimentar legado (`Human Warrior Pilot` / `WarriorPilot`), os estudos descartados Orc V4 / Art Lab V5 e o experimento inicial PixelLab v1 foram aposentados e removidos do repositório.
+- O perfil visual de referência integrado no runtime é **`OrcWarrior` (`orc-v1`, política `attack-only-v1`)**, documentado em [ORC_WARRIOR_MVP.md](../Art/Characters/ORC_WARRIOR_MVP.md) e [CHARACTER_PIPELINE.md](../Art/CHARACTER_PIPELINE.md). Aprovação visual subjetiva final em PlayMode permanece exclusiva do criador.
+- O cenário principal `Maps/Proving` utiliza o primeiro pacote de texturas HD-2D (`proving-grounds-hd2d-v1`, PixelLab MCP + Aseprite CLI), documentado em [PROVING_GROUNDS_SCENARIO.md](../Art/PROVING_GROUNDS_SCENARIO.md). Esta frente visual não altera Jobs, aprendizado, atributos ou regras de combate.
+
 ## Regra canônica v2.1 — desbloqueio EXCLUSIVO por árvores de talentos (obrigatória)
 - **Decisão do criador:** todas as habilidades de Jobs, habilidades raciais, magias, invocações, habilidades de companheiros, transformações e técnicas de combate são aprendidas **exclusivamente** pelas árvores de talentos (árvore de Job e/ou árvore racial), gastando pontos de progressão e respeitando níveis de Job, pré-requisitos de talentos anteriores e requisitos internos da própria árvore.
 - **Substitui explicitamente** toda proposta anterior de desbloqueio por exploração, captura de criaturas, contratos com criaturas, pactos, rituais, missões especiais, itens encontrados, NPCs ou descoberta de criaturas. Onde os documentos antigos citam esses gatilhos, leia-se: **talento correspondente na árvore**.
@@ -46,5 +53,5 @@ A implementação atual remove entradas normais e preserva snapshots v2 e saves 
 - Conceitos e sprites-base de personagens são produzidos sem armas empunhadas, carregadas ou embainhadas. A leitura do personagem e do Job vem do corpo, roupa, armadura, postura e silhueta.
 - Cada arma é um asset independente. Ela só aparece quando está equipada pela unidade e a ação/animacao atual a invoca; estados como Idle e Walk permanecem sem arma visível.
 - A Presentation deverá compor/renderizar o asset separado com ponto de encaixe, oclusão e sincronização com a ação. Esse suporte não está implementado no runtime atual e não pode ser presumido a partir dos sprites compostos existentes.
-- A espada embutida no Human Warrior Pilot permanece como exceção histórica de protótipo e não será alterada por esta decisão.
-- Esta decisão define arte nova e direção de arquitetura; não autoriza integração ou mudança de runtime nesta tarefa.
+- O antigo piloto `Human Warrior Pilot` foi aposentado e removido do repositório; o `OrcWarrior` utiliza `attack-only-v1` (clipes corporais desarmados e variantes armadas apenas nos clipes de ataque).
+- Esta decisão define arte nova e direção de arquitetura; overlay dinâmico de armas em tempo real continua pendente de implementação.

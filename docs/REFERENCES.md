@@ -1,37 +1,28 @@
-# Fontes locais e sincronizacao
+# Fontes locais e sincronização
 
-`references/tacticsrpg/` preserva os caminhos do projeto original. Links relativos entre ART_DIRECTION, Art e GameDesign continuam funcionais. O manifesto references/manifest.json lista SHA256 por arquivo, papel, tamanho, data UTC, commit de origem e indicador sourceWasDirty. Copias incluem PNGs/metas do piloto e a skill de personagens com suas referencias. Nenhum arquivo do TacticsRPG e alterado pelo sync.
+`references/tacticsrpg/` preserva os caminhos sincronizados do projeto principal `../TacticsRPG`. Links relativos entre `ART_DIRECTION`, `Art` e `GameDesign` continuam funcionais. O manifesto `references/manifest.json` lista SHA256 por arquivo, papel, tamanho, data UTC, commit de origem e indicador `sourceWasDirty`. Nenhum arquivo de `../TacticsRPG` é alterado pelo `sync`.
 
-Prioridade: pedido explicito vigente do criador > DESIGN_DECISIONS > especificacao tematica recente > propostas historicas. O snapshot e contexto do jogo; docs/ nesta fabrica explica as ferramentas e nao cria novo canone. Considere a data e a finalidade de cada fonte.
+Prioridade: pedido explícito vigente do criador > `DESIGN_DECISIONS` > especificação temática recente > propostas históricas. O snapshot é contexto do jogo; `docs/` nesta fábrica explica as ferramentas e não cria novo cânone. Considere a data e a finalidade de cada fonte.
 
 ## Mapa de leitura
 
 | Necessidade | Fonte copiada |
 |---|---|
-| Autoridade | Docs/AGENTS.md, GameDesign/DOCUMENT_INDEX.md, DESIGN_DECISIONS.md |
-| Identidade visual | Docs/ART_DIRECTION.md + Art/References/character_style_anchor_v1.png |
-| Processo | Docs/Art/CHARACTER_PIPELINE.md, Characters/CHARACTER_TEMPLATE.md |
-| Hero/piloto | Characters/HUMAN_WARRIOR_PILOT.md, DIRECTIONS e ANIMATIONS |
-| Racas/Jobs/culturas | RACES.md, RACIAL_ABILITIES.md, JOB_SYSTEM.md, JOB_CATALOG.md, JOB_ACCESS_RULES.md, FACTIONS_AND_RECRUITMENT.md |
-| Estado real | GAMEPLAY.md, ROADMAP.md e snapshots UnitVisuals.cs/UnitView.cs |
-| Skill existente | .agents/skills/character-art-design/SKILL.md e referencias |
+| Autoridade | `Docs/AGENTS.md`, `GameDesign/DOCUMENT_INDEX.md`, `DESIGN_DECISIONS.md` |
+| Identidade visual e guardrails | `Docs/ART_DIRECTION.md`, `Docs/Art/VISUAL_GUARDRAILS.md` + `Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png` |
+| Processo e perfil integrado | `Docs/Art/CHARACTER_PIPELINE.md`, `Characters/CHARACTER_TEMPLATE.md`, `Characters/ORC_WARRIOR_MVP.md`, `PROVING_GROUNDS_SCENARIO.md` |
+| Raças/Jobs/culturas | `RACES.md`, `RACIAL_ABILITIES.md`, `JOB_SYSTEM.md`, `JOB_CATALOG.md`, `JOB_ACCESS_RULES.md`, `FACTIONS_AND_RECRUITMENT.md` |
+| Estado real | `GAMEPLAY.md`, `ROADMAP.md`, `UnitVisuals.cs`, `UnitView.cs`, `OrcWarriorTexturePostprocessor.cs` e `factory-manifest.json` |
+| Skill existente | `.agents/skills/character-art-design/SKILL.md` e referências |
 
-Os catalogos de 28 racas e 63 Jobs sao extraidos das tabelas. IDs slug sao locais da fabrica. O jogo ainda nao tem RaceId/JobId implementados no snapshot inspecionado. Campos de Job sao papel mecanico, nao figurino aprovado. A fabrica nao cria restricoes raciais a partir de afinidades.
+Os catálogos de 28 raças e 63 Jobs são extraídos das tabelas. IDs slug são locais da fábrica. Campos de Job são papel mecânico, não figurino aprovado. A fábrica não cria restrições raciais a partir de afinidades.
 
 ## Atualizar e revisar
 
-`node src/cli.mjs sync --source ../TacticsRPG --accept-update` atualiza o snapshot e extrai catalogos. `doctor` confere hashes dos arquivos copiados. Se voce editar o snapshot manualmente, doctor acusa divergencia; edite a fonte sob autorizacao e sincronize. Atualizacoes afetam os hashes das revisoes; prepare regenere os pacotes dos personagens. O sync nao remove automaticamente referencias antigas que deixaram de existir no projeto; somente os arquivos do novo manifesto sao a versao corrente. Arquive/migre referencias conscientemente quando mudar o inventario.
+`node src/cli.mjs sync --source ../TacticsRPG --accept-update` atualiza o snapshot e extrai catálogos. `doctor` confere hashes dos arquivos copiados. Se você editar o snapshot manualmente, `doctor` acusa divergência; edite a fonte sob autorização e sincronize. O `sync` não remove automaticamente arquivos antigos de `references/tacticsrpg/` que tenham saído da lista: ao mudar o inventário, remova resíduos antigos antes de sincronizar.
 
-Nao altere a ancora manualmente. Nova direcao visual precisa de nova referencia/versionamento e decisao do criador. Git desta fabrica preserva snapshots depois de commits; a entrega nao faz commit automaticamente.
+## Estado da integração no snapshot
 
-## Divergencias observadas
-
-- O pipeline abre com descricao de prototipo aprovado; o registro detalhado do Hero especifica aprovacoes parciais e pendencias. Registramos reference_only.
-- UnitVisuals continua fixa em WarriorPilot e identifica Hero por time/IsKey/nome. Nova pasta nao registra personagem no runtime.
-- UnitView usa um unico SpriteRenderer. Equipamento/roupas em camadas e tiro sincronizado nao estao implementados.
-- Perfil humanoide 128x128/chao126 nao define todas as anatomias de 28 racas. Undead e variavel; Orc e robusto. Maos, culturas e paletas precisam de decisao visual.
-- Historial da skill menciona AGENTS raiz ausente na auditoria de outubro; na entrega atual AGENTS.md raiz existe. Nao repetir essa observacao antiga como fato atual.
-- Defeat e prioridades de override possuem ressalvas na auditoria da skill: estado persistente nao comprova congelamento do ultimo frame ou arbitragem global de prioridade. Confirmar em PlayMode antes de afirmar comportamento.
-- O projeto de origem possui modificacoes em andamento. Snapshot SHA256 inclui o conteudo local exato; nao inferir versao apenas de Git HEAD.
-
-Estas divergencias ficam documentadas; nao foram corrigidas no jogo durante a criacao da fabrica.
+- `OrcWarrior` (`orc-v1`, `291` PNGs + `factory-manifest.json`) já está integrado no runtime do `TacticsRPG` (suportando `UsesGroundPivot` `128×128 ↔ 256×256`, `durationsMs`, `UsesHalfCycleWalkSteps` e variantes de ataque `SwordA`/`SwordB`/`Axe`/`Unarmed`), mantendo o criador como autoridade exclusiva da aprovação visual subjetiva em PlayMode.
+- O antigo piloto `WarriorPilot` e sua âncora `character_style_anchor_v1.png` foram aposentados e removidos dos dois repositórios.
+- Overlay dinâmico de arma arbitrária por socket/oclusão em tempo real continua pendente na Presentation (`UnitView` usa um `SpriteRenderer` por unidade).

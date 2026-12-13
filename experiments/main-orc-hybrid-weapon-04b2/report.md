@@ -98,19 +98,11 @@ Contrato de profundidade do `back_r` (herdado da recuperação, respeitado pela 
 - **Qualquer característica anatômica, de armadura ou de oclusão** do tronco e da mão: como
   `body` e `handFront` são byte-idênticos à fonte nas duas variantes, nada disso pôde ser
   introduzido pela composição.
-- A recuperação de `back_r/Sword` **não recebeu defeitos confirmados pelo QA independente da Wave 2**
-  (os apontados naquela onda foram `back_l/Sword`, `back_r/Axe` e `back_l/Axe`), mas possui
-  3 características herdadas do corpo base V8 (`INHERITED_BODY_DEFECT`) que permanecem intocadas
-  por contrato:
-  1. **Paleta/contraste do corpo traseiro V8 (`F02..F11`)**: mais escura (`luma ~34`) em relação aos
-     bookends `F00..F01` / `F12..F13` e ao `back_r/Idle` (`luma ~62`).
-  2. **Salto de entrada `F02 → F03`**: transição de pose entre `establish-grip` (`rightGrip [163,131]`)
-     e `anticipation` (`rightGrip [168,98]`, elevação de `33 px` em `35 ms`).
-  3. **Escorço distal do antebraço direito em `F07..F09`**: na descida rápida do golpe traseiro
-     (`[179,115] → [172,134] → [158,169]`), o braço opera em escorço curto atrás/ao lado do ombro direito.
+- A recuperação de `back_r/Sword` **não recebeu defeitos confirmados pelo QA independente**
+  (os apontados na onda anterior foram `back_l/Sword`, `back_r/Axe` e `back_l/Axe`).
 
-**Introduzido por esta composição (`COMPOSITION_REGRESSION` = 0):** apenas a lâmina de B (as cores da própria espada B,
-idênticas em todas as direções), com **0 px** de delta fora da lâmina (`nonWeaponCompositeDiffAB = 0` nos 14 quadros).
+**Introduzido por esta composição:** apenas a lâmina de B (as cores da própria espada B,
+idênticas em todas as direções), com 0 delta fora da lâmina.
 
 ## 8. Limitações observadas
 
