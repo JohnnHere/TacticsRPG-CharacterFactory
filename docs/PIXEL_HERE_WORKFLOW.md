@@ -21,6 +21,32 @@ Execute somente as etapas pertinentes ao pedido e ao último gate comprovado. Ao
 9. Apresente o gate cirúrgico de dois quadros, Idle e giro ou queda 3D, ao lado do Warrior, em 1× sobre Proving Grounds e zoom inteiro sem interpolação. Mostre defeitos e resultados. Pare antes do lote e aguarde aprovação explícita. Repita a conferência nos gates seguintes. Siga a [fronteira do Unity](UNITY.md) para qualquer integração autorizada.
 10. Arquive na fábrica ao concluir cada etapa, inclusive ao parar por bloqueio ou rejeição. Preserve em characters/<id>/<versão>/ as fontes, pranchas, poses, .blend quando disponível, mestres, PNGs, paleta, parâmetros, relatórios e hashes SHA-256. Registre campos ausentes como UNAVAILABLE. Não sobrescreva entregas congeladas. Valide a recuperação e indique o próximo passo.
 
+## Conceito com acabamento externo
+
+Antes de enviar, identifique as imagens por número e função. Para um novo Job da mesma raça, experimente esta ordem quando houver referências adequadas.
+
+1. **Estilo aprovado.** Reproduzir escala aparente dos pixels, contorno, agrupamento de luz e sombra, densidade de detalhes e acabamento. Excluir o equipamento da classe de origem.
+2. **Anatomia compatível.** Usar massa muscular, articulações e proporção. Excluir traje, pose pessoal e adornos. Se a referência faltar, omita a entrada e renumere as demais.
+3. **Guia 3D da pose.** Preservar câmera, apoios, orientação, articulações e assimetrias. Redesenhar mãos, pés, rosto e materiais em pixels. Especificar o que substituir, por exemplo, dedos e nós dos punhos no lugar de blocos arredondados, solas angulares no lugar de volumes ovais.
+
+Arquive o texto efetivamente enviado, qualquer tradução ou adaptação, ordem e hashes dos insumos e bruto original. Compare o resultado com a âncora e a referência anatômica em caixas iguais antes de recomendar aprovação. Confira também o guia em separado. Corrija pose ou escorço no 3D e acabamento no passe artístico. Um JPEG reduzido serve para triagem, sem comprovar grade, paleta ou contorno nativos. Após aceite do conceito, siga o gate de dois quadros.
+
+### Orc Archer V1 · evidências de 13/12/2026
+
+O [envio efetivo C01](../characters/orc-archer/v1/C01/nano.txt) foi adaptado para inglês e ordenado como Warrior V11, molde e Brawler V4. Já pedia luz chapada e contorno escuro. Também atribuía ao molde a silhueta do traje. O [C02](../characters/orc-archer/v1/C02/nano.txt) usou o [texto integral](../characters/orc-archer/v1/C02/prompt.txt) e a ordem acima. Ambos vieram da AN. Versão interna e seed indisponíveis.
+
+| Parâmetro do Blender | [C01](../characters/orc-archer/v1/C01/molde.py) | [C02](../characters/orc-archer/v1/C02/molde.py) |
+|---|---:|---:|
+| Elevação | 37,5° | 35° |
+| Meia largura dos ombros | 0,307 | 0,330 |
+| Meia largura do tórax | 0,255 | 0,276 |
+| Escala muscular dos braços | 0,96 | 1,14 |
+| Proporção alvo em cabeças | 5,25 | 5,25 |
+
+Também mudaram as rotações dos antebraços e das coxas. Retiramos o volume do capuz da cabeça e pedimos tecido dobrado na nuca. Compare o [C01 rejeitado](../characters/orc-archer/v1/C01/nano_raw.jpg) com o [C02](../characters/orc-archer/v1/C02/nano_raw.jpg). A mandíbula, os punhos, as botas e as costuras ganharam definição. O capuz se confunde com a gola, a pose lembra a do Brawler e a câmera aparenta menor elevação. Ainda é preciso verificar a leitura do Job sem arco.
+
+O criador avaliou positivamente o resultado. O conceito permanece em revisão. Como várias condições mudaram juntas, a comparação não isola a causa nem estabelece parâmetros universais. Em nova investigação autorizada, varie um fator por vez e registre a incerteza do gerador.
+
 ## Memória e exceções
 
 ### Preservação automática dos pares

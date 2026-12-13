@@ -18,6 +18,8 @@ Limite a exceção ao personagem, versão e etapa autorizados. Registre decisão
 > - **Governança separada:** aprovação de **referência de estilo visual** (`CREATOR_APPROVED` em 2026-12-02, única âncora de personagem aprovada para estilo) registrada em `config/frozen-anchors.json`, `config/golden-lineup.json` e `../TacticsRPG/Assets/Art/Quarantine/promoted-packages.json` separadamente de **Gate 3 PlayMode** (`PENDING_CREATOR`). Estados históricos `complete-v1`, `rear-recovery-v2` e `final-candidate-v10` permanecem preservados.
 > - **Perfil ativo padrão (`factory-manifest-v1`):** `new`, `outfit`, `prepare`, `validate`, `review`, `export` e `stage-quarantine` operam no contrato ativo; fixtures legadas de 97 slots requerem `--profile legacy`.
 
+**Revisão de conceitos externos.** Consulte [funções das referências e comparação C01/C02](docs/PIXEL_HERE_WORKFLOW.md#conceito-com-acabamento-externo). Confira o prompt efetivo e compare o bruto com a âncora, a anatomia disponível e o guia antes de recomendar aceite. Preserve o gate do criador.
+
 ## Identidade ativa e acervo atual
 
 **[Biblioteca de pares V1](docs/TRAINING_PAIRS.md).** Ao receber guias, registre os vínculos explícitos em `characters/<id>/source/training-pairs.json` e preserve os passes antes de substituir arquivos. Use `pairs-capture --id <id>` para rotas externas à CLI e `pairs-report` antes da revisão. Confira orientação, articulações, máscara, transformação, escala e chão. Um conceito bruto não equivale a um quadro final. Ausência de guia confiável impede formar um par. A curadoria separa aceite artístico, verificação geométrica, direitos e autorização específica de treino. Captura e exportação local nunca autorizam ingestão ou treino.
