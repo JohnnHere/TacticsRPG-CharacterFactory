@@ -2,9 +2,9 @@
 
 Leia o pipeline canônico para detalhes; confirme `UnitVisuals`/`UnitView` antes da integração. Baseline humanoide: PNG RGBA 128×128, altura útil ~100 px, chão y=126 com origem no topo, PPU100, Point, sem mipmaps/halo/compressão prejudicial, escala piloto 1,15. Canvas/altura/escala são referência validada do piloto, não limite universal.
 
-Direções de tela: `front_r`, `front_l`, `back_r`, `back_l`; ordem das tabelas runtime `[back_l, back_r, front_r, front_l]`. Índice `RoundToInt((Repeat(unitYaw-cameraYaw,360)+45)/90)&3`. Preserve Facing ortogonal do Core e yaw real da câmera. Desenhe cada vista; não espelhe automaticamente.
+Direções de tela: `front_r`, `front_l`, `back_r`, `back_l`; ordem das tabelas runtime `[back_l, back_r, front_r, front_l]`. Índice `CeilToInt(Repeat(unitYaw-cameraYaw,360)/90)&3`. Preserve Facing ortogonal do Core e yaw real da câmera. Desenhe cada vista; não espelhe automaticamente.
 
-Pasta final autorizada: `Assets/Resources/Characters/<CharacterId>/`. Fallback `<prefix>_mvp1_static_128.png`; direções `Directions/<prefix>_dir_<direction>.png`; animações `Animations/<State>/<state>_<direction>_<NN>.png`. Clipes usam apenas estado como prefixo. O runtime atual conhece somente WarriorPilot; caminhos novos são plano, não registro implementado.
+Pasta final autorizada: `Assets/Resources/Characters/<CharacterId>/` seguindo o layout da Character Factory (`factory-manifest.json`, `Idle/`, `Walk/`, `AttackUnarmed/`, variantes `Attack*/`, `Hit/`, `Defeat/`, `Weapons/`). O runtime atual resolve `OrcWarrior` (`RaceId == "orc"` ou nome `Orc*`); novos personagens exigem registro correspondente em `UnitVisuals`.
 
 | Estado | Frames/vista piloto | Avanço |
 |---|---:|---|

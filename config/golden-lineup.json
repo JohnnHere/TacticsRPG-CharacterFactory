@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 2,
+  "id": "tacticsrpg-golden-lineup-v2",
+  "purpose": "Conjunto oficial de referencia lado a lado (Triade de Calibracao + Arma + Cenario) para o Gate Binario 6/6 de VISUAL_GUARDRAILS.md. Em categorias pendentes, autoriza-se apenas UM piloto de calibracao; a producao em lote da categoria permanece bloqueada ate o aceite explicito da ancora pelo criador.",
+  "calibrationPolicy": {
+    "allowSingleCalibrationPilotInPendingCategory": true,
+    "blockBatchProductionUntilAnchorApproved": true,
+    "soleApprovedCharacterAnchorId": "orc-v1.guardrails-v11"
+  },
+  "triadSlots": [
+    {
+      "slotId": "heavy-armored-robust",
+      "bodyCategory": "Robusto",
+      "appliesToBodyProfiles": ["Robusto", "Grande"],
+      "targetHeightPx": [116, 122],
+      "targetHeads": [5.0, 5.5],
+      "status": "ACTIVE_ANCHOR",
+      "characterId": "orc-v1",
+      "packageId": "orc-v1.guardrails-v11",
+      "manifestSha256": "0fb5f8ff4b7925f0dcd2e86efd93dde39acefa60f736639d73b8e663d352e77f",
+      "packageTreeSha256": "e2a4a55cc2bf00e21369f2988c5b5bd5203d886fb6dd83d25e4c3e27861c426e",
+      "runtimeVisualId": "OrcWarrior",
+      "styleReferenceApproval": "CREATOR_APPROVED",
+      "gate3Status": "PENDING_CREATOR",
+      "activeCalibrationPilotId": null,
+      "label": "OrcWarrior (Robusto / Armadura — Unica Ancora Aprovada)",
+      "spritePath": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+      "rearReferencePath": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_back_l_00.png",
+      "idleStandardReference": "Biblioteca de Arte/Orcs Atuais/05 - Infante de Ferro/Idle/Quadros/00.png",
+      "notes": "Unica ancora de personagem aprovada pelo criador como referencia de qualidade pixel art, contorno #0C0F12, clusters e attack-only-v1. Nao copiar pele verde ou espinhos Orc para outras racas. Gate 3 PlayMode da V11 permanece PENDING_CREATOR."
+    },
+    {
+      "slotId": "medium-cloth-natural-skin",
+      "bodyCategory": "Humanoide médio",
+      "appliesToBodyProfiles": ["Médio", "Humanoide médio", "Médio / ágil", "Esbelto", "Ágil"],
+      "targetHeightPx": [106, 114],
+      "targetHeads": [5.0, 5.5],
+      "status": "PENDING_CALIBRATION",
+      "characterId": null,
+      "runtimeVisualId": null,
+      "activeCalibrationPilotId": null,
+      "label": "Humano ou Elfo — Tecido/Pele Natural (PENDENTE)",
+      "spritePath": null,
+      "notes": "Autorizado apenas 1 piloto de calibracao nesta categoria (ex.: Apprentice Mage ou Acolyte). Producao em lote bloqueada ate o aceite da ancora pelo criador."
+    },
+    {
+      "slotId": "small-non-human",
+      "bodyCategory": "Pequeno",
+      "appliesToBodyProfiles": ["Pequeno", "Anão", "Compacto / baixo"],
+      "targetHeightPx": [84, 104],
+      "targetHeads": [4.0, 4.5],
+      "status": "PENDING_CALIBRATION",
+      "characterId": null,
+      "runtimeVisualId": null,
+      "activeCalibrationPilotId": null,
+      "label": "Goblin ou Anão — Pequeno (PENDENTE)",
+      "spritePath": null,
+      "notes": "Autorizado apenas 1 piloto de calibracao nesta categoria para travar piso inferior de altura relativa ao Orc. Producao em lote bloqueada ate o aceite da ancora pelo criador."
+    }
+  ],
+  "weaponAnchors": [
+    {
+      "slotId": "forged-weapon-ref",
+      "label": "Espada do Recruta (recruit-sword)",
+      "status": "ACTIVE_ANCHOR",
+      "spritePath": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Weapons/recruit-sword.png"
+    }
+  ],
+  "environmentBackdrops": [
+    {
+      "id": "mud",
+      "label": "Lama (escuro)",
+      "tilePath": "references/tacticsrpg/Assets/Resources/Environment/ProvingGrounds/tile_mud_a.png"
+    },
+    {
+      "id": "grass",
+      "label": "Grama (médio)",
+      "tilePath": "references/tacticsrpg/Assets/Resources/Environment/ProvingGrounds/tile_grass_a.png"
+    },
+    {
+      "id": "courtyard",
+      "label": "Pátio (pedra)",
+      "tilePath": "references/tacticsrpg/Assets/Resources/Environment/ProvingGrounds/tile_courtyard_a.png"
+    },
+    {
+      "id": "ice",
+      "label": "Gelo (claro)",
+      "tilePath": "references/tacticsrpg/Assets/Resources/Environment/ProvingGrounds/tile_ice_a.png"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 # Design, anatomia e reutilização
 
-Rendering universal: clusters intencionais, detalhe controlado, materiais distintos, sombras e luz consistentes com anchor, leitura no zoom do jogo. Prata/azul/couro do piloto são exemplos, não paleta de todas as raças. Declare direção de luz no brief a partir da referência observada; não invente um ângulo canônico numérico.
+Rendering universal: clusters intencionais, detalhe controlado, materiais distintos, sombras e luz consistentes com a referência visual vigente (`OrcWarrior` / `orc-v1`), leitura no zoom do jogo. Pele verde, ferro escuro e tecido vinho do `OrcWarrior` são identidade própria desse indivíduo/arquétipo, não paleta ou anatomia de outras raças/Jobs. Declare direção de luz no brief a partir da referência observada; não invente um ângulo canônico numérico.
 
 | Perfil organizacional | Aplicação possível | Validação adicional |
 |---|---|---|
-| Humanoide padrão | Humano Knight | Baseline do piloto; novo registro ainda necessário |
-| Humanoide robusto | Orc/Troll/Anão, conforme brief | Massa, passada, altura, equipamento e clipping |
+| Humanoide padrão | Humano Knight | Baseline humanoide `128×128`; exige registro próprio em `UnitVisuals` |
+| Humanoide robusto | Orc/Troll/Anão, conforme brief | Massa, passada, altura, equipamento e clipping (`OrcWarrior` como referência técnica) |
 | Humanoide pequeno | Goblin/Gnomo | Escala própria, legibilidade e chão |
 | Humanoide grande | Ogro | Canvas, oclusão, footprint e escala |
 | Humanoide alado | Harpia | Asas, chão/voo, estados e oclusão |
@@ -30,4 +30,4 @@ Classifique separadamente arte e integração: desenho novo de quadrúpede é D;
 
 No Reuse Assessment, inclua para cada linha: componente, fonte e trecho/asset, categoria, justificativa, adaptações, risco artístico, risco técnico, dependências, status de validação e impacto no trabalho (redução estimada/novo trabalho/migração, sem prometer prazo sem evidência).
 
-Orc Berserker requer corpo/rosto/silhueta próprios; recolorir o piloto não basta. Pele, presas, ornamentos, cultura e cores não definidos são propostas a aprovar, não características raciais definitivas. Não confunda afinidade a Job com exclusividade racial.
+Novos personagens ou variantes requerem corpo/rosto/silhueta próprios conforme sua raça e Job; recolorir uma arte existente não basta. Pele, presas, ornamentos, cultura e cores não definidos são propostas a aprovar, não características raciais definitivas. Não confunda afinidade a Job com exclusividade racial.

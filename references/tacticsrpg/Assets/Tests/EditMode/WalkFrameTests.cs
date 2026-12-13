@@ -4,7 +4,7 @@ using TacticsRPG.Presentation;
 namespace TacticsRPG.Tests
 {
     /// <summary>
-    /// Congela o contrato de sincronia do Walk do MVP 3B (`HUMAN_WARRIOR_ANIMATIONS.md` §4):
+    /// Congela o contrato de sincronia do Walk padrão (`UnitView` / `CHARACTER_PIPELINE.md` §6):
     /// 6 quadros, 3 por passo, ciclo completo = 2 passos. A seleção depende só do passo
     /// cumulativo + `t` normalizado (a velocidade 1×/2×/4×/50× já está embutida no `t` pela
     /// `GameSettings.Duration` de MoveAlong — não é multiplicada de novo). Função pura —

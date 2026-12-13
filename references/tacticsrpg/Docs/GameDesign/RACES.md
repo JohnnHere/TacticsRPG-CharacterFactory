@@ -36,7 +36,7 @@
 | Mystical Elf | Arcano | Ressonância arcana | Sobrecarga arcana | Ordens de pesquisa | Raro/contextual | Humanoide |
 | Half Elf | Herança | Dupla herança | Convergência | Comunidades multiculturais | Comum/contextual | Humanoide |
 | Wood Elf | Terreno | Guardião silvestre | Raízes vivas | Clãs florestais | Contextual | Humanoide |
-| High Elf | Disciplina | Maestria de escola | Conjuração refinada | Academias e reinos antigos | Contextual | Humanoide |
+| High Elf | Influência institucional | Rede de influência | Comando de corte | Academias e reinos antigos | Contextual | Humanoide |
 | Lizardfolk | Adaptação ambiental | Escamas adaptativas | Ataque venenoso | Pântanos e cidades ribeirinhas | Contextual | Reptiliano |
 | Harpia / Aviário | Altitude | Natureza alada | Mergulho predatório | Cidades altas e clãs aéreos | Raro/contextual | Alado |
 | Merfolk / Aquático | Água | Locomoção anfíbia | Maré ascendente | Reinos costeiros e submersos | Contextual | Anfíbio |
@@ -63,7 +63,7 @@
 ## Questões em aberto
 - Quem pode ser recrutado em cada ato, e por qual facção?
 - Quais raças possuem linhagens/subespécies selecionáveis e quais são culturas?
-- Como cura, ressurreição e status interagem com Undead, Demon e Golem?
+- *(Resolvido na proposta v0.2 — ver `RACIAL_ABILITIES.md` §Matriz Canônica de Cura, Reparo e Status)* Interação de cura, reparo e status com Undead, Demon e Constructo/Golem.
 - Quais formas do Lobisomem substituem equipamento/ações?
 - Como voo e locomoção aquática funcionam em mapas sem água ou altitude?
 - Como equipamentos e sprites se adaptam a anatomias distintas?

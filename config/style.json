@@ -1,16 +1,15 @@
 {
   "id": "tactics-core-v1",
   "status": "derived-from-source-approved-direction",
-  "anchor": "references/tacticsrpg/Docs/Art/References/character_style_anchor_v1.png",
-  "anchorRole": "Linguagem visual global; nao copiar identidade, roupa ou paleta do Hero para outras racas.",
-  "pilotRole": "Human Warrior Pilot representa Hero no sandbox; referencia de implementacao e leitura, nao protagonista definitivo nem padrao universal.",
+  "anchor": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+  "anchorRole": "Referencia visual vigente (OrcWarrior / orc-v1): linguagem pixel art, qualidade de materiais e sombreamento, leitura tatica e politica attack-only-v1; nao copiar anatomia, pele verde ou armadura Orc para outras racas e Jobs.",
   "medium": "sprites 2D em pixel art refinada, em mapa tatico 3D (apresentacao 2.5D/HD-2D inspirada)",
   "principles": [
     "Proporcoes compactas taticas, maturidade, silhueta legivel no zoom do jogo.",
-    "Clusters intencionais, materiais distintos, luz coerente com a ancora observada, detalhe controlado.",
+    "Clusters intencionais, materiais distintos, luz coerente com a referencia vigente (OrcWarrior), detalhe controlado.",
     "Raca, individuo, Job, cultura, faccao, equipamento e forma sao eixos independentes.",
     "Sem espelhamento entre vistas; preservar mao dominante e assimetrias.",
-    "Conceitos e sprites base do personagem ficam sem armas; armas sao assets separados, exibidos somente quando equipados e invocados por uma acao.",
+    "Conceitos e sprites corporais do personagem ficam sem armas; armas sao assets separados, exibidos somente quando equipados e invocados por uma acao (politica attack-only-v1).",
     "Conceito e sprite nativo sao entregas diferentes. Reduzir conceito nao cria sprite pronto.",
     "Camadas 2D precisam de canvas, registro e timeline identicos; sobrepor imagens arbitrarias nao produz roupa compativel.",
     "Cores de pele, presas, cultura e ornamentacao racial ausentes nas fontes permanecem TBD/proposta.",
@@ -25,6 +24,26 @@
   "baselineProfile": {
     "width":128, "height":128, "groundY":126, "ppu":100,
     "counts":{"Idle":4,"Walk":6,"Attack":5,"Hit":3,"Defeat":5},
-    "note":"Baseline do piloto humanoide 1 tile; anatomias diferentes exigem perfil e revisao. Walk atual usa 3 quadros/tile."
+    "legacyFixtureOnly":true,
+    "note":"Fixture legado de exportacao simples 128x128 (97 slots, mantido para compatibilidade da suite factory.test.mjs). Producao ativa usa activeProductionProfile (factory-manifest.json v1)."
+  },
+  "activeProductionProfile": {
+    "manifestSchema": "factory-manifest.json v1",
+    "idleStandard": "idle-balanced-v1",
+    "visibilityPolicy": "attack-only-v1",
+    "bodyCanvas": [128, 128],
+    "bodyGroundY": 126,
+    "bodyPivotNormalized": [0.5, 0.015625],
+    "armedCanvas": [256, 256],
+    "armedGroundY": 190,
+    "armedPivotNormalized": [0.5, 0.2578125],
+    "weaponIconCanvas": [96, 96],
+    "ppu": 100,
+    "recommendedScale": 1.15,
+    "meshType": "FullRect",
+    "idleDurationsMs": [400, 450, 500, 450, 400],
+    "guardrailsContract": "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS.md",
+    "masterPalette": "config/master-materials.gpl",
+    "goldenLineup": "config/golden-lineup.json"
   }
 }

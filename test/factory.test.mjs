@@ -62,7 +62,7 @@ test('fluxo CLI protege gates, registra roupas, exporta baseline e invalida revi
   const dist=inside(path.join(ROOT,'dist'),name);
   const recipeDir=inside(path.join(ROOT,'recipes/jobs'),name);
   try {
-    ok(cli('new','--id',name,'--race','Humano','--job','Warrior'));
+    ok(cli('new','--id',name,'--race','Humano','--job','Warrior','--profile','legacy'));
     const handoffPrompt=fs.readFileSync(path.join(dir,'handoff/prompt.md'),'utf8');
     assert.match(handoffPrompt,/TODA a producao de arte deve acontecer no Aseprite/);
     assert.match(handoffPrompt,/Nao usar image_gen/);
@@ -125,7 +125,9 @@ test('fluxo CLI protege gates, registra roupas, exporta baseline e invalida revi
     assert.deepEqual(fs.readFileSync(archive),archivedBytes);
     assert.equal(activeRecipe('jobs',name).version,1);
     write(archive,'broken');assert.throws(()=>activeRecipe('jobs',name),/alterada/);
-    assert.equal(cli('review','--id','hero-reference','--gate','concept','--decision','approved','--reviewer','TEST','--evidence','must be blocked').status,2);
+    const refOnlySpec={...spec,status:'reference_only'};
+    json(path.join(dir,'character.json'),refOnlySpec);
+    assert.equal(cli('review','--id',name,'--gate','concept','--decision','approved','--reviewer','TEST','--evidence','must be blocked').status,2);
   } finally {
     // Names were generated above and resolved through the package confinement function.
     for(const p of [dir,vdir,dist,recipeDir,recipeDir+'.candidate.json']) fs.rmSync(p,{recursive:true,force:true});

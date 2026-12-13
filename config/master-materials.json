@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "tacticsrpg-master-materials-v1",
+  "paletteVersion": "1.1.0",
+  "gplFile": "config/master-materials.gpl",
+  "purpose": "Rampas compartilhadas de materiais neutros/comuns do mundo TacticsRPG para manter unicidade entre raças, Jobs, armas, props e cenários. Pele racial e cores de Job/facção são adicionadas nos slots variáveis da ficha. Qualquer variante deliberada de rampa neutra (ex.: IRON[1] #181A20 do OrcWarrior guardrails-v11 frente ao Dark Iron #14141A compartilhado) deve ser declarada explicitamente na ficha do personagem.",
+  "declaredAnchorVariants": {
+    "orc-v1.guardrails-v11": {
+      "darkIronRecessHex": "#181A20",
+      "sharedDefaultHex": "#14141A",
+      "note": "Variante deliberada registrada para OrcWarrior v11; novos personagens iniciam pela rampa compartilhada darkIron (#14141A) salvo declaracao explicita em identityProof1x.materialRamps.declaredIndividualOverrides."
+    }
+  },
+  "rules": {
+    "canonicalOutlineInk": "#0C0F12",
+    "allowedOuterInkHexes": ["#000001", "#020203", "#060608", "#0C0F12"],
+    "maxColorsByKind": {
+      "character": 48,
+      "characterArmedComposite": 64,
+      "weapon": 28,
+      "prop": 28,
+      "tile": 24,
+      "icon": 16,
+      "vfx": 12,
+      "portrait": 40
+    },
+    "variableSlotsPerCharacter": {
+      "racialSkinRamp": "4-5 tons específicos da raça (nunca copiar verde Orc para outras raças)",
+      "jobPrimaryClothRamp": "3-4 tons de saturação baixa-média (avg sat 0.20-0.42)",
+      "accentColor": "1-2 tons focais (<= 10% da área do sprite)"
+    }
+  },
+  "ramps": {
+    "ink": ["#020203", "#060608", "#0C0F12"],
+    "darkIron": ["#14141A", "#212228", "#313337", "#4A4C50", "#656669"],
+    "forgedSteel": ["#252B2F", "#535558", "#757678", "#8D8E8F", "#B0B2B4"],
+    "restrainedBronzeGold": ["#4A371C", "#7A5C2A", "#A68440", "#C7AB62"],
+    "leather": ["#1D1919", "#352824", "#3F302A", "#553E35", "#705C49"],
+    "wood": ["#312019", "#392A20", "#533622", "#74502D"],
+    "stone": ["#373837", "#45423E", "#514E48", "#69645A", "#84827D"],
+    "crimsonClothReference": ["#240C16", "#33131C", "#482126", "#5D2E2C"]
+  },
+  "pixellabBasePalette": [
+    "#020203", "#060608", "#0C0F12",
+    "#14141A", "#212228", "#313337", "#4A4C50", "#656669",
+    "#252B2F", "#535558", "#757678", "#8D8E8F", "#B0B2B4",
+    "#4A371C", "#7A5C2A", "#A68440", "#C7AB62",
+    "#1D1919", "#352824", "#3F302A", "#553E35", "#705C49",
+    "#312019", "#392A20", "#533622", "#74502D"
+  ]
+}

@@ -1,0 +1,746 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-02T14:31:53.300Z",
+  "purpose": "Avaliacao factual em copia temporaria do reaproveitamento dos mestres multicamada V10 frente a ancora instalada congelada orc-v1.guardrails-v11.",
+  "installedAnchorPreservedUntouched": true,
+  "installedAnchorPath": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior",
+  "findings": [
+    "Os mestres V10 (architecture-c e composite) preservam as 4 camadas reais ordenadas (weaponBack -> body -> weaponFront -> handFront), cels reais, visibleInterval limpo (0 px de arma fora do intervalo), corpo layers-off integro e duracoes reais do manifesto, reproduzindo os PNGs da V10 com 0 divergencia RGBA.",
+    "Restaurar os mestres V10 diretamente altera milhares de pixels em relacao a V11 instalada (porque a V11 aplicou quantizacao de paleta mestre unificada, fechamento de contorno #0C0F12 no composto final e relighting topo-esquerda em front_l/back_r). Mesmo aplicando calibracao por camada sobre a V10, o fechamento de borda composta e a juncao weaponFront/handFront/body divergem dos PNGs congelados da V11.",
+    "Os mestres V11 atuais tem camada unica (OrcWarrior) e duracao uniforme 100 ms no arquivo .aseprite, divergindo das duracoes do manifesto (ex.: Idle 500 ms no editor vs 2200 ms no manifesto), embora reproduzam 100% dos pixels RGBA instalados.",
+    "Decisao operacional: preservar 100% congelados os PNGs/GUIDs/manifesto da V11 instalada no jogo (unica ancora aprovada) e impor na Factory que todo personagem/revisao futuro parta obrigatoriamente de mestre .aseprite multicamada com duracoes reais verificadas por round-trip."
+  ],
+  "armedEvaluations": [
+    {
+      "clip": "front_r/AttackSwordA",
+      "v10Master": "characters/orc-v1/source/aseprite/final-candidate-v10/architecture-c/front_r/sword-a.aseprite",
+      "v10StructureVsV10Export": {
+        "status": "PASS",
+        "layers": [
+          "weaponBack",
+          "body",
+          "weaponFront",
+          "handFront"
+        ],
+        "celCount": 56,
+        "durationsMs": [
+          30,
+          65,
+          35,
+          50,
+          45,
+          35,
+          30,
+          35,
+          35,
+          100,
+          55,
+          80,
+          45,
+          90
+        ],
+        "layersOffFramesVerified": 14,
+        "rgbaDivergentFrames": 0,
+        "checks": [
+          {
+            "check": "canvas",
+            "status": "PASS",
+            "detail": "256x256 (esperado 256x256)"
+          },
+          {
+            "check": "layer-order",
+            "status": "PASS",
+            "detail": "camadas=[weaponBack -> body -> weaponFront -> handFront]"
+          },
+          {
+            "check": "cels-present",
+            "status": "PASS",
+            "detail": "cels=56"
+          },
+          {
+            "check": "header-export-timing-match",
+            "status": "PASS",
+            "detail": "header=[30,65,35,50,45,35,30,35,35,100,55,80,45,90] export=[30,65,35,50,45,35,30,35,35,100,55,80,45,90]"
+          },
+          {
+            "check": "manifest-durations-match",
+            "status": "PASS",
+            "detail": "export=[30,65,35,50,45,35,30,35,35,100,55,80,45,90] esperado=[30,65,35,50,45,35,30,35,35,100,55,80,45,90]"
+          },
+          {
+            "check": "visible-interval",
+            "status": "PASS",
+            "detail": "interval=[2,11] weaponPx=[0,0,706,706,704,707,712,708,706,708,705,707,0,0]"
+          },
+          {
+            "check": "groundY-F0",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F1",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F2",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F3",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F4",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F5",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F6",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F7",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F8",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F9",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F10",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F11",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F12",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F13",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "rgba-equality",
+            "status": "PASS",
+            "detail": "14/14 quadros RGBA identicos"
+          },
+          {
+            "check": "layers-off-body",
+            "status": "PASS",
+            "detail": "excluded=[weaponBack,weaponFront], frames=14, ok=true"
+          }
+        ]
+      },
+      "v10MasterVsInstalledV11": {
+        "rgbaDivergentFrames": 14,
+        "totalFrames": 14,
+        "totalDivergentPixels": 81084,
+        "maxRgbDelta": 255,
+        "sampleDivergences": [
+          {
+            "frame": 0,
+            "diffPx": 6192,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_00.png"
+          },
+          {
+            "frame": 1,
+            "diffPx": 5867,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_01.png"
+          },
+          {
+            "frame": 2,
+            "diffPx": 6333,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_02.png"
+          },
+          {
+            "frame": 3,
+            "diffPx": 6515,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_03.png"
+          },
+          {
+            "frame": 4,
+            "diffPx": 6368,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_04.png"
+          }
+        ]
+      },
+      "v11FlattenedMasterAudit": {
+        "status": "FAIL",
+        "layers": [
+          "OrcWarrior"
+        ],
+        "durationsMs": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "rgbaMatchesInstalledV11": true,
+        "failedChecks": [
+          {
+            "check": "layer-order",
+            "status": "FAIL",
+            "detail": "orc_sword_a_front_r.aseprite: mestre achatado ou incompleto — camadas reais [OrcWarrior], exigidas na ordem [weaponBack, body, weaponFront, handFront]."
+          },
+          {
+            "check": "manifest-durations-match",
+            "status": "FAIL",
+            "detail": "export=[100,100,100,100,100,100,100,100,100,100,100,100,100,100] esperado=[30,65,35,50,45,35,30,35,35,100,55,80,45,90]"
+          }
+        ]
+      }
+    },
+    {
+      "clip": "front_l/AttackSwordA",
+      "v10Master": "characters/orc-v1/source/aseprite/final-candidate-v10/architecture-c/front_l/sword-a.aseprite",
+      "v10StructureVsV10Export": {
+        "status": "PASS",
+        "layers": [
+          "weaponBack",
+          "body",
+          "weaponFront",
+          "handFront"
+        ],
+        "celCount": 56,
+        "durationsMs": [
+          30,
+          65,
+          35,
+          50,
+          45,
+          35,
+          30,
+          35,
+          35,
+          100,
+          55,
+          80,
+          45,
+          90
+        ],
+        "layersOffFramesVerified": 14,
+        "rgbaDivergentFrames": 0,
+        "checks": [
+          {
+            "check": "canvas",
+            "status": "PASS",
+            "detail": "256x256 (esperado 256x256)"
+          },
+          {
+            "check": "layer-order",
+            "status": "PASS",
+            "detail": "camadas=[weaponBack -> body -> weaponFront -> handFront]"
+          },
+          {
+            "check": "cels-present",
+            "status": "PASS",
+            "detail": "cels=56"
+          },
+          {
+            "check": "header-export-timing-match",
+            "status": "PASS",
+            "detail": "header=[30,65,35,50,45,35,30,35,35,100,55,80,45,90] export=[30,65,35,50,45,35,30,35,35,100,55,80,45,90]"
+          },
+          {
+            "check": "manifest-durations-match",
+            "status": "PASS",
+            "detail": "export=[30,65,35,50,45,35,30,35,35,100,55,80,45,90] esperado=[30,65,35,50,45,35,30,35,35,100,55,80,45,90]"
+          },
+          {
+            "check": "visible-interval",
+            "status": "PASS",
+            "detail": "interval=[2,11] weaponPx=[0,0,703,705,705,707,709,701,705,701,708,709,0,0]"
+          },
+          {
+            "check": "groundY-F0",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F1",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F2",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F3",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F4",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F5",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F6",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F7",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F8",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F9",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F10",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F11",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F12",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F13",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "rgba-equality",
+            "status": "PASS",
+            "detail": "14/14 quadros RGBA identicos"
+          },
+          {
+            "check": "layers-off-body",
+            "status": "PASS",
+            "detail": "excluded=[weaponBack,weaponFront], frames=14, ok=true"
+          }
+        ]
+      },
+      "v10MasterVsInstalledV11": {
+        "rgbaDivergentFrames": 14,
+        "totalFrames": 14,
+        "totalDivergentPixels": 81464,
+        "maxRgbDelta": 255,
+        "sampleDivergences": [
+          {
+            "frame": 0,
+            "diffPx": 6192,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_l_00.png"
+          },
+          {
+            "frame": 1,
+            "diffPx": 5857,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_l_01.png"
+          },
+          {
+            "frame": 2,
+            "diffPx": 6313,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_l_02.png"
+          },
+          {
+            "frame": 3,
+            "diffPx": 6479,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_l_03.png"
+          },
+          {
+            "frame": 4,
+            "diffPx": 6355,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_l_04.png"
+          }
+        ]
+      },
+      "v11FlattenedMasterAudit": {
+        "status": "FAIL",
+        "layers": [
+          "OrcWarrior"
+        ],
+        "durationsMs": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "rgbaMatchesInstalledV11": true,
+        "failedChecks": [
+          {
+            "check": "layer-order",
+            "status": "FAIL",
+            "detail": "orc_sword_a_front_l.aseprite: mestre achatado ou incompleto — camadas reais [OrcWarrior], exigidas na ordem [weaponBack, body, weaponFront, handFront]."
+          },
+          {
+            "check": "manifest-durations-match",
+            "status": "FAIL",
+            "detail": "export=[100,100,100,100,100,100,100,100,100,100,100,100,100,100] esperado=[30,65,35,50,45,35,30,35,35,100,55,80,45,90]"
+          }
+        ]
+      }
+    },
+    {
+      "clip": "back_l/AttackAxe",
+      "v10Master": "characters/orc-v1/source/aseprite/final-candidate-v10/composite/back_l/axe.aseprite",
+      "v10StructureVsV10Export": {
+        "status": "PASS",
+        "layers": [
+          "weaponBack",
+          "body",
+          "weaponFront",
+          "handFront"
+        ],
+        "celCount": 48,
+        "durationsMs": [
+          40,
+          65,
+          35,
+          80,
+          155,
+          35,
+          115,
+          110,
+          130,
+          50,
+          90,
+          100
+        ],
+        "layersOffFramesVerified": 12,
+        "rgbaDivergentFrames": 0,
+        "checks": [
+          {
+            "check": "canvas",
+            "status": "PASS",
+            "detail": "256x256 (esperado 256x256)"
+          },
+          {
+            "check": "layer-order",
+            "status": "PASS",
+            "detail": "camadas=[weaponBack -> body -> weaponFront -> handFront]"
+          },
+          {
+            "check": "cels-present",
+            "status": "PASS",
+            "detail": "cels=48"
+          },
+          {
+            "check": "header-export-timing-match",
+            "status": "PASS",
+            "detail": "header=[40,65,35,80,155,35,115,110,130,50,90,100] export=[40,65,35,80,155,35,115,110,130,50,90,100]"
+          },
+          {
+            "check": "manifest-durations-match",
+            "status": "PASS",
+            "detail": "export=[40,65,35,80,155,35,115,110,130,50,90,100] esperado=[40,65,35,80,155,35,115,110,130,50,90,100]"
+          },
+          {
+            "check": "visible-interval",
+            "status": "PASS",
+            "detail": "interval=[2,8] weaponPx=[0,0,677,676,675,676,678,674,675,0,0,0]"
+          },
+          {
+            "check": "groundY-F0",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F1",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F2",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F3",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F4",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F5",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F6",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F7",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F8",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F9",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F10",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "groundY-F11",
+            "status": "PASS",
+            "detail": "bottom=190 (alvo 190)"
+          },
+          {
+            "check": "rgba-equality",
+            "status": "PASS",
+            "detail": "12/12 quadros RGBA identicos"
+          },
+          {
+            "check": "layers-off-body",
+            "status": "PASS",
+            "detail": "excluded=[weaponBack,weaponFront], frames=12, ok=true"
+          }
+        ]
+      },
+      "v10MasterVsInstalledV11": {
+        "rgbaDivergentFrames": 12,
+        "totalFrames": 12,
+        "totalDivergentPixels": 67161,
+        "maxRgbDelta": 255,
+        "sampleDivergences": [
+          {
+            "frame": 0,
+            "diffPx": 5656,
+            "maxDelta": 39,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackAxe\\orc_axe_back_l_00.png"
+          },
+          {
+            "frame": 1,
+            "diffPx": 5691,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackAxe\\orc_axe_back_l_01.png"
+          },
+          {
+            "frame": 2,
+            "diffPx": 6098,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackAxe\\orc_axe_back_l_02.png"
+          },
+          {
+            "frame": 3,
+            "diffPx": 6096,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackAxe\\orc_axe_back_l_03.png"
+          },
+          {
+            "frame": 4,
+            "diffPx": 5950,
+            "maxDelta": 255,
+            "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackAxe\\orc_axe_back_l_04.png"
+          }
+        ]
+      },
+      "v11FlattenedMasterAudit": {
+        "status": "FAIL",
+        "layers": [
+          "OrcWarrior"
+        ],
+        "durationsMs": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100
+        ],
+        "rgbaMatchesInstalledV11": true,
+        "failedChecks": [
+          {
+            "check": "layer-order",
+            "status": "FAIL",
+            "detail": "orc_axe_back_l.aseprite: mestre achatado ou incompleto — camadas reais [OrcWarrior], exigidas na ordem [weaponBack, body, weaponFront, handFront]."
+          },
+          {
+            "check": "manifest-durations-match",
+            "status": "FAIL",
+            "detail": "export=[100,100,100,100,100,100,100,100,100,100,100,100] esperado=[40,65,35,80,155,35,115,110,130,50,90,100]"
+          }
+        ]
+      }
+    }
+  ],
+  "perLayerV10ReconstructionTrial": {
+    "clip": "front_r/AttackSwordA",
+    "method": "Applied unify-orc-warrior-v11.lua calibrateFrame per-layer on temp copy of V10 4-layer master (preserving weaponBack/body/weaponFront/handFront and real V10 durationsMs).",
+    "structureStatus": "PASS",
+    "layersPreserved": [
+      "weaponBack",
+      "body",
+      "weaponFront",
+      "handFront"
+    ],
+    "durationsPreserved": [
+      30,
+      65,
+      35,
+      50,
+      45,
+      35,
+      30,
+      35,
+      35,
+      100,
+      55,
+      80,
+      45,
+      90
+    ],
+    "visibleIntervalPassed": true,
+    "layersOffPassed": true,
+    "divergentFramesVsInstalledV11": 10,
+    "totalFrames": 14,
+    "totalDivergentPixelsVsInstalledV11": 106,
+    "maxRgbDeltaVsInstalledV11": 255,
+    "sampleDivergences": [
+      {
+        "frame": 2,
+        "diffPx": 8,
+        "maxDelta": 70,
+        "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_02.png"
+      },
+      {
+        "frame": 3,
+        "diffPx": 9,
+        "maxDelta": 255,
+        "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_03.png"
+      },
+      {
+        "frame": 4,
+        "diffPx": 10,
+        "maxDelta": 70,
+        "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_04.png"
+      },
+      {
+        "frame": 5,
+        "diffPx": 18,
+        "maxDelta": 70,
+        "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_05.png"
+      },
+      {
+        "frame": 6,
+        "diffPx": 8,
+        "maxDelta": 46,
+        "compared": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG\\Assets\\Resources\\Characters\\OrcWarrior\\AttackSwordA\\orc_sword_a_front_r_06.png"
+      }
+    ],
+    "conclusion": "Restaurar as 4 camadas na copia da V10 preserva estrutura, visibleInterval, layers-off e duracoes reais, porem altera pixels na fronteira interna das camadas (weaponFront/handFront sobre body) frente a V11 instalada. A ancora instalada V11 permanece preservada sem modificacao."
+  },
+  "v11IdleMasterAudit": {
+    "status": "FAIL",
+    "layers": [
+      "OrcWarrior"
+    ],
+    "durationsMs": [
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "expectedManifestDurationsMs": [
+      400,
+      450,
+      500,
+      450,
+      400
+    ],
+    "rgbaMatchesInstalledV11": true,
+    "failedChecks": [
+      {
+        "check": "manifest-durations-match",
+        "status": "FAIL",
+        "detail": "export=[100,100,100,100,100] esperado=[400,450,500,450,400]"
+      }
+    ]
+  }
+}

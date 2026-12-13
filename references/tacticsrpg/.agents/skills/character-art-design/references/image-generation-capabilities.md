@@ -15,4 +15,4 @@ Com geração: leia anchor, prepare brief e Reuse Assessment, use referências c
 
 Sem geração: entregue [generation-prompt.md](../templates/generation-prompt.md) preenchido, referências existentes, câmera/pose/anatomia/paleta/luz, resolução alvo e checklist. Nomeie o resultado como instruções; não afirme ter produzido PNG ou animação.
 
-Ferramentas específicas podem impor skill/workflow próprio; siga-o quando realmente disponível. A skill não depende de provedor nem de nomes de APIs. Reavalie capacidade em cada ambiente; snapshot da entrega em [delivery-audit.md](delivery-audit.md).
+Ferramentas específicas podem impor skill/workflow próprio; siga-o quando realmente disponível. A skill não depende de provedor nem de nomes de APIs. Reavalie capacidade em cada ambiente.

@@ -11,9 +11,9 @@ Trabalhe a partir da raiz do TacticsRPG; caminhos `Docs/` e `Assets/` são relat
 
 Identifique o modo: **DESIGN**, **GENERATE**, **ADAPT**, **ANIMATE**, **VALIDATE**, **PREPARE_INTEGRATION**, **INTEGRATE** ou **AUDIT**. Combine modos apenas dentro do pedido autorizado.
 
-Leia `AGENTS.md` quando existir (na auditoria inicial só havia `Docs/AGENTS.md`), `Docs/ART_DIRECTION.md`, `Docs/Art/CHARACTER_PIPELINE.md` e `Docs/Art/Characters/CHARACTER_TEMPLATE.md`. Inspecione `Docs/Art/References/character_style_anchor_v1.png` se houver visão; senão declare a limitação e use as regras escritas. Consulte [project-contract.md](references/project-contract.md) para localizar fontes e divergências. Reuse auditorias recentes, confirmando arquivos alterados e o código pertinente; não releia todo o projeto em tarefas pequenas.
+Leia `AGENTS.md`, `Docs/ART_DIRECTION.md`, `Docs/Art/VISUAL_GUARDRAILS.md`, `Docs/Art/CHARACTER_PIPELINE.md`, `Docs/Art/Characters/CHARACTER_TEMPLATE.md` e `Docs/Art/Characters/ORC_WARRIOR_MVP.md`. Inspecione `Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png` (referência visual vigente da integração Orc Guerreiro) se houver visão; senão declare a limitação e use as regras escritas. Consulte [project-contract.md](references/project-contract.md) para localizar fontes e divergências. Reuse auditorias recentes, confirmando arquivos alterados e o código pertinente; não releia todo o projeto em tarefas pequenas.
 
-Raça, Job, cultura, facção, indivíduo, equipamento e forma são eixos separados. Consulte fontes temáticas somente conforme o personagem. Não invente cânone ausente: marque propostas e `TBD`. O anchor define linguagem visual; o piloto não define protagonista, anatomia universal, roupa ou paleta obrigatória. Preserve pixel art refinada, proporções táticas compactas sem chibi obrigatório, maturidade, clusters limpos, silhueta legível, materiais e iluminação coerentes. Não promova conceitos A/B a cânone.
+Raça, Job, cultura, facção, indivíduo, equipamento e forma são eixos separados. Consulte fontes temáticas somente conforme o personagem. Não invente cânone ausente: marque propostas e `TBD`. O `OrcWarrior` define o padrão de qualidade e linguagem pixel art vigente sem impor anatomia, pele verde ou armadura Orc a outras raças/Jobs. Preserve pixel art refinada, proporções táticas compactas sem chibi obrigatório, maturidade, clusters limpos, silhueta legível, materiais e iluminação coerentes. Não promova conceitos A/B a cânone.
 
 ## Recursos por modo
 
@@ -21,7 +21,6 @@ Raça, Job, cultura, facção, indivíduo, equipamento e forma são eixos separa
 - GENERATE: [image-generation-capabilities.md](references/image-generation-capabilities.md) e [generation-prompt.md](templates/generation-prompt.md). Verifique ferramentas reais nesta sessão antes de prometer arquivos.
 - ANIMATE / PREPARE_INTEGRATION / INTEGRATE: [production.md](references/production.md).
 - VALIDATE / AUDIT: [validation.md](references/validation.md), [validate_character_assets.ps1](scripts/validate_character_assets.ps1) e [review-and-report.md](templates/review-and-report.md).
-- [delivery-audit.md](references/delivery-audit.md) registra a auditoria inicial, testes conceituais e limitações de descoberta; é evidência datada, não contrato canônico.
 
 ## Fluxo e gates
 

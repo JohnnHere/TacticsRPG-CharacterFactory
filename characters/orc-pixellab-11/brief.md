@@ -2,7 +2,7 @@
 
 Orc / Warrior. Status: candidate.
 
-Conceitos e sprites-base mostram corpo e roupa sem armas empunhadas, carregadas ou embainhadas. Armas sao assets independentes e so aparecem quando equipadas e invocadas por uma acao. A espada embutida do Human Warrior Pilot e excecao historica. O runtime atual ainda nao suporta overlays dinamicos de arma.
+Conceitos e sprites corporais mostram corpo e roupa sem armas empunhadas, carregadas ou embainhadas. Armas sao assets independentes e aparecem somente durante visibleInterval do Attack (politica attack-only-v1, como em OrcWarrior). O runtime atual ainda nao suporta overlays dinamicos de arma arbitrarios.
 
 Edite character.json para definir individuo, cultura, faccao, forma, paleta, mao dominante, silhueta/roupa e Reuse Assessment. Regenere com prepare.
 

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-02",
+  "policy": "Registro externo (fora de Assets/Resources/) que governa a entrada e promocao de pacotes da Character Factory. Alterar qualquer arquivo de um pacote apos o aceite invalida o packageTreeSha256 e bloqueia os testes de auditoria.",
+  "frozenBootstrapAnchor": {
+    "runtimeVisualId": "OrcWarrior",
+    "characterId": "orc-v1",
+    "packageId": "orc-v1.guardrails-v11",
+    "resourcesFolder": "Assets/Resources/Characters/OrcWarrior",
+    "manifestSha256": "0fb5f8ff4b7925f0dcd2e86efd93dde39acefa60f736639d73b8e663d352e77f",
+    "packageTreeSha256": "e2a4a55cc2bf00e21369f2988c5b5bd5203d886fb6dd83d25e4c3e27861c426e",
+    "fileCount": 292,
+    "clipCount": 32,
+    "legacyBootstrapExemption": true,
+    "styleReferenceApproval": {
+      "status": "CREATOR_APPROVED",
+      "scope": "Unica ancora de personagem aprovada pelo criador como referencia de estilo visual (linguagem pixel art, contorno, clusters e attack-only-v1).",
+      "approvedAt": "2026-12-02",
+      "evidence": "Docs/Art/AUDITORIA_ANTI_AI_SLOP_PERSONAGENS.md + declaracao explicita do criador em 2026-12-02."
+    },
+    "gate3": {
+      "status": "PENDING_CREATOR",
+      "evidence": "PlayMode da V11 pendente de execucao e decisao visual do criador (632/632 e 2/2 sao evidencias historicas da V10)."
+    }
+  },
+  "promotedPackages": [],
+  "rejectedCandidates": [
+    {
+      "id": "orc-pixellab-01",
+      "level": 3,
+      "reason": "Proporcao (~3.5-4.0 cabecas) e acabamento divergentes da Triade de Calibracao."
+    },
+    {
+      "id": "orc-pixellab-02",
+      "level": 3,
+      "reason": "Proporcao (~3.5-4.0 cabecas) e paleta divergentes da Triade de Calibracao."
+    },
+    {
+      "id": "orc-pixellab-06",
+      "level": 3,
+      "reason": "Silhueta goblinizada voltada a esquerda fora do canone."
+    },
+    {
+      "id": "orc-pixellab-08",
+      "level": 3,
+      "reason": "Proporcao alongada (~6 cabecas) e estilo flat/comic fora de 5.0-5.5 cabecas."
+    },
+    {
+      "id": "orc-pixellab-09",
+      "level": 3,
+      "reason": "Proporcao (~3.5-4.0 cabecas) e paleta plana/comic fora da Triade de Calibracao."
+    }
+  ]
+}

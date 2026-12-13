@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-02T15:07:24.656Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 11,
+    "FAIL": 0,
+    "WARNING": 0,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "orc_idle_front_r_00.png",
+      "sha256": "f1c9a89ceec2e3516f1241934d4e83281e9b78babae5152bdde448c0af20e99e",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 6192,
+        "semiAlpha": 0,
+        "transparent": 10192,
+        "uniqueColors": 24,
+        "bbox": {
+          "minX": 22,
+          "maxX": 105,
+          "minY": 5,
+          "maxY": 126,
+          "w": 84,
+          "h": 122
+        },
+        "footBand": {
+          "centroidX": 61.33,
+          "pixels": 126
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.118,
+          "p90": 0.436,
+          "avg": 0.174
+        },
+        "sat": {
+          "p50": 0.25,
+          "p90": 0.574,
+          "avg": 0.281
+        },
+        "border": {
+          "total": 527,
+          "dark": 527,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -1.99,
+          "dy": -14.44
+        },
+        "materialBuckets": {
+          "greenTone": 0.054,
+          "neutralIron": 0.763,
+          "leatherWood": 0.038,
+          "redCloth": 0.144
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=6192"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=24 (max 48)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-1.99, dy:-14.44); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.281 (max 0.45)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

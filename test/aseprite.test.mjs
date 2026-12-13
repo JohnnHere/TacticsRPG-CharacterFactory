@@ -62,7 +62,7 @@ test('real Aseprite bridge: frames, layers, tags, tilemap, source preservation, 
     assert.throws(()=>exportAseprite(template.manifest),/frame vazio/);
 
     // Only synthetic test data receives synthetic test approvals.
-    createCharacter(name,'Humano','Warrior');character=loadCharacter(name);
+    createCharacter(name,'Humano','Warrior',null,{profileMode:'legacy'});character=loadCharacter(name);
     const png=new PNG({width:128,height:128});png.data.set([220,50,30,255],(126*128+64)*4);
     savePNG(path.join(temp,'body.png'),png);executeAseprite(available.executable,[path.join(temp,'body.png'),'--save-as',path.join(temp,'body.aseprite')]);
     const slot=name.replaceAll('-','_')+'_mvp1_static_128.png';

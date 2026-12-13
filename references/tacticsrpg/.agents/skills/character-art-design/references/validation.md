@@ -5,7 +5,7 @@ Windows PowerShell + System.Drawing estão disponíveis na auditoria inicial. O 
 Da raiz:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/character-art-design/scripts/validate_character_assets.ps1 -AssetRoot Assets/Resources/Characters/WarriorPilot -OutputPath .agents/skills/character-art-design/tests/pilot-report.json
+powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/character-art-design/scripts/validate_character_assets.ps1 -AssetRoot Assets/Resources/Characters/OrcWarrior -ProfilePath <profile.json> -OutputPath <report.json>
 powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/character-art-design/tests/test_validator.ps1
 ```
 

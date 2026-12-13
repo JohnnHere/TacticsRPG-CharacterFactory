@@ -17,17 +17,17 @@ Coloque body_front_r.png e outfit_front_r.png em characters/<id>/source/layers/.
   "schemaVersion": 1,
   "frames": [
     {
-      "slot": "orc_01_mvp1_static_128.png",
+      "slot": "orc_novo_mvp1_static_128.png",
       "layers": ["body_front_r.png", "outfit_front_r.png"]
     }
   ]
 }
 ```
 
-`node src/cli.mjs compose --id orc-01 --manifest characters/orc-01/source/layers.json`
+`node src/cli.mjs compose --id orc-novo --manifest characters/orc-novo/source/layers.json`
 
 Ordem de tras para frente, composicao source-over por pixel. O programa valida todos os frames/caminhos/canvas antes de escrever as saidas. Registra hashes de cada camada em assets.json. Saida existente exige --force. Gate 1 e obrigatorio; para quadros de animacao, a revisao da base/vistas tambem e obrigatoria. Nao adicione uma arma a todos os frames para simular uma arma equipada: a regra e invocar o asset separado apenas na acao correspondente.
 
 ## Reuso real
 
-Separar materiais de roupa na fonte ajuda recoloracoes controladas. Rosto, pele, corpo e assimetrias do individuo permanecem fixos quando troca Job. Armas devem ter assets proprios, encaixes e regras de acao; animação de ataque com espada nao vira tiro de arco so por trocar a arma. Novos movimentos pedem autoria dos quadros e suporte de playback/sincronia no jogo. Clipes do piloto nao sao uma biblioteca universal para 63 Jobs.
+Separar materiais de roupa na fonte ajuda recoloracoes controladas. Rosto, pele, corpo e assimetrias do individuo permanecem fixos quando troca Job. Armas devem ter assets proprios, encaixes e regras de acao; animação de ataque com espada nao vira tiro de arco so por trocar a arma. Novos movimentos pedem autoria dos quadros e suporte de playback/sincronia no jogo. Clipes de um unico individuo (como `OrcWarrior`) nao formam uma biblioteca universal para 63 Jobs.

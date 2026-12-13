@@ -1,22 +1,22 @@
-# Character Production Pipeline v1.0 — Produção reutilizável de personagens
+# Character Production Pipeline v1.3 — Produção reutilizável de personagens
+
+> **Atualização v1.3 (2026-12-10 — Arquitetura canônica Caminho B para criação/ampliação de raças e Jobs, agnóstica de ferramenta):** Toda criação ou expansão de classes (`63` Jobs) e raças (`28` raças) animadas segue obrigatoriamente o **Caminho B (Manequim/Esqueleto 3D Invisível Headless nos bastidores → Verniz e Masterização Pixel Art 2D `128×128` / `256×256` em `.aseprite`)**, **independentemente da ferramenta de geração/acabamento utilizada** (`Pixel Here`, `PixelLab`, Aseprite puro ou qualquer ferramenta futura). Fica banida a animação tática `128×128` por recorte de PNG estático ("boneco de papelão" / `2D cutout`) e o upscale de bases pequenas (`~48–64 px → 128×128`), e passa a ser obrigatório aprovar um **Gate Cirúrgico de 2 Quadros (`1 Idle` + `1 giro/colapso 3D`) lado a lado com `OrcWarrior`** antes de produzir lotes completos (ver §3.1 e §13).
+>
+> **Atualização v1.2 (2026-12-02 — Reconciliação anti-AI-slop, V11 congelada e entrada obrigatória por quarentena):** O **Orc Guerreiro** (`Assets/Resources/Characters/OrcWarrior/`, pacote congelado **`orc-v1.guardrails-v11`**, `291` PNGs em `32` clipes do `factory-manifest.json`, SHA-256 `0fb5f8ff4b7925f0dcd2e86efd93dde39acefa60f736639d73b8e663d352e77f`) é a **única âncora de personagem aprovada pelo criador como referência de estilo visual** (com Gate 3 em PlayMode da V11 registrado separadamente como `PENDING_CREATOR`). Todo pacote novo segue o perfil ativo `factory-manifest-v1`, entra obrigatoriamente por **`Assets/Art/Quarantine/<Id>/`** (com import real via `CharacterFactoryTexturePostprocessor` e preview isolado em `Proving Grounds`), exige hashes válidos + Gate Binário 6/6 + Gate 3 registrados em `Assets/Art/Quarantine/promoted-packages.json` antes de ir para `Assets/Resources/Characters/<Id>/`, e usa ID visual explícito em `UnitVisuals` (preservando a seleção legada do `OrcWarrior`). Dossiê completo em [Characters/ORC_WARRIOR_MVP.md](Characters/ORC_WARRIOR_MVP.md) e guardrails fechados em [VISUAL_GUARDRAILS.md](VISUAL_GUARDRAILS.md).
 
 > **Documento central e autoritativo** para produzir e integrar novos personagens no
 > TacticsRPG. Um agente (ou pessoa) deve conseguir produzir e integrar outro personagem
-> seguindo este documento + `Characters/CHARACTER_TEMPLATE.md`, sem contexto histórico de
-> conversas. Derivado e validado pelo piloto **Human Warrior Pilot**
-> (`Characters/HUMAN_WARRIOR_PILOT.md` — implementação de referência; **não** é template
-> visual obrigatório).
+> seguindo este documento + `VISUAL_GUARDRAILS.md` + `Characters/CHARACTER_TEMPLATE.md`. Toda produção oficial de
+> sprites ocorre no repositório irmão `TacticsRPG-CharacterFactory` (Aseprite `.aseprite` editável como
+> fonte de produção tanto em `PixelLab + Aseprite` quanto em `Aseprite` autônomo).
 >
 > **Modelo de propriedade da documentação:** `ART_DIRECTION.md` = linguagem visual geral ·
-> este arquivo = processo de produção reutilizável · `CHARACTER_TEMPLATE.md` = especificação
-> de novo personagem · `HUMAN_WARRIOR_PILOT.md` = registro do piloto ·
-> `HUMAN_WARRIOR_ANIMATIONS.md` = detalhes de implementação das animações do piloto ·
-> `ROADMAP.md` = marcos · `GAMEPLAY.md` = comportamento verificado (nunca planejamentos).
-> Links entre documentos em vez de duplicação.
+> `VISUAL_GUARDRAILS.md` = regras técnicas fechadas anti-AI-slop · este arquivo = processo de produção reutilizável ·
+> `CHARACTER_TEMPLATE.md` = especificação de novo personagem · `Characters/ORC_WARRIOR_MVP.md` = dossiê da âncora
+> integrada (`OrcWarrior` / `orc-v1.guardrails-v11`) · `ROADMAP.md` = marcos · `GAMEPLAY.md` = comportamento
+> verificado (nunca planejamentos). Links entre documentos em vez de duplicação.
 
-**Versão:** 1.0 (2026-10-11) — consolidado após o piloto (MVP 1–4, visualmente aprovado
-como protótipo reutilizável). Extensões futuras: incrementar a versão e registrar a mudança
-na seção 14.
+**Versão:** 1.3 (2026-12-10) — adoção arquitetural permanente do Caminho B (chassi/manequim 3D headless invisível → verniz Pixel Art 2D agnóstico de ferramenta + Gate Cirúrgico de 2 Quadros), mantendo congelamento V11, proporção `5,0–5,5` cabeças por perfil corporal, contagem de clipes orientada ao manifesto, quarentena obrigatória e ID visual explícito. Extensões futuras: incrementar a versão e registrar na seção 17.
 
 ---
 
@@ -24,270 +24,231 @@ na seção 14.
 
 - **Escopo:** processo completo de produção de um personagem 2D (direções, animações,
   import, integração na Presentation, testes, aprovação) para **humanoides de 1 tile** no
-  padrão validado pelo piloto.
+  padrão da Character Factory (`OrcWarrior`).
 - **Fora do escopo (pontos de extensão futuros, não implementados):** criaturas não
   humanoides, proporções incomuns, voadores, criaturas de múltiplos tiles, invocações,
-  transformações, animação dependente de equipamento, casts de magia distintos, ataques à
-  distância com projéteis, dual wield (ver §12).
+  transformações, overlay dinâmico de arma em tempo real, casts de magia distintos,
+  ataques à distância com projéteis sincronizados, dual wield (ver §12).
 - Este documento **não** cria features: descreve o que está implementado e o que exige
   trabalho novo.
 
-## 2. Baseline implementada (verificada no repositório, 2026-10-11)
+## 2. Baseline implementada (`OrcWarrior` / `orc-v1`, verificada em 2026-11-19)
 
-| Estado visual | Asset | Direções | Quadros | Trigger | Loop? |
-|---|---|---|---|---|---|
-| Estático por direção | `Directions/warrior_pilot_dir_<vista>.png` | 4 | 1 cada | Quando não há clipe para a vista | — |
-| Idle | `Animations/Idle/idle_<vista>_<NN>.png` | 4 | 4/vista | Parado | Sim (0,96 s @1×) |
-| Walk | `Animations/Walk/walk_<vista>_<NN>.png` | 4 | 6/vista | Durante `MoveAlong` real | Ciclo = 2 passos |
-| Attack | `Animations/Attack/attack_<vista>_<NN>.png` | 4 | 5/vista | Qualquer ataque (um shot) | Não |
-| Hit | `Animations/Hit/hit_<vista>_<NN>.png` | 4 | 3/vista | Golpe que ACERTA o piloto (um shot) | Não |
-| Defeat | `Animations/Defeat/defeat_<vista>_<NN>.png` | 4 | 5/vista | Morte do piloto | Trava até a view sumir |
+| Estado visual | Asset em `Characters/OrcWarrior/` | Direções | Quadros | Trigger / Comportamento |
+|---|---|---|---|---|
+| Estático por direção | `Idle/orc_idle_<vista>_00.png` | 4 | 1 cada | Quando não há clipe para a vista |
+| `Idle` | `Idle/orc_idle_<vista>_00..04.png` | 4 | 5/vista | Parado; loop (`durationsMs`, `2200 ms`) |
+| `Walk` (frente / costas) | `Walk/orc_walk_<vista>_<NN>.png` | 4 | 16 frente / 8 costas | Durante `MoveAlong` real (`UsesHalfCycleWalkSteps`: metade por passo) |
+| `AttackUnarmed` | `AttackUnarmed/orc_unarmed_<vista>_00..04.png` | 4 | 5/vista | `128×128`, one-shot (`450 ms`) |
+| `AttackSwordA` / `AttackSwordB` | `AttackSword{A,B}/orc_sword_{a,b}_<vista>_00..13.png` | 4 | 14/vista | `256×256`, one-shot (`730 ms`) |
+| `AttackAxe` | `AttackAxe/orc_axe_<vista>_00..11.png` | 4 | 12/vista | `256×256`, one-shot (`1005 ms`) |
+| `Hit` | `Hit/orc_hit_<vista>_00..04.png` | 4 | 5/vista | Golpe que ACERTA a unidade (`450 ms`, one-shot) |
+| `Defeat` | `Defeat/orc_defeat_<vista>_00..04.png` | 4 | 5/vista | Morte (`700 ms`, trava no quadro `04` caído até sumir) |
+| `Weapons` | `Weapons/{recruit-sword,faceted-sword-b,militia-axe}.png` | — | 3 ícones | `96×96`, ícones de HUD/inspeção Dev |
 
-Total do piloto: **92 quadros de animação** + 4 estáticos direcionais + 1 estático MVP 1
-(fallback). Escala visual ×1,15. Cubo branco de facing **desligado** em unidades com sprite.
-**92/92 metas de animação validadas como Sprite/Single** (52 delas corrigidas de import
-default em 2026-10-11 — ver §8.2).
+Total do `OrcWarrior` (`orc-v1.guardrails-v11`): **32 clipes declarados em `factory-manifest.json`** (`4` vistas × `8` estados/variantes) + `3` ícones de arma = **291 PNGs** + `factory-manifest.json` (`292` arquivos). Para qualquer personagem novo, a contagem de clipes é sempre enumerada diretamente pelas chaves de `clips` em `factory-manifest.json` (sem presumir contagem fixa de 28 ou 32). Escala visual recomendada ×1,15 (`recommendedScale` no manifesto). Cubo branco de facing **desligado** em unidades com sprite. Unidades sem perfil visual oficial mantêm o placeholder procedural limpo (cápsula).
 
 ## 3. Distinção fundamental: concept art ≠ sprite de produção
 
-- **Concept/reference art** define estilo, proporção, silhueta e paleta. Pode ser pintada,
-  suave e em alta resolução.
+- **Concept/reference art** define estilo, proporção, silhueta e paleta.
 - **Sprite de produção (game-ready)** é pixel art em resolução nativa, com transparência,
   clusters de pixel limpos, canvas e pivot definidos.
-- **Ampliar ou reduzir uma concept art NÃO produz sprite válido** — reescala borrado,
-  quebra clusters e destrói a leitura de pixel. Todo sprite de produção nasce da referência,
-  mas é **redesenhado à mão na resolução nativa**.
+- **Ampliar ou reduzir uma concept art NÃO produz sprite válido** — reescala borra,
+  quebra clusters e destrói a leitura de pixel. Toda produção oficial é masterizada em
+  `.aseprite` na resolução nativa dentro da `TacticsRPG-CharacterFactory`.
 
-## 4. Padrões visuais (validados pelo piloto)
+### 3.1 Arquitetura canônica de criação e ampliação de raças e classes (Caminho B — agnóstico de ferramenta)
 
-- Canvas **128×128 px**, RGBA com alfa limpo (sem halo).
-- **Linha do chão em y=126** (coordenada de topo da imagem) em TODOS os frames — pés nunca
-  afundam nem flutuam (o runtime realinha cada quadro por `sprite.bounds`, mas a consistência
-  é responsabilidade da arte — gate 2).
-- Altura de conteúdo ~**100 px** (topo entre y=25–28) — proporções compactas táticas;
-  **não** introduzir proporções novas para um personagem já aprovado.
-- Idle: bob vertical ≤ **2 px**. Walk: passada visível sem deslizar os pés no chão.
-- **Identidade consistente** entre todas as vistas e clipes: paleta, corte de cabelo,
-  equipamento, traços (gate 2). Referência de estilo: `ART_DIRECTION.md` §2.
-- **Proibido espelhar** (`flipX`): assimetrias de corpo, mão dominante e roupa são parte da identidade.
+Para escalar com qualidade equivalente ao `OrcWarrior` através das **28 raças** e **63 classes** (e além de variações de roupa do mesmo corpo), toda criação ou expansão de personagens animados adota permanentemente o **Caminho B**, **independentemente de a etapa 2D usar `Pixel Here`, `PixelLab`, Aseprite puro ou qualquer outra ferramenta de geração de assets**:
+
+1. **Bastidor 3D Invisível (Chassi/Manequim Headless — o jogo continua 100% 2D/HD-2D em sprites):**
+   - Um rig/manequim 3D articulado rodando via script headless (ex.: Blender CLI em background, sem modelagem manual por quadro) resolve tudo aquilo em que difusão 2D pura ou recorte 2D falham: **proporção corporal exata da raça** (`5,0–5,5` cabeças ou perfil `RACES.md`), **4 câmeras diagonais reais** (`front_r`, `front_l`, `back_r`, `back_l` em pitch `35°–40°`, zero `flipX`), **iluminação fixa topo-esquerda `~45°` em degraus chapados (cel/toon stepped, sem degradê liso)**, **ancoragem exata dos pés em `groundY`** e **rotação tridimensional real do corpo** (caminhada, soco cruzado, arco/lança, recuo `Hit` e queda `Defeat` deitando de bruços com volume 3D real no chão), além de passes/máscaras separados para `weaponBack → body → weaponFront → handFront`.
+   - Trocar de classe dentro da mesma raça (ex.: `Orc Warrior` → `Orc Brawler`, `Orc Shaman`, `Orc Berserker`) ou adaptar uma ação para outra anatomia racial (`Elfo`, `Anão`, `Minotauro`) reaproveita animações esqueléticas e câmeras mudando apenas o arquétipo corporal e os acessórios modulares do manequim.
+2. **Verniz Pixel Art 2D Nativo (`128×128` corpo / `256×256` ataque armado) + Mestre `.aseprite`:**
+   - Os passes do manequim 3D nunca entram crus no jogo (proibido aspecto "pré-renderizado anos 90"): eles passam pela camada de estilização/acabamento Pixel Art da ferramenta escolhida (`Pixel Here`, `PixelLab`, LoRA `img2img` treinado **exclusivamente** em traço fino `128×128` sem bases pequenas `~50 px`, pós-processamento OKLab e/ou Aseprite Lua), garantindo contorno `#0C0F12` contínuo de `1 px`, separação interna escura de materiais, clusters intencionais `≥ 2×2 px`, alfa binário `0/255`, paleta travada (`24–48` cores) e empacotamento final em `.aseprite` multicamada editável.
+3. **Caminhos explicitamente banidos (becos sem saída comprovados):**
+   - **Proibido animar por recorte 2D ("boneco de papelão" / `2D cutout` de PNG parado):** fatiar cabeças/braços/pernas 2D não gira o tronco em 3D e faz o `Defeat` parecer afundar em pé na areia movediça.
+   - **Proibido treinar ou gerar a partir de bases pequenas (`~48–64 px`, ex.: Wesnoth/LPC) esticadas para `128×128`:** esticar `2×–2,5×` gera blocos grossos tipo LEGO incompatíveis com a finura de `1 px` do `OrcWarrior`.
+4. **Gate Cirúrgico Anti-Frustração de 2 Quadros (obrigatório antes de qualquer lote):**
+   - Antes de gerar `20` a `32` clipes (~`128`–`291` quadros) de qualquer nova classe, raça ou ajuste de pipeline, produzir e inspecionar **apenas 2 quadros de prova (`1 Idle parado` + `1 quadro de rotação 3D extrema`, como soco cruzado ou `Defeat` caído no chão) lado a lado a `1×`/`2×` com o `OrcWarrior`**. Se os 2 quadros não atingirem paridade visual no olho do criador, corrige-se o chassi/verniz em minutos antes de escalar.
+
+## 4. Padrões visuais
+
+- **Proporção fechada (`VISUAL_GUARDRAILS.md`):** **5,0–5,5 cabeças** para humanoides adultos padrão (cabeça `19–23 px`; `≤ 3,5` chibi e `≥ 6,5` realista proibidos) e **4,0–4,5 cabeças** apenas para `Pequeno`. Alturas úteis em `128×128` (`groundY = 126`) por perfil corporal: `Pequeno` `84–96 px` · `Anão` `96–104 px` · `Humanoide médio` `106–114 px` · `Robusto` `116–122 px` · `Grande` `122–125 px`.
+- Canvas corporal padrão **128×128 px** (`Idle`, `Walk`, `Hit`, `Defeat`, `AttackUnarmed`)
+  e canvas expandido **256×256 px** com corpo centrado (offset `[64, 64]`) para ataques
+  armados em `attack-only-v1`, RGBA8 com alfa estritamente binário (`0/255`, sem halo) e contorno externo `#0C0F12` (`≥ 95%`).
+- **Linha do chão cravada por Custom Pivot (`groundY`):** `y=126` em `128×128` (`pivot=(0.5, 0.015625)`) e `y=190` em `256×256` (`pivot=(0.5, 0.2578125)`), com `SpriteMeshType.FullRect`, garantindo **0 px de deslocamento nos pés** ao trocar entre clipes `128×128` e `256×256`.
+- **Identidade consistente a 1×** entre todas as vistas e clipes (silhueta preta, valores, cor, mão dominante e assimetrias declaradas na ficha). Única âncora de personagem aprovada: `OrcWarrior` (`orc-v1.guardrails-v11`, `ART_DIRECTION.md` §2).
+- **Proibido espelhar** (`flipX` ou máscara espelhada com nova luz): assimetrias de corpo, mão dominante e roupa são parte da identidade; luz fixa em espaço de tela vindo do **topo-esquerda ~45°** nas 4 vistas.
 - Silhueta legível em zoom-out (a câmera chega a 19 unidades).
-- Personagens novos são weapon-independent: conceitos e sprites de corpo ficam sem armas
-  empunhadas, carregadas ou embainhadas. Ver §11; a arma é um asset separado.
+- Personagens novos são **weapon-independent** no corpo: `Idle`, `Walk`, `Hit`, `Defeat` e `AttackUnarmed` ficam sem armas empunhadas, carregadas ou embainhadas (ver §11).
 
 ## 5. Sistema de direções (4 vistas de tela)
 
 - Vistas: `front_l`, `front_r`, `back_l`, `back_r` — rótulos **de tela** (o que o jogador vê:
-  `front_*` mostra o rosto; `back_*` mostra a capa/costas; `_l/_r` = lado da tela).
+  `front_*` mostra o rosto; `back_*` mostra as costas; `_l/_r` = lado da tela).
 - **Mapeamento implementado e testado** (`UnitView.DirectionIndex`, tabela congelada em
   `DirectionMappingTests`): `d = Repeat(yawUnidade − yawCâmera, 360)`; índice =
-  `RoundToInt((d+45)/90) & 3` → `[back_l, back_r, front_r, front_l]`. O yaw da unidade vem do
+  `CeilToInt(d / 90f) & 3` → `[back_l, back_r, front_r, front_l]`. O yaw da unidade vem do
   **Facing do Core** (4 ortogonais — nunca alterado); o yaw da câmera é o real (sobrevive a
-  câmera livre). Especificação completa: `Characters/HUMAN_WARRIOR_DIRECTIONS.md` §2.
+  câmera livre com simetria exata de 90° por setor).
 - Com a câmera quantizada (45°+90k), **as 4 diagonais cobrem 100% dos estados visíveis**.
-  Cardinais puras (`front`, `back`, `profile_*`) só fariam sentido com câmera livre — não
-  produzir agora.
-- **Anatomia consistente:** o personagem é desenhado de verdade em cada vista (nunca
-  espelhado); a mão dominante não muda entre vistas. O sprite do corpo permanece sem arma.
-  Quando uma ação invocar a arma equipada, o asset separado deve respeitar a mão e o encaixe.
+  Cardinais puras (`front`, `back`, `profile_*`) não são produzidas agora.
+- **Anatomia consistente:** o personagem é desenhado em cada vista (nunca espelhado); a mão
+  dominante não muda entre vistas.
 
 ## 6. Requisitos de animação
 
-### 6.1 Contrato do piloto (referência, não limite de engine)
-
-| Clipe | Quadros/vista | Ciclo @1× | Avanço | Loop |
-|---|---|---|---|---|
-| Idle | 4 | 0,96 s (0,24 s/quadro) | Relógio (`Time.deltaTime × GameSettings.AnimationSpeed`) | Sim |
-| Walk | 6 (3/passo) | 2 passos = 0,44 s | `t` da interpolação do passo (`MoveAlong`, `StepTime` = 0,22 s/tile) | Durante o movimento |
-| Attack | 5 (0,09 s) | ~0,45 s | Relógio, um shot | Não |
-| Hit | 3 (0,08 s) | ~0,24 s | Relógio, um shot (só em golpe que acerta) | Não |
-| Defeat | 5 (0,12 s) | ~0,60 s | Relógio, trava até a view sumir | Não |
-
-- **Contagens do piloto são a referência validada, não limite de engine:** o carregador sonda
-  `00..15` por vista e aceita 1–16 quadros; clipes novos/estados novos exigem trabalho de
-  integração (§10).
-- Fase do Walk é **contínua pelo passo cumulativo** (frame 00 não reinicia a cada tile);
-  ciclo par fecha a cada 2 tiles.
-- Transições (precedência **Defeat > Hit > Attack > Walk > Idle**): Idle→Walk no início do
-  `MoveAlong`; Walk→Idle no fim (seguro contra interrupção via `finally`); Attack dispara no
-  início do feedback de ataque; Hit só em golpe que acerta; Defeat na morte e trava até a view
-  ser destruída. Undo/save/load não deixam estado residual (views são recriadas; save é
-  bloqueado durante animação).
+- **Leitura orientada a `factory-manifest.json`:** `UnitVisuals` carrega `recommendedScale` e
+  o mapa `<vista>/<estado>.durationsMs` diretamente do manifesto JSON, suportando durações
+  variáveis por quadro (com fallbacks canônicos em código) e até `MaxFramesPerClip = 32`
+  quadros por clipe/vista.
+- **`Walk` contínuo:** avança pelo mesmo `t` da interpolação do `MoveAlong` (`StepTime = 0,22 s/tile`),
+  em fase contínua pelo passo cumulativo (`UsesHalfCycleWalkSteps`: `frames.Length / 2` por passo).
+- **Transições:** Idle ↔ Walk no início/fim do movimento (`finally`); `PlayOneShot` para
+  `Attack` e `Hit` (só em golpe que acerta); `PlayDefeat` na morte, travando no último quadro
+  (`_overrideEnds = false`, `DefeatFrameIndex`) até a view ser destruída.
 - Giro de câmera durante qualquer animação: só troca a vista (o clock não reinicia).
 
-## 7. Padrão de import no Unity (procedure de validação)
+## 7. Padrão de import no Unity (quarentena e produção)
 
-Por frame/sprite, o `.meta` deve ter exatamente:
+O postprocessor genérico **`Assets/Scripts/Editor/CharacterFactoryTexturePostprocessor.cs`** aplica automaticamente — tanto em **`Assets/Art/Quarantine/<Id>/`** quanto em **`Assets/Resources/Characters/<Id>/`** (sempre que houver `factory-manifest.json`) — os parâmetros idênticos de produção (`OrcWarriorTexturePostprocessor.cs` é fachada compatível):
 
-1. `textureType: 8` (Sprite 2D and UI) — **o defeito mais comum**: metas geradas como
-   `textureType: 0` (textura default) tornam `Resources.Load<Sprite>` nulo (ocorreu 2× no
-   projeto). Verificação rápida: Inspector mostra aba **Sprite** e preview do recorte.
-2. `spriteMode: 1` (Single) · `spritePixelsToUnits: 100` · `filterMode: 0` (Point) ·
-   `enableMipMap: 0` · `alphaIsTransparency: 1`.
-3. Compressão **None** na plataforma Default (`textureCompression: 0` no bloco
-   `DefaultTexturePlatform`; Standalone/WebGL podem ficar em 1 como no aprovado).
-4. GUID único (nunca clonar GUID entre assets); mover/renomear sempre **com o `.meta`**.
-5. Canvas 128×128 e linha do chão y=126 (conferir por medição de pixels opacos).
+1. `textureType: 8` (`Sprite` / `Single`).
+2. `spritePixelsToUnits: 100` · `filterMode: 0` (`Point`) · `mipmapEnabled: false` · `alphaIsTransparency: true`.
+3. `textureCompression: Uncompressed` na plataforma Default (`DefaultTexturePlatform`).
+4. `SpriteMeshType.FullRect` e Custom Pivot normalizado por dimensão (`128×128` → `(0.5, 0.015625)`, `256×256` → `(0.5, 0.2578125)`, `96×96` → `(0.5, 0.5)`).
+5. GUID único (nunca clonar GUID entre assets); mover/renomear sempre **com o `.meta`**.
 
-**Procedure:** após copiar PNGs, (a) conferir se o Unity gerou metas; (b) se geradas com o
-padrão default do projeto (textura), aplicar o template aprovado (clonar um `.meta` aprovado
-preservando o GUID existente do arquivo e trocando nome/spriteID/internalID); (c) validar com
-a checklist da seção 14.1.
-
-## 8. Estrutura de pastas e naming
+## 8. Estrutura de pastas e naming (`Character Factory`)
 
 ```
 Assets/Resources/Characters/<CharacterId>/
-  <character>_mvp1_static_128.png            (estático de fallback)
-  Directions/<character>_dir_<vista>.png     (4 estáticos direcionais)
-  Animations/Idle/<state>_<vista>_<NN>.png   (idle_<vista>_00..)
-  Animations/Walk/walk_<vista>_<NN>.png
-  Animations/Attack/attack_<vista>_<NN>.png
-  Animations/Hit/hit_<vista>_<NN>.png
-  Animations/Defeat/defeat_<vista>_<NN>.png
+  factory-manifest.json
+  Idle/<prefix>_idle_<vista>_<NN>.png
+  Walk/<prefix>_walk_<vista>_<NN>.png
+  AttackUnarmed/<prefix>_unarmed_<vista>_<NN>.png
+  AttackSwordA/<prefix>_sword_a_<vista>_<NN>.png
+  AttackSwordB/<prefix>_sword_b_<vista>_<NN>.png
+  AttackAxe/<prefix>_axe_<vista>_<NN>.png
+  Hit/<prefix>_hit_<vista>_<NN>.png
+  Defeat/<prefix>_defeat_<vista>_<NN>.png
+  Weapons/<weapon-id>.png
 ```
 
 - `<vista>` ∈ {`front_l`, `front_r`, `back_l`, `back_r`} · `<NN>` = `00, 01, …` sem pular
-  índice (máximo sonda: 15) · tudo minúsculo, prefixo = id do personagem.
-- **Nunca** colocar assets de personagem fora de `Resources/` (a carga é por
-  `Resources.Load`).
-- Detalhe do naming do piloto: o fallback MVP 1 e os direcionais usam prefixo
-  `warrior_pilot_` completo; os clipes usam só o nome do estado — manter o padrão por
-  personagem exatamente como no piloto para o carregador funcionar sem ajustes.
+  índice · tudo minúsculo.
+- **Nunca** colocar assets de personagem carregados por `UnitVisuals` fora de `Resources/`
+  (a carga é por `Resources.Load`).
 
-## 9. Integração com a Presentation (o que é reutilizável × o que é do piloto)
+## 9. Integração com a Presentation
 
 Arquitetura atual (toda na Presentation; **Core não conhece visuais**):
 
-| Peça | Reutilizável hoje? | Detalhe |
+| Peça | Papel | Detalhe |
 |---|---|---|
-| `UnitView` (billboard, pés por `bounds`, escala, sombra, Walk sincronizado ao `t` do passo, transições Idle/Walk, one-shots de combate, Defeat travado, fallback em cascata) | **Sim — agnóstica de personagem** | Seleciona quadros por índice de direção; sem branch por personagem |
-| `UnitVisuals.LoadClipByDirection` (sonda `00..15`, cache + re-sonda enquanto houver direção sem clipe) | **Sim** | Genérica por `(pasta, prefixo)` |
-| `UnitView.DirectionIndex` + `DirectionNames` | **Sim** | Testado (`DirectionMappingTests`) |
-| Caminhos `Characters/WarriorPilot/…` e predicado `IsWarriorPilot(unit)` (time 0 + `IsKey` + nome `"Hero"`) | **Não — específico do piloto** | Todo `*FramesFor(unit)`/`SpriteFor`/`ScaleFor`/`DirectionsFor` passa por esse gate |
+| `UnitView` | Billboard, alinhamento por `groundPivot` ou `bounds`, escala, sombra, `Walk` sincronizado ao `t` do passo, `Idle`, one-shots de combate, `Defeat` travado no último quadro | Agnóstica de personagem |
+| `UnitVisuals` | Registro unitário (`IsOrcWarrior`, futuro mapa por `CharacterId`/`RaceId`), leitura de `factory-manifest.json` (`ParseManifestClipDurations`), seleção de variante de ataque por arma (`ResolveOrcWeaponVariant`), sondagem `00..31` com cache | Ponto de entrada para novos perfis |
+| `UnitView.DirectionIndex` + `DirectionNames` | Mapeamento direcional simétrico `CeilToInt` | Testado (`DirectionMappingTests`) |
 
 **Consequência importante: copiar a pasta de PNGs de um novo personagem NÃO o torna
-jogável.** A integração mínima de um segundo humanoide exige (Presentation-only, ~30–60 min
-de código):
+jogável.** A integração mínima de um novo personagem exige registrar o perfil e seu
+seletor em `UnitVisuals` (e, se usar dimensões/pivôs novos, um postprocessor dedicado).
 
-1. Generalizar `UnitVisuals`: trocar o predicado `IsWarriorPilot` + constantes de caminho por
-   uma pequena tabela `characterId → { pasta, escala, estático de fallback }` (sem framework).
-2. Em `BattleSandbox`/dado da unidade, definir qual `characterId` cada unidade usa
-   (hoje: o `Hero` do `MapData`).
-3. Nada mais — `UnitView` não precisa de mudança para um humanoide no mesmo padrão.
+Fallback em cascata: clipe da vista → direcional (`Idle` quadro `00`) → cápsula procedural.
+Sem `flipX` em hipótese alguma. Indicador branco de facing fica **desligado** em unidades com
+sprite.
 
-Fallback em cascata (por estado/vista): clipe → estático MVP 1 → cápsula procedural. Sem
-`flipX` em hipótese alguma. Indicador branco de facing fica **desligado** em unidades com
-sprite (renderer off; GameObject e Facing do Core intactos).
+## 10. Passagem obrigatória: Factory → Quarentena → Jogo (passo a passo)
 
-## 10. Como integrar (passo a passo, Presentation)
+**É proibido copiar um novo pacote diretamente para `Assets/Resources/Characters/` (sob qualquer nome).** O fluxo obrigatório é:
 
-1. Colocar os PNGs em `Assets/Resources/Characters/<Id>/…` (§8) e validar import (§7).
-2. Confirmar contagens: 4 estáticos direcionais + Idle/Walk/Attack/Hit/Defeat por vista.
-3. Registrar o personagem em `UnitVisuals` (gate/caminhos — ver §9) e na unidade de destino
-   (`BattleSandbox.CreateViews` chama os `*FramesFor` — nada a mudar ali para o piloto).
-4. Compilar (0 erros) e rodar a checklist §14.
-5. Aprovação do criador (§15).
+1. **Staging na Factory:** exportar via `node src/cli.mjs export --id <id>` (gera `factory-manifest.json`, `hashes.json`, `unity-handoff-contract.json` e roda `guardrails-check --mode strict` com `0 FAIL` no pacote entregue).
+2. **Entrada em Quarentena:** copiar o pacote (sem `.meta` clonado) para **`Assets/Art/Quarantine/<RuntimeVisualId>/`** (fora de `Assets/Resources/`). `CharacterFactoryTexturePostprocessor` aplica o mesmo import `FullRect` + Custom Pivot da produção.
+3. **Inspeção isolada em jogo (`QuarantinePreviewHarness`):** abrir `Tactics/Inspecionar Quarentena (PlayMode Isolado)` sobre os 4 pisos reais de `Proving Grounds` com a câmera (`Q`/`E`), pós-processamento (`Bloom 1.25`, MSAA off), escala `1×`, velocidade `1×`, corpo sem arma e transição `128×128 ↔ 256×256`.
+4. **Decisão humana + registro externo:** verificar `hashes.json` íntegro (`packageTreeSha256`), registrar decisão humana **6/6** vinculada ao build e **Gate 3 (`CREATOR_APPROVED`)** em `Assets/Art/Quarantine/promoted-packages.json`.
+5. **Promoção para `Assets/Resources/Characters/<RuntimeVisualId>/`:** somente após o passo 4, mover o pacote validado para `Resources/`, registrar o perfil por **ID visual explícito** em `UnitVisuals` (preservando a seleção legada do `OrcWarrior`), compilar (`0` erros/warnings) e rodar `EditMode` (`VisualGuardrailsAuditTests`, `OrcWarriorIntegrationTests`, etc.) + `PlayMode` (§14).
 
-## 11. Política weapon-independent (DECISÃO VISUAL — 2026-10-19)
+## 11. Política weapon-independent e `attack-only-v1` (DECISÃO VISUAL)
 
 Personagens novos são produzidos sem arma empunhada, carregada ou embainhada em conceitos e
-sprites do corpo, incluindo estáticos, Idle, Walk, Hit e Defeat. A roupa, postura e silhueta
-devem identificar raça e Job sem depender da arma.
+sprites corporais (`Idle`, `Walk`, `Hit`, `Defeat` e `AttackUnarmed`). A roupa, postura e
+silhueta devem identificar raça e Job sem depender da arma.
 
-Cada arma é um asset separado. Ela só aparece quando a unidade a tem equipada e a ação/estado
-atual a invoca. A Presentation precisará encaixar o asset na mão correta e sincronizar
-posição, oclusão e tempo com a ação. A implementação atual usa um sprite composto por unidade
-e **não suporta** esse overlay dinâmico; esta decisão define arte e direção futura, não declara
-runtime pronto. A composição offline atual também não simula troca por equipamento/ação.
-
-A espada do Human Warrior Pilot permanece desenhada nos seus sprites como exceção histórica do
-protótipo. Preservar esses assets e suas pendências; não usá-los como template para personagens
-novos nem alterar o piloto por esta decisão.
+Cada arma é um asset independente. Sob a política transitória **`attack-only-v1`** (usada
+pelo `OrcWarrior`), a arma aparece apenas nos clipes de ataque dedicados (`AttackSwordA`,
+`AttackSwordB`, `AttackAxe`), selecionados por `Unit.Weapon` ou override Dev (`[F6]`).
+Overlay dinâmico de arma acoplado em tempo real (mão/socket/oclusão arbitrária) continua
+pendente de implementação futura na Presentation.
 
 ## 12. Reuso e pontos de extensão
 
-**Reutilizável hoje (humanoide 1 tile, padrão do piloto):** jogáveis do time 0, inimigos
-humanoides e NPCs — desde que registrados no gate de `UnitVisuals` e com a pasta de assets
-completa (§10).
+**Reutilizável hoje (humanoide 1 tile, padrão Character Factory):** jogáveis do time 0,
+inimigos humanoides e NPCs — desde que integrados em `UnitVisuals` e com o pacote exportado
+em `Resources/Characters/<Id>/`.
 
-**Exige validação/trabalho novo (não suportado pelo piloto):** criaturas não humanoides ·
-proporções fora do padrão 128×128/100 px · voadores (sem linha de chão) · múltiplos tiles ·
-invocações/transformações (novos estados visuais) · animação dependente de equipamento ·
-overlays de armas independentes, encaixe/oclusão e invocação por ação · cast de magia com
-clipe próprio · sincronização de projéteis com frames · dual wield ·
-tamanhos de canvas diferentes (o runtime tolera, mas a consistência visual e a escala ×1,15
-foram calibradas para 128×128).
+**Exige validação/trabalho novo:** criaturas não humanoides · voadores (sem linha de chão) ·
+múltiplos tiles · invocações/transformações visuais · overlays dinâmicos de armas por socket ·
+cast de magia com clipe próprio · sincronização de projéteis com frames · dual wield.
 
-## 13. How to Produce the Next Character (workflow ordenado)
+## 13. Workflow ordenado para novos personagens
 
-1. **Ler** `AGENTS.md`, este arquivo, `CHARACTER_TEMPLATE.md`, `ART_DIRECTION.md`,
-   `Characters/HUMAN_WARRIOR_DIRECTIONS.md` (mapeamento) e `GAMEPLAY.md` (o que existe).
-2. **Especificar** o personagem preenchendo `CHARACTER_TEMPLATE.md` (identidade, arquétipo,
-   paleta, silhueta, status protótipo/produção).
-3. **Referência visual aprovada** (gate 1) registrada em `Docs/Art/References/`; conceito de personagem sem arma. Armas são propostas/desenhadas como assets separados.
-4. **Produzir os 4 estáticos direcionais weapon-independent** (§5/§8) + estático de fallback; validar import (§7).
-5. **Validar identidade e proporções** em jogo com o estático (gate 2 parcial): silhueta,
-   escala ×1,15, linha do chão, handedness.
-6. **Produzir animações** na ordem do piloto: `idle_front_r` → `walk_front_r` → demais vistas
-   de idle → demais vistas de walk → Attack/Hit/Defeat de `front_r` → demais vistas (§6).
-   Aprovação por lote de vista, não por frame.
-7. **Importar** seguindo §7 (metas com configuração aprovada; GUIDs únicos).
-8. **Integrar** conforme §10 (gate de `UnitVisuals` + unidade de destino).
-9. **Testar** com a checklist §14 (automação + PlayMode manual).
-10. **Registrar** aprovação, defeitos artísticos e pendências no documento do personagem.
-
-Aprovações do criador: gate 1 (referência), gate 2 (consistência entre vistas/clipes), gate 3
-(aprovação final em jogo). Evitar aprovação frame a frame.
+1. **Ler** `AGENTS.md`, este arquivo, `VISUAL_GUARDRAILS.md`, `CHARACTER_TEMPLATE.md`, `ART_DIRECTION.md` e `GAMEPLAY.md`.
+2. **Especificar** o personagem na Factory (`new` usa o perfil ativo `factory-manifest-v1` por padrão) e preencher `CHARACTER_TEMPLATE.md` + `identityProof1x`. Em categoria pendente da Tríade (`Humanoide médio` ou `Pequeno`), apenas **1 piloto de calibração** é autorizado até o aceite da âncora.
+3. **Produzir pelo Caminho B (§3.1) e finalizar em etapas no Aseprite** (`.aseprite` editável com camadas reais e `durationsMs` reais, independentemente de usar `Pixel Here`, `PixelLab` ou Aseprite autônomo): conceito aprovado (Gate 1) → **Gate Cirúrgico de 2 Quadros (`1 Idle front_r` + `1 ação de rotação 3D` como `Attack`/`Defeat` via manequim 3D headless + verniz Pixel Art `128×128` lado a lado com `OrcWarrior`)** → 4 vistas revisadas sem espelhamento (Gate base) → pose-chave e 1 clipe representativo em 1× → expansão por lote (parando na primeira quebra para corrigir o chassi/mestre) → Gate 2 + `export` (`guardrails-check --mode strict` `0 FAIL`, `hashes.json`, `unity-handoff-contract.json`).
+4. **Entrar em Quarentena (`Assets/Art/Quarantine/<Id>/`)** e validar import real (§7) + inspeção isolada em `Proving Grounds` (`QuarantinePreviewHarness`).
+5. **Promover para `Resources/`** somente após hashes válidos, 6/6 humano vinculado ao build e Gate 3 em `Assets/Art/Quarantine/promoted-packages.json`, registrando ID visual explícito em `UnitVisuals`.
+6. **Testar** com a checklist §14 (`EditMode` + `PlayMode`) e registrar dossiê em `Docs/Art/Characters/<PERSONAGEM>.md`.
 
 ## 14. Testes
 
-### 14.1 Verificação técnica (automatizada quando possível)
+### 14.1 Verificação técnica automatizada
 
-1. Compilação 0 erros (Core+Presentation+Tests com o SDK do Unity).
-2. Testes EditMode existentes (`DirectionMappingTests`, `IdleFrameTests`, `WalkFrameTests`,
-   suíte de Core ~140 testes) — rodar no Test Runner quando o editor estiver livre.
-3. Metas: 92/92+ como Sprite/Single (scan de `textureType/spriteMode`).
-4. Mediação de pixels: linha do chão y=126 e altura de conteúdo por frame.
+1. Compilação 0 erros / 0 warnings.
+2. Testes EditMode (`DirectionMappingTests`, `IdleFrameTests`, `WalkFrameTests`, `OrcWarriorIntegrationTests`, `AuditScenarioAndPolishTests` e suíte completa).
+3. Testes PlayMode (`OrcWarriorPlayModeTests`).
+4. Conferência de integridade de metas/pivôs e hashes do pacote (`factory-manifest.json`).
 
-### 14.2 PlayMode manual (obrigatório antes de aprovar)
+### 14.2 PlayMode manual (obrigatório antes de aprovar Gate 3)
 
-1. Import sem erros · 2. 4 estáticos direcionais · 3. Idle nas 4 vistas · 4. Walk nas 4
-vistas · 5. Movimento multi-tile com fase contínua · 6. Q/E durante e após animações ·
-7. Attack toca uma vez · 8. Hit só em acerto · 9. Defeat toca uma vez e some limpo ·
-10. Transições Idle↔Walk↔combate corretas · 11. Escala ×1,15 e pés no chão · 12. Sem
-sprites duplicados/ausentes · 13. Sem textura rosa/ausente · 14. Sem indicador branco ·
-15. Gameplay e outras unidades inalterados · 16. Undo/save/load sem estado residual.
+1. Import sem erros · 2. Idle nas 4 vistas · 3. Walk nas 4 vistas e trajetória multi-tile ·
+4. Giros Q/E durante e após animações · 5. Variantes de Attack (`SwordA`/`SwordB`/`Axe`/`Unarmed`)
+e zero pulo vertical nos pés (`groundY`) · 6. Hit só em acerto · 7. Defeat trava no quadro caído
+até a view sumir · 8. Transições Idle↔Walk↔combate corretas · 9. Escala e sombra sem defeitos ·
+10. Sem indicador branco em unidades com sprite · 11. Undo/snapshots internos sem estado residual.
 
 ### 14.3 Aprovação artística
 
-Silhueta, paleta, handedness, legibilidade em zoom-out, qualidade do loop — **só o criador
-aprova**. Compilar ≠ aprovado.
+Silhueta, paleta, handedness, legibilidade em zoom-out, qualidade dos loops — **só o criador
+aprova**. Compilar e passar nos testes técnicos ≠ Gate 3 aprovado.
 
 ## 15. Critérios de aceite
 
 - [ ] Checklist 14.1 sem falhas.
-- [ ] 14.2 executada e registrada (ou pendências explícitas).
+- [ ] 14.2 executada e registrada.
 - [ ] Gate 3 do criador concedido.
-- [ ] Documento do personagem atualizado (template preenchido, testes, pendências).
-- [ ] Nenhum toque em Core/regras.
+- [ ] Documento do personagem atualizado em `Docs/Art/Characters/`.
+- [ ] Nenhum acoplamento visual no `Core`.
 
-## 16. Limitações conhecidas (v1.0)
+## 16. Limitações conhecidas
 
-- Gate de personagem hardcoded no piloto (`UnitVisuals`) — generalização é o primeiro passo
-  do segundo personagem (§9).
-- Sem sombra direcional dedicada; sprite unlit sobre terreno lit; sorting entre múltiplas
-  unidades com sprite ainda não exercitado (uma unidade com sprite hoje).
-- Sem clipes de esquiva; Hit/Attack/Defeat são one-shots sem blend.
-- Sem suporte a canvas/escala por personagem além do multiplicador ×1,15.
-- Consistência de mão da espada entre vistas do piloto: pendente de decisão de arte.
-- Assets/overlays de arma equipável não têm pacote, encaixe nem render por ação no runtime; personagens novos continuam sem armas nos seus sprites de corpo.
+- Registro de perfis visuais ainda explícito em `UnitVisuals` (por `RaceId`/nome) — generalizar
+  para tabela declarativa quando entrar o 2º personagem da Character Factory.
+- Sem sombra direcional dedicada; sprite unlit sobre terreno lit.
+- Sem clipes de esquiva ou cast mágico dedicado; Hit/Attack/Defeat são one-shots sem blend.
+- Overlay dinâmico de arma arbitrária por socket/oclusão ainda não implementado (coberto
+  temporariamente por variantes de ataque `attack-only-v1`).
 
-## 17. Versionamento e extensão
+## 17. Versionamento
 
-- v1.0 (2026-10-11): consolidação inicial pós-piloto (Idle/Walk/Attack/Hit/Defeat × 4
-  direções + estáticos).
-- 2026-10-19: diretriz do criador torna weapon-independent obrigatório para personagens novos;
-  a espada do piloto permanece exceção histórica. Overlay de arma em runtime segue pendente.
-- Próximas versões previstas: v1.1 multi-personagem (gate em tabela), v1.2 arma como camada
-  (§11), v2.0 estados/criaturas fora do padrão humanoide. Alterar este arquivo somente com
-  verificação no repositório (a implementação é a fonte da verdade).
+- v1.0 (2026-10-11): consolidação inicial com o antigo piloto `WarriorPilot`.
+- v1.0.1 (2026-10-19): diretriz weapon-independent obrigatória para personagens novos.
+- v1.1 (2026-11-19): adoção oficial da `TacticsRPG-CharacterFactory` com `OrcWarrior` (`orc-v1`,
+  `factory-manifest.json`, `UsesGroundPivot` `128×128 ↔ 256×256`, `durationsMs`, `Walk` assimétrico,
+  `attack-only-v1`) e remoção completa do `WarriorPilot` e de conceitos descartados.
+- v1.2 (2026-12-02): congelamento por hash de `orc-v1.guardrails-v11`, reconciliação `5,0–5,5` cabeças e
+  perfis corporais, enumeração de clipes por `factory-manifest.json`, entrada obrigatória por
+  `Assets/Art/Quarantine/<Id>/` com `QuarantinePreviewHarness` e `promoted-packages.json`, e ID visual
+  explícito em `UnitVisuals`.
+- v1.3 (2026-12-10): instituição permanente do **Caminho B** (manequim/esqueleto 3D headless invisível para anatomia, 4 câmeras 2.5D, luz topo-esquerda e movimento 3D real → verniz/masterização Pixel Art 2D nativa em `.aseprite`, agnóstico de ferramenta [`Pixel Here`, `PixelLab`, Aseprite ou outra]), proibição expressa de animação por recorte 2D (`2D cutout`) e de upscale de bases `~48–64 px → 128×128`, e criação do **Gate Cirúrgico de 2 Quadros** lado a lado com `OrcWarrior` antes de qualquer lote completo.
