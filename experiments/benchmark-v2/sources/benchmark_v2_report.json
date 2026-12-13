@@ -1,0 +1,1079 @@
+{
+  "benchmark_version": "local_renderer_v2_benchmark",
+  "default_renderer_preserved": "b1",
+  "promotion_status": "EXPERIMENTAL_PENDING_VISUAL_APPROVAL",
+  "performance": {
+    "shots_rendered": 22,
+    "blender_multipass_total_sec": 33.91,
+    "blender_multipass_sec_per_frame": 1.54,
+    "b1_cpu_mean_ms_per_frame": 778.44,
+    "local_v2_cpu_mean_ms_per_frame": 809.48
+  },
+  "multipass_alignment": {
+    "passes_used": [
+      "cel_rgba",
+      "mat_id",
+      "depth_normal",
+      "object_id",
+      "ao_curv_nz",
+      "anatomy_surface"
+    ],
+    "min_silhouette_iou_across_all_shots": 0.99814,
+    "all_aligned": true
+  },
+  "quality_comparison_summary": {
+    "b1_mean_isolated_pixel_ratio": 0.0513,
+    "local_v2_mean_isolated_pixel_ratio": 0.053,
+    "b1_mean_contrast_p90_p10": 0.3827,
+    "local_v2_mean_contrast_p90_p10": 0.2644,
+    "v2_zero_mixels_all_shots": false,
+    "v2_binary_alpha_all_shots": true,
+    "v2_non_mirror_idle_front_r_vs_l": {
+      "comparable": true,
+      "flipped_mask_iou": 0.7563,
+      "flipped_rgb_match": 0.3128,
+      "literal_mirror": false,
+      "repainted_mirror_suspect": false
+    }
+  },
+  "temporal_qa_coherence": {
+    "Idle": {
+      "b1": {
+        "status": "WARNING",
+        "max_flicker_ratio": 0.0029,
+        "findings_rules": [
+          "HEAD_SIZE_ALTERATION:WARNING"
+        ]
+      },
+      "local_v2": {
+        "status": "WARNING",
+        "max_flicker_ratio": 0.0027,
+        "findings_rules": [
+          "HEAD_SIZE_ALTERATION:WARNING"
+        ],
+        "report_html": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\temporal_qa\\v2_idle\\temporal_report.html"
+      }
+    },
+    "AttackUnarmed": {
+      "b1": {
+        "status": "WARNING",
+        "max_flicker_ratio": 0.0283,
+        "findings_rules": [
+          "BODY_VOLUME_VARIATION:WARNING"
+        ]
+      },
+      "local_v2": {
+        "status": "WARNING",
+        "max_flicker_ratio": 0.0444,
+        "findings_rules": [
+          "BODY_VOLUME_VARIATION:WARNING"
+        ],
+        "report_html": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\temporal_qa\\v2_attackunarmed\\temporal_report.html"
+      }
+    },
+    "Walk": {
+      "b1": {
+        "status": "WARNING",
+        "max_flicker_ratio": 0.0694,
+        "findings_rules": [
+          "FOOT_SLIDING:WARNING",
+          "CHROMATIC_FLICKER:WARNING"
+        ]
+      },
+      "local_v2": {
+        "status": "WARNING",
+        "max_flicker_ratio": 0.0443,
+        "findings_rules": [
+          "FOOT_SLIDING:WARNING"
+        ],
+        "report_html": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\temporal_qa\\v2_walk\\temporal_report.html"
+      }
+    },
+    "Defeat": {
+      "b1": {
+        "status": "FAIL",
+        "max_flicker_ratio": 0.0244,
+        "findings_rules": [
+          "ABRUPT_SCALE_CHANGE:FAIL",
+          "LUMINANCE_VARIATION:WARNING",
+          "LUMINANCE_VARIATION:WARNING",
+          "LIGHT_DIRECTION_INCONSISTENCY:FAIL"
+        ]
+      },
+      "local_v2": {
+        "status": "FAIL",
+        "max_flicker_ratio": 0.0138,
+        "findings_rules": [
+          "ABRUPT_SCALE_CHANGE:FAIL"
+        ],
+        "report_html": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\temporal_qa\\v2_defeat\\temporal_report.html"
+      }
+    }
+  },
+  "reference_metrics_readonly": {
+    "OrcBrawlerV3_Idle": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 5190,
+      "unique_colors": 23,
+      "luminance_mean": 0.3036,
+      "oklab_chroma_mean": 0.0429,
+      "saturation_mean": 0.453,
+      "contrast_p90_p10": 0.322,
+      "value_quantiles": [
+        0.1665,
+        0.2183,
+        0.2768,
+        0.3393,
+        0.4885
+      ],
+      "light_dx": -0.0811,
+      "light_dy": -0.1415,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.0922,
+      "bbox": [
+        27,
+        9,
+        105,
+        126
+      ],
+      "useful_width": 79,
+      "useful_height": 118,
+      "ground_y": 126
+    },
+    "OrcWarriorV11_Idle": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 6192,
+      "unique_colors": 24,
+      "luminance_mean": 0.3004,
+      "oklab_chroma_mean": 0.0181,
+      "saturation_mean": 0.2756,
+      "contrast_p90_p10": 0.3764,
+      "value_quantiles": [
+        0.1665,
+        0.1665,
+        0.2768,
+        0.3393,
+        0.5429
+      ],
+      "light_dx": -0.0087,
+      "light_dy": -0.0484,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.2353,
+      "bbox": [
+        22,
+        5,
+        105,
+        126
+      ],
+      "useful_width": 84,
+      "useful_height": 122,
+      "ground_y": 126
+    },
+    "OrcBrawlerV3_Jab (Impacto)": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 4855,
+      "unique_colors": 21,
+      "luminance_mean": 0.2916,
+      "oklab_chroma_mean": 0.0385,
+      "saturation_mean": 0.4328,
+      "contrast_p90_p10": 0.322,
+      "value_quantiles": [
+        0.1665,
+        0.2183,
+        0.2768,
+        0.3393,
+        0.4885
+      ],
+      "light_dx": -0.0326,
+      "light_dy": -0.139,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.0925,
+      "bbox": [
+        35,
+        5,
+        112,
+        126
+      ],
+      "useful_width": 78,
+      "useful_height": 122,
+      "ground_y": 126
+    },
+    "OrcWarriorV11_Jab (Impacto)": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 4977,
+      "unique_colors": 22,
+      "luminance_mean": 0.2817,
+      "oklab_chroma_mean": 0.0195,
+      "saturation_mean": 0.2846,
+      "contrast_p90_p10": 0.2416,
+      "value_quantiles": [
+        0.1665,
+        0.2183,
+        0.2768,
+        0.3362,
+        0.4081
+      ],
+      "light_dx": 0.0057,
+      "light_dy": -0.0268,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.2013,
+      "bbox": [
+        35,
+        7,
+        113,
+        126
+      ],
+      "useful_width": 79,
+      "useful_height": 120,
+      "ground_y": 126
+    },
+    "OrcBrawlerV3_Walk (Passada)": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 4994,
+      "unique_colors": 20,
+      "luminance_mean": 0.3177,
+      "oklab_chroma_mean": 0.0459,
+      "saturation_mean": 0.4589,
+      "contrast_p90_p10": 0.322,
+      "value_quantiles": [
+        0.1665,
+        0.2276,
+        0.2986,
+        0.4117,
+        0.4885
+      ],
+      "light_dx": -0.0656,
+      "light_dy": -0.114,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.0721,
+      "bbox": [
+        22,
+        8,
+        108,
+        126
+      ],
+      "useful_width": 87,
+      "useful_height": 119,
+      "ground_y": 126
+    },
+    "OrcWarriorV11_Walk (Passada)": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 5733,
+      "unique_colors": 24,
+      "luminance_mean": 0.3145,
+      "oklab_chroma_mean": 0.0179,
+      "saturation_mean": 0.269,
+      "contrast_p90_p10": 0.3817,
+      "value_quantiles": [
+        0.1665,
+        0.1665,
+        0.2768,
+        0.4044,
+        0.5482
+      ],
+      "light_dx": -0.0061,
+      "light_dy": -0.0424,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.2364,
+      "bbox": [
+        17,
+        7,
+        110,
+        126
+      ],
+      "useful_width": 94,
+      "useful_height": 120,
+      "ground_y": 126
+    },
+    "OrcBrawlerV3_Defeat (Queda)": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 2758,
+      "unique_colors": 16,
+      "luminance_mean": 0.3051,
+      "oklab_chroma_mean": 0.0436,
+      "saturation_mean": 0.4599,
+      "contrast_p90_p10": 0.322,
+      "value_quantiles": [
+        0.1665,
+        0.2276,
+        0.2986,
+        0.3737,
+        0.4885
+      ],
+      "light_dx": 0.0014,
+      "light_dy": -0.0479,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.095,
+      "bbox": [
+        3,
+        89,
+        123,
+        126
+      ],
+      "useful_width": 121,
+      "useful_height": 38,
+      "ground_y": 126
+    },
+    "OrcWarriorV11_Defeat (Queda)": {
+      "canvas": [
+        128,
+        128
+      ],
+      "opaque_pixels": 3102,
+      "unique_colors": 18,
+      "luminance_mean": 0.2989,
+      "oklab_chroma_mean": 0.0251,
+      "saturation_mean": 0.3226,
+      "contrast_p90_p10": 0.3046,
+      "value_quantiles": [
+        0.1665,
+        0.1988,
+        0.2529,
+        0.4044,
+        0.4711
+      ],
+      "light_dx": -0.0147,
+      "light_dy": -0.0626,
+      "outline_coverage": 1.0,
+      "isolated_pixel_ratio": 0.2829,
+      "bbox": [
+        3,
+        85,
+        125,
+        126
+      ],
+      "useful_width": 123,
+      "useful_height": 42,
+      "ground_y": 126
+    }
+  },
+  "aseprite": {
+    "local_v2": {
+      "packed": true,
+      "aseprite_path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\local_v2_cpu\\orc_brawler_local_v2.aseprite",
+      "frames": 6,
+      "width": 128,
+      "height": 128,
+      "durations_ms": [
+        300,
+        300,
+        300,
+        300,
+        300,
+        300
+      ],
+      "layers": [
+        "body",
+        "handFront"
+      ],
+      "round_trip_ok": true,
+      "pack_meta": {
+        "command": "pack",
+        "frames": 6,
+        "height": 128,
+        "layers": [
+          "body",
+          "handFront"
+        ],
+        "ok": true,
+        "output_aseprite": "C:/Users/João Orlando/Documents/Pixel Here/outputs/local_renderer_v2_benchmark/local_v2_cpu/orc_brawler_local_v2.aseprite",
+        "width": 128
+      }
+    }
+  },
+  "per_shot_metrics": {
+    "Idle_front_r_00": {
+      "b1": {
+        "ms": 901.17,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3488,
+        "luminance_mean": 0.3425,
+        "isolated_pixel_ratio": 0.0438,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0715,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 906.05,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.224,
+        "luminance_mean": 0.293,
+        "isolated_pixel_ratio": 0.0501,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0552,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99881
+      }
+    },
+    "Idle_front_r_01": {
+      "b1": {
+        "ms": 899.89,
+        "status": "PASS",
+        "mixel_score": 0.0043,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3592,
+        "luminance_mean": 0.3464,
+        "isolated_pixel_ratio": 0.0475,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0823,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 959.83,
+        "status": "PASS",
+        "mixel_score": 0.0065,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2308,
+        "luminance_mean": 0.2942,
+        "isolated_pixel_ratio": 0.0507,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0554,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99885
+      }
+    },
+    "Idle_front_r_02": {
+      "b1": {
+        "ms": 889.29,
+        "status": "PASS",
+        "mixel_score": 0.0115,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3592,
+        "luminance_mean": 0.3468,
+        "isolated_pixel_ratio": 0.0429,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0784,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 941.16,
+        "status": "PASS",
+        "mixel_score": 0.008,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2447,
+        "luminance_mean": 0.2955,
+        "isolated_pixel_ratio": 0.0524,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0533,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99875
+      }
+    },
+    "Idle_front_r_03": {
+      "b1": {
+        "ms": 883.68,
+        "status": "PASS",
+        "mixel_score": 0.0152,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3488,
+        "luminance_mean": 0.3459,
+        "isolated_pixel_ratio": 0.0429,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0811,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 1393.57,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2247,
+        "luminance_mean": 0.2946,
+        "isolated_pixel_ratio": 0.0469,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0524,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99878
+      }
+    },
+    "Idle_front_r_04": {
+      "b1": {
+        "ms": 943.78,
+        "status": "PASS",
+        "mixel_score": 0.0032,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3488,
+        "luminance_mean": 0.3414,
+        "isolated_pixel_ratio": 0.0486,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0739,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 898.65,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2308,
+        "luminance_mean": 0.2929,
+        "isolated_pixel_ratio": 0.0466,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0542,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99889
+      }
+    },
+    "Idle_front_l_00": {
+      "b1": {
+        "ms": 811.08,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.4338,
+        "luminance_mean": 0.3537,
+        "isolated_pixel_ratio": 0.0437,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0881,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 866.58,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2919,
+        "luminance_mean": 0.2988,
+        "isolated_pixel_ratio": 0.0571,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0613,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99887
+      }
+    },
+    "AttackUnarmed_front_r_00": {
+      "b1": {
+        "ms": 884.15,
+        "status": "PASS",
+        "mixel_score": 0.0063,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3592,
+        "luminance_mean": 0.3466,
+        "isolated_pixel_ratio": 0.0438,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0829,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 962.3,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.224,
+        "luminance_mean": 0.2937,
+        "isolated_pixel_ratio": 0.0495,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0544,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.9989
+      }
+    },
+    "AttackUnarmed_front_r_01": {
+      "b1": {
+        "ms": 883.48,
+        "status": "PASS",
+        "mixel_score": 0.0196,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3715,
+        "luminance_mean": 0.3515,
+        "isolated_pixel_ratio": 0.0475,
+        "outline_coverage": 1.0,
+        "light_dx": -0.1104,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 928.5,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2706,
+        "luminance_mean": 0.2993,
+        "isolated_pixel_ratio": 0.0505,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0672,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99876
+      }
+    },
+    "AttackUnarmed_front_r_02": {
+      "b1": {
+        "ms": 736.02,
+        "status": "WARNING",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.3868,
+        "luminance_mean": 0.3475,
+        "isolated_pixel_ratio": 0.0557,
+        "outline_coverage": 1.0,
+        "light_dx": 0.0048,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 977.06,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2919,
+        "luminance_mean": 0.2979,
+        "isolated_pixel_ratio": 0.0545,
+        "outline_coverage": 1.0,
+        "light_dx": 0.0164,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99886
+      }
+    },
+    "AttackUnarmed_front_r_03": {
+      "b1": {
+        "ms": 1034.86,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.3868,
+        "luminance_mean": 0.3532,
+        "isolated_pixel_ratio": 0.0426,
+        "outline_coverage": 1.0,
+        "light_dx": -0.052,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 766.48,
+        "status": "PASS",
+        "mixel_score": 0.0011,
+        "partial_alpha": 0,
+        "unique_colors": 43,
+        "contrast_p90_p10": 0.2521,
+        "luminance_mean": 0.301,
+        "isolated_pixel_ratio": 0.0572,
+        "outline_coverage": 1.0,
+        "light_dx": -0.071,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99899
+      }
+    },
+    "AttackUnarmed_front_r_04": {
+      "b1": {
+        "ms": 871.35,
+        "status": "PASS",
+        "mixel_score": 0.0089,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3488,
+        "luminance_mean": 0.3438,
+        "isolated_pixel_ratio": 0.0481,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0645,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 918.03,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.224,
+        "luminance_mean": 0.294,
+        "isolated_pixel_ratio": 0.0507,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0499,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99887
+      }
+    },
+    "Walk_front_r_00": {
+      "b1": {
+        "ms": 696.06,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.4338,
+        "luminance_mean": 0.3556,
+        "isolated_pixel_ratio": 0.0426,
+        "outline_coverage": 1.0,
+        "light_dx": -0.1454,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 726.05,
+        "status": "PASS",
+        "mixel_score": 0.0008,
+        "partial_alpha": 0,
+        "unique_colors": 43,
+        "contrast_p90_p10": 0.2919,
+        "luminance_mean": 0.2954,
+        "isolated_pixel_ratio": 0.0527,
+        "outline_coverage": 1.0,
+        "light_dx": -0.1132,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99916
+      }
+    },
+    "Walk_front_r_01": {
+      "b1": {
+        "ms": 809.49,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3764,
+        "luminance_mean": 0.3365,
+        "isolated_pixel_ratio": 0.0437,
+        "outline_coverage": 1.0,
+        "light_dx": -0.1301,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 808.8,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2395,
+        "luminance_mean": 0.2867,
+        "isolated_pixel_ratio": 0.0514,
+        "outline_coverage": 1.0,
+        "light_dx": -0.091,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99906
+      }
+    },
+    "Walk_front_r_02": {
+      "b1": {
+        "ms": 1138.38,
+        "status": "PASS",
+        "mixel_score": 0.0076,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3764,
+        "luminance_mean": 0.343,
+        "isolated_pixel_ratio": 0.0419,
+        "outline_coverage": 1.0,
+        "light_dx": -0.034,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 850.79,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2395,
+        "luminance_mean": 0.2878,
+        "isolated_pixel_ratio": 0.0464,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0352,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.999
+      }
+    },
+    "Walk_front_r_03": {
+      "b1": {
+        "ms": 784.35,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3868,
+        "luminance_mean": 0.3509,
+        "isolated_pixel_ratio": 0.0507,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0039,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 794.77,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.224,
+        "luminance_mean": 0.2925,
+        "isolated_pixel_ratio": 0.0431,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0252,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99896
+      }
+    },
+    "Walk_front_r_04": {
+      "b1": {
+        "ms": 875.9,
+        "status": "PASS",
+        "mixel_score": 0.0055,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3764,
+        "luminance_mean": 0.3386,
+        "isolated_pixel_ratio": 0.0446,
+        "outline_coverage": 1.0,
+        "light_dx": -0.039,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 866.37,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2182,
+        "luminance_mean": 0.2882,
+        "isolated_pixel_ratio": 0.0435,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0467,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.9987
+      }
+    },
+    "Walk_front_r_05": {
+      "b1": {
+        "ms": 854.46,
+        "status": "PASS",
+        "mixel_score": 0.0051,
+        "partial_alpha": 0,
+        "unique_colors": 45,
+        "contrast_p90_p10": 0.3868,
+        "luminance_mean": 0.3418,
+        "isolated_pixel_ratio": 0.048,
+        "outline_coverage": 1.0,
+        "light_dx": -0.1341,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 800.96,
+        "status": "PASS",
+        "mixel_score": 0.0155,
+        "partial_alpha": 0,
+        "unique_colors": 44,
+        "contrast_p90_p10": 0.2395,
+        "luminance_mean": 0.288,
+        "isolated_pixel_ratio": 0.0552,
+        "outline_coverage": 1.0,
+        "light_dx": -0.1081,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99903
+      }
+    },
+    "Defeat_front_r_00": {
+      "b1": {
+        "ms": 714.56,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 43,
+        "contrast_p90_p10": 0.3868,
+        "luminance_mean": 0.3389,
+        "isolated_pixel_ratio": 0.086,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0537,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 581.06,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 42,
+        "contrast_p90_p10": 0.242,
+        "luminance_mean": 0.286,
+        "isolated_pixel_ratio": 0.0719,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0433,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.9987
+      }
+    },
+    "Defeat_front_r_01": {
+      "b1": {
+        "ms": 351.06,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 43,
+        "contrast_p90_p10": 0.3439,
+        "luminance_mean": 0.3133,
+        "isolated_pixel_ratio": 0.0634,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0784,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 481.36,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 41,
+        "contrast_p90_p10": 0.2452,
+        "luminance_mean": 0.2743,
+        "isolated_pixel_ratio": 0.0634,
+        "outline_coverage": 1.0,
+        "light_dx": -0.053,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99869
+      }
+    },
+    "Defeat_front_r_02": {
+      "b1": {
+        "ms": 424.77,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 39,
+        "contrast_p90_p10": 0.4338,
+        "luminance_mean": 0.3381,
+        "isolated_pixel_ratio": 0.059,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0581,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 391.65,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 34,
+        "contrast_p90_p10": 0.3868,
+        "luminance_mean": 0.2961,
+        "isolated_pixel_ratio": 0.0447,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0362,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99847
+      }
+    },
+    "Defeat_front_r_03": {
+      "b1": {
+        "ms": 348.77,
+        "status": "PASS",
+        "mixel_score": 0.0034,
+        "partial_alpha": 0,
+        "unique_colors": 36,
+        "contrast_p90_p10": 0.4338,
+        "luminance_mean": 0.3909,
+        "isolated_pixel_ratio": 0.0609,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0389,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 289.28,
+        "status": "PASS",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 27,
+        "contrast_p90_p10": 0.423,
+        "luminance_mean": 0.3202,
+        "isolated_pixel_ratio": 0.0623,
+        "outline_coverage": 1.0,
+        "light_dx": -0.0442,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99814
+      }
+    },
+    "Defeat_front_r_04": {
+      "b1": {
+        "ms": 389.17,
+        "status": "WARNING",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 42,
+        "contrast_p90_p10": 0.4338,
+        "luminance_mean": 0.3823,
+        "isolated_pixel_ratio": 0.0807,
+        "outline_coverage": 1.0,
+        "light_dx": 0.0881,
+        "ground_y": 126
+      },
+      "local_v2": {
+        "ms": 699.36,
+        "status": "WARNING",
+        "mixel_score": 0.0,
+        "partial_alpha": 0,
+        "unique_colors": 42,
+        "contrast_p90_p10": 0.3567,
+        "luminance_mean": 0.3232,
+        "isolated_pixel_ratio": 0.0653,
+        "outline_coverage": 1.0,
+        "light_dx": 0.0201,
+        "ground_y": 126,
+        "multipass_aligned": true,
+        "min_pass_iou": 0.99822
+      }
+    }
+  },
+  "honest_aesthetic_gap_analysis": [
+    "Ganhos reais do Local V2 sobre o B1: eliminação de ruído salpicado (clusters muito mais coesos), sombras de contato direcionais sob queixo/braços/cinto/ombreira, separação muscular por curvatura 3D, dobras de roupa presas ao rest-pose UV (zero flickering), chanfros de couro, reflexos metálicos discretos e contornos internos seletivos (sel-out colorido + tinta escura apenas em oclusão real).",
+    "Diferença estética restante frente à arte externa/piloto (OrcWarrior V11 / OrcBrawler V3): o renderizador determinístico local ainda é limitado pelo nível de micro-escultura geométrica do manequim 3D (pregas profundas da calça, costura fina, expressão facial detalhada como sobrancelha franzida/dentes/cicatrizes, fivelas esculpidas e textura de pintura manual anti-aliased em pixel art). Ele já atinge excelente nível para prototipagem rápida, guias avançados e personagens secundários 100% offline, mas ainda não substitui visualmente acabamento manual/híbrido nos heróis principais."
+  ],
+  "artifacts": {
+    "out_dir": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark",
+    "board_1x_3x_png": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\board_v2_benchmark_1x_3x.png",
+    "board_6x_passes_png": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\board_v2_zoom_6x_passes.png",
+    "compare_gif": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\compare_b1_vs_v2_attack_walk.gif",
+    "frost_style_sample_png": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\local_v2_frost_style\\Idle_front_r_00_frost.png",
+    "report_json": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\local_renderer_v2_benchmark\\benchmark_v2_report.json"
+  }
+}

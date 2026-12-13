@@ -1,0 +1,1095 @@
+{
+  "get_capabilities": {
+    "engine_name": "pixel-here",
+    "engine_version": "0.1.0",
+    "contract_schema_version": "2.0.0",
+    "repo_root": "C:\\Users\\João Orlando\\Documents\\Pixel Here",
+    "cwd_independent": true,
+    "runtime": {
+      "blender_headless": {
+        "available": true,
+        "executable": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\tools\\blender\\blender-4.2.9-windows-x64\\blender.exe",
+        "version": "4.2.9",
+        "error": null
+      },
+      "aseprite_cli": {
+        "available": true,
+        "executable": "F:\\SteamLibrary\\steamapps\\common\\Aseprite\\Aseprite.exe",
+        "version": "Aseprite 1.3.18.6-x64",
+        "error": null
+      },
+      "neural_bg_remover_cpu": true,
+      "gpu": {
+        "available": true,
+        "name": "NVIDIA GeForce RTX 3050",
+        "vram_total_mb": 6144,
+        "soft_vram_limit_mb": 4500,
+        "max_gpu_temp_c": 75,
+        "batch_size": 1
+      },
+      "hardware_profile": "rtx3050-6gb-gentle"
+    },
+    "mcp_tools": {
+      "v1_legacy_preserved": [
+        "doctor",
+        "list_models",
+        "generate_sprite",
+        "generate_variations",
+        "generate_turnaround",
+        "animate_original_character",
+        "mirror_25d",
+        "animate_lpc",
+        "anim_library_search",
+        "render_3d_chassis",
+        "prepare_reference_guide",
+        "masterize_external_art",
+        "postprocess_image",
+        "audit_sprite",
+        "aseprite_pack",
+        "aseprite_unpack",
+        "ingest_dataset",
+        "preflight_check",
+        "catalog_stats",
+        "catalog_search"
+      ],
+      "v2_universal_engine": [
+        "get_capabilities",
+        "validate_character_spec",
+        "analyze_character_reference",
+        "build_character_rig",
+        "render_animation_guides",
+        "masterize_animation",
+        "compare_characters",
+        "export_production_bundle",
+        "get_job_status",
+        "list_motion_clips",
+        "inspect_motion_clip",
+        "create_motion_clip",
+        "retarget_motion",
+        "fit_motion_reference",
+        "render_motion_preview",
+        "export_motion_clip",
+        "validate_style_profile",
+        "analyze_style_reference",
+        "extract_material_palette",
+        "apply_style_profile",
+        "compare_style_profiles",
+        "audit_style_consistency",
+        "audit_animation_consistency",
+        "compare_motion_reference",
+        "inspect_animation_frame",
+        "generate_temporal_report",
+        "render_local_pixel_v2"
+      ],
+      "total_count": 47
+    },
+    "contracts": [
+      "AnimationSpec",
+      "AuditReport",
+      "BodyProfile",
+      "CharacterSpec",
+      "HierarchicalStyleProfile",
+      "MasterizationJob",
+      "MotionClip",
+      "MotionComparisonReport",
+      "ProductionBundle",
+      "RenderJob",
+      "StyleProfile",
+      "StyleProfileBundle",
+      "TemporalAuditReport"
+    ],
+    "temporal_qa": {
+      "runs_on_cpu": true,
+      "audit_domains": [
+        "geometric",
+        "identity",
+        "motion",
+        "chromatic",
+        "cross_direction",
+        "pilot_reference"
+      ],
+      "verdict_levels": [
+        "PASS",
+        "WARNING",
+        "FAIL",
+        "REQUIRES_ARTISTIC_REVIEW"
+      ],
+      "supports_3d_projection_alignment": true,
+      "supports_persistent_identity_features": [
+        "pauldron",
+        "bracers",
+        "belt",
+        "scar",
+        "bandana",
+        "hair",
+        "asymmetry",
+        "accessory",
+        "weapon",
+        "custom"
+      ],
+      "report_formats": [
+        "json",
+        "audit_report_v2_json",
+        "html_offline",
+        "diagnostic_board_png",
+        "triplets_png"
+      ],
+      "game_agnostic": true
+    },
+    "style_engine": {
+      "hierarchy_levels": [
+        "universe",
+        "race",
+        "job",
+        "character",
+        "standalone"
+      ],
+      "supports_multi_parent_inheritance": true,
+      "supports_conflict_detection": true,
+      "supports_external_bundle_adapters": [
+        "pixel_here_native",
+        "character_factory_style_v2"
+      ],
+      "material_segmentation_sources": [
+        "mat_id_pass",
+        "region_masks",
+        "reference_image",
+        "color_assisted_oklab"
+      ],
+      "material_categories": [
+        "outline",
+        "skin",
+        "leather",
+        "cloth",
+        "metal",
+        "hair",
+        "wood",
+        "stone",
+        "accent"
+      ],
+      "palette_modes": [
+        "exact_palette",
+        "restricted_ramps",
+        "reference_matching",
+        "controlled_extension"
+      ],
+      "calibration_controls": [
+        "luminance",
+        "saturation",
+        "contrast",
+        "value_distribution_quantiles",
+        "light_direction",
+        "outline_coverage",
+        "cluster_density",
+        "scale_and_alignment"
+      ],
+      "supports_silhouette_alpha_preservation": true,
+      "game_agnostic": true
+    },
+    "motion_library": {
+      "library_dir": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\assets\\motion_library",
+      "builtin_clips": [
+        "idle_combat",
+        "walk_cycle",
+        "run_cycle",
+        "attack_unarmed_jab",
+        "hit_recoil",
+        "defeat_prone",
+        "dodge_sidestep",
+        "cast_channel",
+        "cheer_victory"
+      ],
+      "supports_retargeting": true,
+      "supports_dominant_hand_mirroring": true,
+      "supports_2d_reference_fit": true,
+      "supports_biomechanical_metrics": [
+        "foot_slip",
+        "ground_clearance",
+        "com_balance",
+        "hyperextension",
+        "telescopic_drift",
+        "foreshortening"
+      ],
+      "supports_v1_backward_compat": true
+    },
+    "chassis3d": {
+      "available": true,
+      "rig_versions": [
+        "v1",
+        "v2"
+      ],
+      "default_rig_version": "v1",
+      "v2_experimental_status": "experimental_pending_approval",
+      "projections": [
+        "PERSP",
+        "ORTHO"
+      ],
+      "body_profile_presets": [
+        "robust_humanoid",
+        "medium_humanoid",
+        "slender_humanoid",
+        "short_humanoid",
+        "robust_orc"
+      ],
+      "body_profile_defaults": {
+        "robust_orc": {
+          "standing_height_m": 1.92,
+          "heads_proportion": 5.2,
+          "shoulder_half_width": 0.36,
+          "articulated_arms": false
+        },
+        "robust_humanoid": {
+          "standing_height_m": 1.9,
+          "heads_proportion": 5.2,
+          "shoulder_half_width": 0.35,
+          "articulated_arms": true
+        },
+        "medium_humanoid": {
+          "standing_height_m": 1.8,
+          "heads_proportion": 5.4,
+          "shoulder_half_width": 0.31,
+          "articulated_arms": true
+        },
+        "slender_humanoid": {
+          "standing_height_m": 1.82,
+          "heads_proportion": 5.6,
+          "shoulder_half_width": 0.28,
+          "articulated_arms": true
+        },
+        "short_humanoid": {
+          "standing_height_m": 1.42,
+          "heads_proportion": 4.6,
+          "shoulder_half_width": 0.3,
+          "articulated_arms": true
+        }
+      },
+      "experimental_body_profiles_v2": {
+        "robust_humanoid": {
+          "parameters": {
+            "name": "robust_humanoid",
+            "preset": "robust_humanoid",
+            "standing_height_m": 1.9,
+            "heads_proportion": 5.2,
+            "shoulder_half_width": 0.345,
+            "chest_half_width": 0.265,
+            "chest_depth": 0.205,
+            "chest_height_ratio": 1.02,
+            "waist_half_width": 0.2,
+            "waist_depth": 0.165,
+            "hip_half_width": 0.205,
+            "hip_depth": 0.175,
+            "arm_length_scale": 1.04,
+            "upper_arm_ratio": 0.525,
+            "forearm_ratio": 0.475,
+            "leg_length_scale": 0.98,
+            "thigh_ratio": 0.515,
+            "shin_ratio": 0.485,
+            "muscle_volume": 1.18,
+            "arm_muscle_scale": 1.14,
+            "torso_muscle_scale": 1.16,
+            "leg_muscle_scale": 1.12,
+            "hand_scale": 1.1,
+            "foot_scale": 1.08,
+            "neck_length_scale": 0.88,
+            "neck_thickness_scale": 1.16,
+            "head_scale": 1,
+            "head_width_scale": 1.04,
+            "head_depth_scale": 1.02,
+            "head_height_scale": 1,
+            "jaw_width_scale": 1.12,
+            "forward_hunch_y": -0.028
+          },
+          "landmarks": {
+            "standing_height": 1.9,
+            "head_height": 0.3654,
+            "effective_heads_proportion": 5.2,
+            "neck_height": 0.0772,
+            "ankle_z": 0.1067,
+            "knee_z": 0.4794,
+            "hip_z": 0.8751,
+            "pelvis_top_z": 1.0025,
+            "spine_lower_top_z": 1.1356,
+            "spine_upper_top_z": 1.2745,
+            "neck_base_z": 1.4574,
+            "head_base_z": 1.5346,
+            "crown_z": 1.9,
+            "shoulder_z": 1.4282,
+            "thigh_len": 0.3957,
+            "shin_len": 0.3727,
+            "upper_arm_len": 0.389,
+            "forearm_len": 0.352,
+            "hand_len": 0.1809,
+            "foot_len": 0.2841,
+            "torso_span": 0.5823,
+            "leg_span": 0.7684
+          }
+        },
+        "medium_humanoid": {
+          "parameters": {
+            "name": "medium_humanoid",
+            "preset": "medium_humanoid",
+            "standing_height_m": 1.8,
+            "heads_proportion": 5.6,
+            "shoulder_half_width": 0.295,
+            "chest_half_width": 0.225,
+            "chest_depth": 0.175,
+            "chest_height_ratio": 1,
+            "waist_half_width": 0.175,
+            "waist_depth": 0.145,
+            "hip_half_width": 0.188,
+            "hip_depth": 0.155,
+            "arm_length_scale": 1,
+            "upper_arm_ratio": 0.525,
+            "forearm_ratio": 0.475,
+            "leg_length_scale": 1,
+            "thigh_ratio": 0.515,
+            "shin_ratio": 0.485,
+            "muscle_volume": 0.98,
+            "arm_muscle_scale": 0.96,
+            "torso_muscle_scale": 0.98,
+            "leg_muscle_scale": 0.98,
+            "hand_scale": 1,
+            "foot_scale": 1,
+            "neck_length_scale": 1,
+            "neck_thickness_scale": 0.96,
+            "head_scale": 1,
+            "head_width_scale": 0.98,
+            "head_depth_scale": 1,
+            "head_height_scale": 1,
+            "jaw_width_scale": 0.96,
+            "forward_hunch_y": -0.012
+          },
+          "landmarks": {
+            "standing_height": 1.8,
+            "head_height": 0.3214,
+            "effective_heads_proportion": 5.6,
+            "neck_height": 0.0771,
+            "ankle_z": 0.0936,
+            "knee_z": 0.4585,
+            "hip_z": 0.846,
+            "pelvis_top_z": 0.9682,
+            "spine_lower_top_z": 1.0959,
+            "spine_upper_top_z": 1.2292,
+            "neck_base_z": 1.4014,
+            "head_base_z": 1.4786,
+            "crown_z": 1.8,
+            "shoulder_z": 1.3739,
+            "thigh_len": 0.3875,
+            "shin_len": 0.3649,
+            "upper_arm_len": 0.3544,
+            "forearm_len": 0.3206,
+            "hand_len": 0.1446,
+            "foot_len": 0.2314,
+            "torso_span": 0.5554,
+            "leg_span": 0.7524
+          }
+        },
+        "slender_humanoid": {
+          "parameters": {
+            "name": "slender_humanoid",
+            "preset": "slender_humanoid",
+            "standing_height_m": 1.84,
+            "heads_proportion": 6,
+            "shoulder_half_width": 0.262,
+            "chest_half_width": 0.195,
+            "chest_depth": 0.148,
+            "chest_height_ratio": 0.98,
+            "waist_half_width": 0.15,
+            "waist_depth": 0.128,
+            "hip_half_width": 0.172,
+            "hip_depth": 0.142,
+            "arm_length_scale": 1.04,
+            "upper_arm_ratio": 0.52,
+            "forearm_ratio": 0.48,
+            "leg_length_scale": 1.05,
+            "thigh_ratio": 0.51,
+            "shin_ratio": 0.49,
+            "muscle_volume": 0.82,
+            "arm_muscle_scale": 0.8,
+            "torso_muscle_scale": 0.84,
+            "leg_muscle_scale": 0.85,
+            "hand_scale": 0.94,
+            "foot_scale": 0.95,
+            "neck_length_scale": 1.14,
+            "neck_thickness_scale": 0.82,
+            "head_scale": 1,
+            "head_width_scale": 0.92,
+            "head_depth_scale": 0.98,
+            "head_height_scale": 1.02,
+            "jaw_width_scale": 0.86,
+            "forward_hunch_y": -0.008
+          },
+          "landmarks": {
+            "standing_height": 1.84,
+            "head_height": 0.3128,
+            "effective_heads_proportion": 5.882,
+            "neck_height": 0.0856,
+            "ankle_z": 0.0909,
+            "knee_z": 0.4913,
+            "hip_z": 0.908,
+            "pelvis_top_z": 1.0262,
+            "spine_lower_top_z": 1.1496,
+            "spine_upper_top_z": 1.2785,
+            "neck_base_z": 1.4416,
+            "head_base_z": 1.5272,
+            "crown_z": 1.84,
+            "shoulder_z": 1.4155,
+            "thigh_len": 0.4167,
+            "shin_len": 0.4004,
+            "upper_arm_len": 0.3732,
+            "forearm_len": 0.3444,
+            "hand_len": 0.1323,
+            "foot_len": 0.214,
+            "torso_span": 0.5336,
+            "leg_span": 0.8171
+          }
+        },
+        "short_humanoid": {
+          "parameters": {
+            "name": "short_humanoid",
+            "preset": "short_humanoid",
+            "standing_height_m": 1.42,
+            "heads_proportion": 4.4,
+            "shoulder_half_width": 0.275,
+            "chest_half_width": 0.22,
+            "chest_depth": 0.18,
+            "chest_height_ratio": 0.96,
+            "waist_half_width": 0.188,
+            "waist_depth": 0.16,
+            "hip_half_width": 0.19,
+            "hip_depth": 0.162,
+            "arm_length_scale": 0.96,
+            "upper_arm_ratio": 0.52,
+            "forearm_ratio": 0.48,
+            "leg_length_scale": 0.9,
+            "thigh_ratio": 0.51,
+            "shin_ratio": 0.49,
+            "muscle_volume": 1.06,
+            "arm_muscle_scale": 1.04,
+            "torso_muscle_scale": 1.06,
+            "leg_muscle_scale": 1.06,
+            "hand_scale": 1.08,
+            "foot_scale": 1.1,
+            "neck_length_scale": 0.78,
+            "neck_thickness_scale": 1.08,
+            "head_scale": 1,
+            "head_width_scale": 1.06,
+            "head_depth_scale": 1.04,
+            "head_height_scale": 1,
+            "jaw_width_scale": 1.06,
+            "forward_hunch_y": -0.018
+          },
+          "landmarks": {
+            "standing_height": 1.42,
+            "head_height": 0.3227,
+            "effective_heads_proportion": 4.4,
+            "neck_height": 0.0604,
+            "ankle_z": 0.0812,
+            "knee_z": 0.3357,
+            "hip_z": 0.6007,
+            "pelvis_top_z": 0.6978,
+            "spine_lower_top_z": 0.7994,
+            "spine_upper_top_z": 0.9054,
+            "neck_base_z": 1.0369,
+            "head_base_z": 1.0973,
+            "crown_z": 1.42,
+            "shoulder_z": 1.0158,
+            "thigh_len": 0.2649,
+            "shin_len": 0.2545,
+            "upper_arm_len": 0.2658,
+            "forearm_len": 0.2454,
+            "hand_len": 0.1568,
+            "foot_len": 0.2556,
+            "torso_span": 0.4362,
+            "leg_span": 0.5194
+          }
+        }
+      },
+      "kit_presets": [
+        "none",
+        "minimal_humanoid",
+        "orc_base",
+        "orc_brawler"
+      ],
+      "supports_custom_attachments": true,
+      "attachment_shape_kinds": [
+        "ellipsoid",
+        "box",
+        "limb",
+        "strap"
+      ],
+      "supports_inline_poses": true,
+      "named_poses": [
+        "attack_unarmed_00",
+        "attack_unarmed_01",
+        "attack_unarmed_02",
+        "attack_unarmed_03",
+        "attack_unarmed_04",
+        "attack_unarmed_peak",
+        "defeat_ground",
+        "idle"
+      ],
+      "named_poses_v2": [
+        "hit_reaction",
+        "idle",
+        "jab_impact",
+        "jab_prep",
+        "jab_return",
+        "prone_defeat",
+        "stride"
+      ],
+      "motion_presets": [
+        "surgical_default",
+        "surgical_v2_pilot",
+        "idle_cycle",
+        "walk_cycle",
+        "attack_unarmed_5f",
+        "hit_cycle",
+        "defeat_cycle",
+        "unarmed_full_playtest"
+      ],
+      "armature_bones": [
+        "chest",
+        "foot.L",
+        "foot.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "neck",
+        "pelvis",
+        "root",
+        "shin.L",
+        "shin.R",
+        "shoulder.L",
+        "shoulder.R",
+        "spine",
+        "thigh.L",
+        "thigh.R",
+        "upper_arm.L",
+        "upper_arm.R"
+      ],
+      "armature_bones_v2": [
+        "chest",
+        "clavicle.L",
+        "clavicle.R",
+        "fingers_dist.L",
+        "fingers_dist.R",
+        "fingers_prox.L",
+        "fingers_prox.R",
+        "foot.L",
+        "foot.R",
+        "forearm.L",
+        "forearm.R",
+        "hand.L",
+        "hand.R",
+        "head",
+        "ik_foot.L",
+        "ik_foot.R",
+        "ik_hand.L",
+        "ik_hand.R",
+        "neck",
+        "pelvis",
+        "pole_elbow.L",
+        "pole_elbow.R",
+        "pole_knee.L",
+        "pole_knee.R",
+        "root",
+        "shin.L",
+        "shin.R",
+        "shoulder.L",
+        "shoulder.R",
+        "spine",
+        "spine_lower",
+        "spine_upper",
+        "thigh.L",
+        "thigh.R",
+        "thumb_base.L",
+        "thumb_base.R",
+        "thumb_tip.L",
+        "thumb_tip.R",
+        "toe.L",
+        "toe.R",
+        "upper_arm.L",
+        "upper_arm.R"
+      ],
+      "supports_ik_fk": true,
+      "supports_joint_limits": true,
+      "supports_muscle_shapekeys": true,
+      "supports_hand_fist_rig": true,
+      "supports_debug_overlay": true,
+      "render_passes": [
+        "cel_rgba",
+        "mat_id",
+        "depth_normal",
+        "object_id",
+        "ao_curv_nz",
+        "anatomy_surface"
+      ],
+      "supports_blend_reopen_verification": true,
+      "local_renderer_v2": {
+        "variant_name": "local_v2",
+        "default_renderer": "b1",
+        "v2_experimental_status": "experimental_pending_visual_approval",
+        "runs_on_cpu": true,
+        "zero_random_noise": true,
+        "supports_style_profile_parametrization": true,
+        "supports_temporal_qa_hook": true,
+        "supports_multilayer_aseprite": true
+      }
+    },
+    "masterization": {
+      "slice_modes": [
+        "single",
+        "portrait",
+        "grid2x2",
+        "grid_rc",
+        "connected_components",
+        "frame_list"
+      ],
+      "palette_modes": [
+        "auto_oklab",
+        "soft_snap",
+        "exact_lock",
+        "ramp_aware_lock"
+      ],
+      "alignment_modes": [
+        "none",
+        "lower_body_iou",
+        "foot_centroid",
+        "waist_median"
+      ],
+      "layer_split_modes": [
+        "single_body",
+        "body_and_ink"
+      ],
+      "supports_cavity_removal": true,
+      "supports_mirror_cheat_relight": true,
+      "supports_luminance_calibration": true,
+      "supports_cool_shadows": true,
+      "supports_cluster_hardening": true,
+      "supports_aseprite_rgba_roundtrip_verification": true
+    },
+    "audit_profiles": [
+      "cozy-48",
+      "retro-lowres",
+      "sidescroller-96",
+      "tactics-128",
+      "tile-64",
+      "universal"
+    ],
+    "models": {
+      "default_core_lora": "pixelhere_local_v10",
+      "available_loras": [
+        "pixelhere_grid_v2",
+        "pixelhere_grid2x2_v1",
+        "pixelhere_local_v10",
+        "pixelhere_local_v9",
+        "pixelhere_local_v8",
+        "pixelhere_local_v7",
+        "pixelhere_local_v6",
+        "pixelhere_local_v6_pre_balance",
+        "pixelhere_local_v5",
+        "pixelhere_local_v4",
+        "pixelhere_local_v3",
+        "pixelhere_local_v2",
+        "pixelhere_local_v1"
+      ]
+    },
+    "supervised_pipeline": {
+      "infrastructure_ready": true,
+      "training_performed": false,
+      "supports_training_pair_contract": true,
+      "supports_mandatory_dry_run": true,
+      "supports_leakage_free_group_split": true,
+      "supports_training_history_guardrail": true,
+      "recommended_primary_architecture": "hybrid_deterministic_neural",
+      "secondary_generative_architecture": "t2i_adapter",
+      "cli_commands": [
+        "paired-dataset inspect",
+        "paired-dataset validate",
+        "paired-dataset dry-run",
+        "paired-dataset export",
+        "training-plan",
+        "benchmark-refiner"
+      ],
+      "catalog_modification_blocked_in_dry_run": true
+    },
+    "job_isolation": {
+      "unique_job_ids": true,
+      "checkpoint_resume": true,
+      "overwrite_protection_default": true,
+      "sha256_integrity": true
+    },
+    "known_limitations": [
+      "Chassi Anatômico 3D V2 (39 ossos, IK/FK, limites articulares, Corrective Smooth, shape keys musculares, PERSP/ORTHO e debug overlay) está disponível como `rig_version='v2'` em modo experimental aguardando aprovação do criador; `rig_version='v1'` permanece padrão de produção.",
+      "Ajuste de poses 2D->3D (`fit_motion_reference`) opera sobre projeção monocular de vista única: não recupera profundidade Z verdadeira de forma única quando há escorço forte ou oclusão de membros; todas as ambiguidades e scores de confiança são reportados explicitamente.",
+      "Retargeting entre anatomias muito extremas (ex.: 1.90m robusto -> 1.42m curto com cabeça 4.4h) preserva comprimentos e limites sem telescópio, mas pode exigir revisão artística de folga de membros/silhueta em poses muito fechadas.",
+      "Temporal QA Engine V1 (auditoria geométrica, identidade persistente, movimento e cromática em CPU) detecta inconsistências mensuráveis e registra incertezas, mas não substitui revisão artística para intenção estética, oclusões complexas sem passe 3D/mat_id ou microdetalhes anatômicos ambíguos em baixa resolução.",
+      "Renderizador Pixel Art Local V2 (`local_v2` / `render_local_pixel_v2`) é 100% determinístico em CPU sobre 6 passes alinhados e melhora substancialmente clusters, sombras de contato, materiais e coerência temporal frente ao B1, mas permanece como variante explícita experimental (B1 mantido como padrão até aprovação visual) e ainda não substitui micro-detalhamento manual em heróis principais.",
+      "Operações síncronas via MCP executam no processo da chamada e gravam checkpoints em disco para retomada; não há daemon de fila assíncrona multi-processo."
+    ]
+  },
+  "doctor": {
+    "version": "0.1.0",
+    "repo_root": "C:\\Users\\João Orlando\\Documents\\Pixel Here",
+    "hardware_profile": "rtx3050-6gb-gentle",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050",
+      "vram_used_mb": 1310,
+      "vram_total_mb": 6144,
+      "temperature_c": 43,
+      "soft_vram_limit_mb": 4500,
+      "max_gpu_temp_c": 75
+    },
+    "neural_bg_remover_cpu": true,
+    "aseprite": {
+      "available": true,
+      "executable": "F:\\SteamLibrary\\steamapps\\common\\Aseprite\\Aseprite.exe",
+      "version": "Aseprite 1.3.18.6-x64",
+      "error": null
+    },
+    "blender_headless": {
+      "available": true,
+      "executable": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\tools\\blender\\blender-4.2.9-windows-x64\\blender.exe",
+      "version": "4.2.9",
+      "error": null
+    },
+    "profiles": [
+      "cozy-48",
+      "retro-lowres",
+      "sidescroller-96",
+      "tactics-128",
+      "tile-64",
+      "universal"
+    ],
+    "default_core_lora": "pixelhere_local_v10",
+    "available_loras": [
+      "pixelhere_grid_v2",
+      "pixelhere_grid2x2_v1",
+      "pixelhere_local_v10",
+      "pixelhere_local_v9",
+      "pixelhere_local_v8",
+      "pixelhere_local_v7",
+      "pixelhere_local_v6",
+      "pixelhere_local_v6_pre_balance",
+      "pixelhere_local_v5",
+      "pixelhere_local_v4",
+      "pixelhere_local_v3",
+      "pixelhere_local_v2",
+      "pixelhere_local_v1"
+    ],
+    "anim_library_packages": 170,
+    "builtin_lpc_recipes": [
+      "lpc_blacksmith",
+      "lpc_farmer",
+      "lpc_gandalf",
+      "lpc_knight",
+      "lpc_orc_warrior",
+      "lpc_villager_f"
+    ],
+    "catalog_db": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\datasets\\catalog.sqlite",
+    "catalog_stats": {
+      "total_assets": 544785,
+      "total_sequences": 27872,
+      "indexed_source_files": 92915,
+      "by_tier": {
+        "owned": 544785
+      },
+      "by_domain": {
+        "character": 235805,
+        "ui": 138988,
+        "tile": 122230,
+        "icon": 12389,
+        "weapon": 10556,
+        "creature": 7934,
+        "vfx": 7121,
+        "prop": 5500,
+        "portrait": 1888,
+        "sprite": 1570,
+        "scene": 804
+      },
+      "by_dataset": {
+        "ogasa_character": 184918,
+        "ogasa_ui": 132821,
+        "ogasa_tile": 105818,
+        "wesnoth": 16169,
+        "universal_lpc_r3": 13992,
+        "universal_lpc_r2": 10764,
+        "ogasa_weapon": 8798,
+        "universal_lpc": 8580,
+        "oga_tile": 8197,
+        "oga_ui": 7753,
+        "oga_creature": 6445,
+        "oga_character": 5516,
+        "oga_vfx": 5238,
+        "oga_icon": 4576,
+        "ogasa_icon": 4559,
+        "ogasa_prop": 3597,
+        "steelcharter": 2756,
+        "oga_prop": 2501,
+        "ogasa_creature": 2498,
+        "oga_desconhecido": 1611,
+        "ogasa_sprite": 1266,
+        "oga_weapon": 1214,
+        "ogasa_portrait": 842,
+        "ogasa_desconhecido": 791,
+        "fantasy_slug": 681,
+        "ogasa_vfx": 571,
+        "oga_portrait": 480,
+        "mystical_farm": 410,
+        "oga_scene": 374,
+        "ogasa_scene": 349,
+        "dont_bring_them_home": 298,
+        "tactics_rpg": 254,
+        "tactics_char_factory": 114,
+        "tactics_rpg_env": 18,
+        "tactics_ideas": 9,
+        "tactics_weapons": 6,
+        "steelcharter_env": 1
+      },
+      "top_grids": [
+        {
+          "grid": "64x64",
+          "count": 391986
+        },
+        {
+          "grid": "64x56",
+          "count": 18289
+        },
+        {
+          "grid": "64x96",
+          "count": 16273
+        },
+        {
+          "grid": "52x64",
+          "count": 10214
+        },
+        {
+          "grid": "72x72",
+          "count": 10079
+        },
+        {
+          "grid": "128x128",
+          "count": 8867
+        },
+        {
+          "grid": "32x32",
+          "count": 8807
+        },
+        {
+          "grid": "16x16",
+          "count": 5560
+        },
+        {
+          "grid": "32x64",
+          "count": 5553
+        },
+        {
+          "grid": "52x56",
+          "count": 5202
+        },
+        {
+          "grid": "192x192",
+          "count": 4223
+        },
+        {
+          "grid": "24x32",
+          "count": 2151
+        }
+      ]
+    }
+  },
+  "list_models": {
+    "loras": [
+      {
+        "name": "pixelhere_grid_v2",
+        "category": "specialists",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\specialists\\pixelhere_grid_v2",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\specialists\\pixelhere_grid_v2\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr2x2",
+        "steps": 1200,
+        "num_samples": 1421
+      },
+      {
+        "name": "pixelhere_grid2x2_v1",
+        "category": "specialists",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\specialists\\pixelhere_grid2x2_v1",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\specialists\\pixelhere_grid2x2_v1\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1000,
+        "num_samples": 1316
+      },
+      {
+        "name": "pixelhere_local_v10",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v10",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v10\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 31057
+      },
+      {
+        "name": "pixelhere_local_v9",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v9",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v9\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 20046
+      },
+      {
+        "name": "pixelhere_local_v8",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v8",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v8\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 21530
+      },
+      {
+        "name": "pixelhere_local_v7",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v7",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v7\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 14615
+      },
+      {
+        "name": "pixelhere_local_v6",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v6",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v6\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 10567
+      },
+      {
+        "name": "pixelhere_local_v6_pre_balance",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v6_pre_balance",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v6_pre_balance\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 20352
+      },
+      {
+        "name": "pixelhere_local_v5",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v5",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v5\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1000,
+        "num_samples": 2333
+      },
+      {
+        "name": "pixelhere_local_v4",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v4",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v4\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1500,
+        "num_samples": 6629
+      },
+      {
+        "name": "pixelhere_local_v3",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v3",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v3\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1400,
+        "num_samples": 5829
+      },
+      {
+        "name": "pixelhere_local_v2",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v2",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v2\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 1200,
+        "num_samples": 5225
+      },
+      {
+        "name": "pixelhere_local_v1",
+        "category": "core",
+        "path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v1",
+        "weights_file": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\models\\core\\pixelhere_local_v1\\pytorch_lora_weights.safetensors",
+        "architecture": "sd15-lora-peft",
+        "trigger_token": "pxlhr",
+        "steps": 450,
+        "num_samples": 931
+      }
+    ],
+    "profiles": [
+      {
+        "name": "cozy-48",
+        "target_size": [
+          48,
+          48
+        ],
+        "max_colors": 28,
+        "outline_mode": "selout",
+        "description": "Perfil Cozy Top-Down RPG 8 direções (estilo Mystical Farm): 48x48, sel-out escuro suave, até 28 cores, pés alinhados em groundY = 46."
+      },
+      {
+        "name": "retro-lowres",
+        "target_size": null,
+        "max_colors": 16,
+        "outline_mode": "none",
+        "description": "Perfil Retrô / Horror baixa resolução (16x24 a 64x64, estilo Don't Bring Them Home / GBA / GBC): paleta enxuta <= 16 cores, clusters limpos, alfa binário."
+      },
+      {
+        "name": "sidescroller-96",
+        "target_size": [
+          96,
+          96
+        ],
+        "max_colors": 32,
+        "outline_mode": "selout",
+        "description": "Perfil Action Side-Scroller (estilo FantasySlug / Metal Slug): 96x96, contorno escuro 1px, até 32 cores, silhueta de alto contraste."
+      },
+      {
+        "name": "tactics-128",
+        "target_size": [
+          128,
+          128
+        ],
+        "max_colors": 40,
+        "outline_mode": "solid",
+        "description": "Perfil RPG Tático HD-2D (inspirado nos guardrails do TacticsRPG): 128x128, contorno 1px #0C0F12, 24-48 cores, luz topo-esquerda 45 graus, groundY = 126."
+      },
+      {
+        "name": "tile-64",
+        "target_size": [
+          64,
+          64
+        ],
+        "max_colors": 20,
+        "outline_mode": "none",
+        "description": "Perfil de Tile de Terreno Seamless 64x64: sem transparência, sem contorno preto externo, luminância e saturação controladas para destacar personagens."
+      },
+      {
+        "name": "universal",
+        "target_size": null,
+        "max_colors": null,
+        "outline_mode": "none",
+        "description": "Perfil livre/generalista: detecta grade nativa automaticamente, limpa alfa binário e remove ruído sem impor contorno ou paleta fixa."
+      }
+    ]
+  }
+}

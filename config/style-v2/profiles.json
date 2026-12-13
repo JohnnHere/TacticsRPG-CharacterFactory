@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 2,
+  "profiles": [
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "UniverseStyleProfile",
+      "id": "universe/tactics",
+      "parents": [],
+      "rules": {
+        "canvas": [
+          128,
+          128
+        ],
+        "groundY": 126,
+        "outline": "#0C0F12",
+        "outlinePx": 1,
+        "alpha": [
+          0,
+          255
+        ],
+        "light": "screen-top-left",
+        "lightDeg": 45,
+        "pitchDeg": [
+          35,
+          40
+        ],
+        "views": [
+          "front_r",
+          "front_l",
+          "back_r",
+          "back_l"
+        ],
+        "flipX": false,
+        "visibility": "attack-only-v1",
+        "animation": "3D-headless",
+        "finish": "aseprite",
+        "shading": "stepped-pixel-clusters",
+        "idle": "idle-balanced-v1",
+        "materials": [],
+        "checks": [
+          "silhouette-1x",
+          "values-1x",
+          "color-1x",
+          "ProvingGrounds",
+          "two-frame-gate"
+        ]
+      },
+      "sources": [
+        "AGENTS.md",
+        "config/style.json",
+        "config/master-materials.json",
+        "config/idle-art-standard-v1.json",
+        "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS.md"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "RaceStyleProfile",
+      "id": "race/orc",
+      "parents": [
+        "universe/tactics@1"
+      ],
+      "rules": {
+        "body": "Robusto",
+        "heads": [
+          5,
+          5.5
+        ],
+        "usefulHeight": [
+          116,
+          122
+        ],
+        "skin": "olive",
+        "hair": "bald",
+        "face": [
+          "mandíbula forte",
+          "presas legíveis",
+          "expressão adulta"
+        ],
+        "variation": [
+          "variar distribuição muscular, rosto, postura e roupa por Job",
+          "confirmar mudança de pele, porte ou personalização individual"
+        ],
+        "checks": [
+          "skin-vs-idle-v11",
+          "portrait-continuity",
+          "unarmed-job-readability"
+        ]
+      },
+      "sources": [
+        "docs/ORC_VISUAL_STANDARD.md",
+        "config/golden-lineup.json",
+        "recipes/races/orc.candidate.json"
+      ],
+      "reference": {
+        "packageId": "orc-v1.guardrails-v11",
+        "gpl": "characters/orc-brawler/playtest-v3/evidence/OrcWarrior_v11.gpl",
+        "groups": {
+          "ink": [
+            0
+          ],
+          "skin": [
+            5,
+            10,
+            14,
+            18,
+            20,
+            22
+          ],
+          "leather": [
+            3,
+            8,
+            12,
+            16,
+            19
+          ],
+          "cloth": [
+            1,
+            4,
+            7,
+            11,
+            15
+          ],
+          "neutral": [
+            2,
+            6,
+            9,
+            13,
+            17,
+            21,
+            23,
+            24,
+            25,
+            26
+          ]
+        },
+        "productionSkin": [
+          5,
+          10,
+          14,
+          18,
+          20
+        ],
+        "shadowIndices": [
+          5,
+          3,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "JobStyleProfile",
+      "id": "job/warrior",
+      "parents": [
+        "universe/tactics@1"
+      ],
+      "rules": {
+        "materials": [
+          "darkIron",
+          "forgedSteel",
+          "leather",
+          "crimsonClothReference"
+        ],
+        "signals": [
+          "massa de proteção nos ombros",
+          "peitoral de placas",
+          "apoio firme"
+        ],
+        "checks": [
+          "plate-highlights"
+        ]
+      },
+      "sources": [
+        "config/frozen-anchors.json",
+        "catalogs/jobs.json"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "JobStyleProfile",
+      "id": "job/brawler",
+      "parents": [
+        "universe/tactics@1"
+      ],
+      "rules": {
+        "materials": [
+          "leather",
+          "crimsonClothReference"
+        ],
+        "signals": [
+          "braços livres",
+          "guarda desarmada",
+          "proteções de antebraço"
+        ],
+        "checks": [
+          "fist-projection",
+          "guard-return",
+          "accessory-continuity"
+        ]
+      },
+      "sources": [
+        "docs/ORC_BRAWLER_PLAYTEST.md",
+        "catalogs/jobs.json"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "JobStyleProfile",
+      "id": "job/archer",
+      "parents": [
+        "universe/tactics@1"
+      ],
+      "rules": {
+        "materials": [
+          "leather",
+          "crimsonClothReference"
+        ],
+        "signals": [
+          "braçal assimétrico",
+          "gibão leve",
+          "postura de vigia"
+        ],
+        "checks": [
+          "distinguish-from-rogue-without-equipment"
+        ]
+      },
+      "sources": [
+        "characters/orc-archer/brief.md",
+        "catalogs/jobs.json"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "CharacterStyleProfile",
+      "id": "character/orc-v1/guardrails-v11",
+      "parents": [
+        "race/orc@1",
+        "job/warrior@1"
+      ],
+      "rules": {
+        "individual": [
+          "placas escuras",
+          "ombreiras com espinhos",
+          "acentos vinho"
+        ]
+      },
+      "character": "orc-v1",
+      "build": "guardrails-v11",
+      "sources": [
+        "config/frozen-anchors.json",
+        "config/master-materials.json"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "CharacterStyleProfile",
+      "id": "character/orc-brawler/playtest-v3",
+      "parents": [
+        "race/orc@1",
+        "job/brawler@1"
+      ],
+      "rules": {
+        "individual": [
+          "movimento experimental histórico",
+          "coque rejeitado, não reproduzir"
+        ]
+      },
+      "character": "orc-brawler",
+      "build": "playtest-v3",
+      "sources": [
+        "characters/orc-brawler/playtest-v3/history.json",
+        "characters/orc-brawler/playtest-v3/evidence/provenance.json"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "CharacterStyleProfile",
+      "id": "character/orc-brawler/playtest-v4",
+      "parents": [
+        "race/orc@1",
+        "job/brawler@1"
+      ],
+      "rules": {
+        "individual": [
+          "careca",
+          "faixa de tecido preservada",
+          "tira diagonal"
+        ]
+      },
+      "character": "orc-brawler",
+      "build": "playtest-v4",
+      "sources": [
+        "characters/orc-brawler/playtest-v4/history.json",
+        "characters/orc-brawler/playtest-v4/evidence/provenance.json"
+      ]
+    },
+    {
+      "schemaVersion": 2,
+      "version": 1,
+      "type": "CharacterStyleProfile",
+      "id": "character/orc-archer/v1",
+      "parents": [
+        "race/orc@1",
+        "job/archer@1"
+      ],
+      "rules": {
+        "individual": [
+          "capuz baixo",
+          "gola vinho",
+          "braçal esquerdo",
+          "orelha intacta"
+        ]
+      },
+      "character": "orc-archer",
+      "build": "v1",
+      "sources": [
+        "characters/orc-archer/brief.md",
+        "characters/orc-archer/v1/C01/nano.txt"
+      ]
+    }
+  ]
+}

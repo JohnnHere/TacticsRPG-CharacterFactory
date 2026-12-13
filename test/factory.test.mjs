@@ -55,6 +55,30 @@ test('catalogos e referencias congeladas preservam baseline 28/63',()=>{
   ok(cli('doctor'));ok(cli('help'));
 });
 
+test('Orc recebe orientação consultiva com os 27 tons reais da V11 sem bloquear variações',()=>{
+  const name='test-orc-'+crypto.randomBytes(5).toString('hex'),dir=charDir(name);
+  try {
+    ok(cli('new','--id',name,'--race','Orc','--job','Archer'));
+    const file=path.join(dir,'character.json'), spec=readJSON(file);
+    spec.appearance.palette=['#0000FF'];
+    json(file,spec);
+    ok(cli('prepare','--id',name,'--purpose','concept'));
+    assert.deepEqual(readJSON(file).appearance.palette,['#0000FF']);
+    const doc='docs/ORC_VISUAL_STANDARD.md', standard=fs.readFileSync(path.join(ROOT,doc),'utf8');
+    const handoff=readJSON(path.join(dir,'handoff/handoff.json'));
+    assert.equal(handoff.documents.find(d=>d.path===doc).sha256,crypto.createHash('sha256').update(standard).digest('hex'));
+    assert.ok(fs.readFileSync(path.join(dir,'handoff/prompt.md'),'utf8').includes(standard));
+    const idle=path.join(ROOT,'dist/orc-v1/guardrails-v11/Assets/Resources/Characters/OrcWarrior/Idle');
+    const colors=new Set();
+    for(const frame of fs.readdirSync(idle).filter(f=>f.endsWith('.png'))) {
+      const {data}=PNG.sync.read(fs.readFileSync(path.join(idle,frame)));
+      for(let i=0;i<data.length;i+=4) if(data[i+3]) colors.add('#'+data.subarray(i,i+3).toString('hex').toUpperCase());
+    }
+    assert.equal(colors.size,27);
+    assert.deepEqual(new Set(standard.match(/#[0-9A-F]{6}/g)),colors);
+  } finally {fs.rmSync(dir,{recursive:true,force:true});}
+});
+
 test('fluxo CLI protege gates, registra roupas, exporta baseline e invalida revisao apos mudanca',()=>{
   // Artifacts are synthetic test fixtures, removed below. Reviews do not concern real artwork.
   const name='test-'+crypto.randomBytes(5).toString('hex'),variant=name+'-archer',dir=charDir(name),vdir=charDir(variant);
@@ -64,6 +88,7 @@ test('fluxo CLI protege gates, registra roupas, exporta baseline e invalida revi
   try {
     ok(cli('new','--id',name,'--race','Humano','--job','Warrior','--profile','legacy'));
     const handoffPrompt=fs.readFileSync(path.join(dir,'handoff/prompt.md'),'utf8');
+    assert.doesNotMatch(handoffPrompt,/Padrão visual recomendado para orcs/);
     assert.match(handoffPrompt,/TODA a producao de arte deve acontecer no Aseprite/);
     assert.match(handoffPrompt,/Nao usar image_gen/);
     assert.doesNotMatch(handoffPrompt,/Se image_gen estiver disponivel, usar/);

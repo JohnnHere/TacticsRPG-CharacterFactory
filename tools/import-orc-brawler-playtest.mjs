@@ -11,7 +11,10 @@ import { buildGoldenLineup } from '../src/lineup.mjs';
 import { verifyReferences } from '../src/references.mjs';
 import { run } from '../src/cli.mjs';
 
-const characterId = 'orc-brawler', runtimeVisualId = 'OrcBrawler', build = 'playtest-v3';
+const isCLI = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const values = isCLI ? parseArgs({ options: { bald: { type: 'boolean' }, input: { type: 'string' }, check: { type: 'boolean' }, 'stage-quarantine': { type: 'boolean' } } }).values : {};
+const quarantineFolder = values.bald ? 'OrcBrawlerV4' : 'OrcBrawler';
+const characterId = 'orc-brawler', runtimeVisualId = 'OrcBrawler', build = values.bald ? 'playtest-v4' : 'playtest-v3';
 const packageId = `${characterId}.${build}`;
 const prefix = `Assets/Resources/Characters/${runtimeVisualId}/`;
 const archiveRel = `characters/${characterId}/${build}`, buildRel = `dist/${characterId}/${build}`;
@@ -213,8 +216,8 @@ function stage(archive, dist) {
   const handoff = verifyBuild(archive, dist);
   const sibling = path.resolve(ROOT, '../TacticsRPG');
   if (!fs.existsSync(path.join(sibling, 'Assets')) || fs.lstatSync(sibling).isSymbolicLink()) throw Error('Projeto TacticsRPG ausente ou redirecionado.');
-  const target = inside(sibling, 'Assets/Art/Quarantine/OrcBrawler');
-  for (const parent of ['Assets', 'Assets/Art', 'Assets/Art/Quarantine', 'Assets/Art/Quarantine/OrcBrawler']) {
+  const target = inside(sibling, 'Assets/Art/Quarantine/' + quarantineFolder);
+  for (const parent of ['Assets', 'Assets/Art', 'Assets/Art/Quarantine', 'Assets/Art/Quarantine/' + quarantineFolder]) {
     const dir = path.join(sibling, parent);
     if (fs.existsSync(dir) && fs.lstatSync(dir).isSymbolicLink()) throw Error(`Destino redirecionado: ${dir}`);
   }
@@ -231,13 +234,12 @@ function stage(archive, dist) {
 }
 
 function main() {
-  const { values } = parseArgs({ options: { input: { type: 'string' }, check: { type: 'boolean' }, 'stage-quarantine': { type: 'boolean' } } });
   const archive = inside(ROOT, archiveRel), dist = inside(ROOT, buildRel);
   if (values['stage-quarantine']) {
     if (values.input || values.check) throw Error('--stage-quarantine é uma operação separada sobre o build local.');
     return stage(archive, dist);
   }
-  const input = path.resolve(values.input ?? path.join(ROOT, '../../Pixel Here/outputs/brawler_playtest_v3'));
+  const input = path.resolve(values.input ?? (values.bald ? archive : path.join(ROOT, '../../Pixel Here/outputs/brawler_playtest_v3')));
   const prepared = preparePlaytest(input);
   if (values.check) {
     verifyBuild(prepared.archive, prepared.dist);
@@ -259,6 +261,6 @@ function main() {
     staged: false, ...prepared.handoff }, null, 2));
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (isCLI) {
   try { main(); } catch (error) { console.error('ERRO:', error.message); process.exitCode = 1; }
 }

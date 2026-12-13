@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "createdAt": "2026-12-13T16:04:19.709Z",
+  "character": "characters/orc-archer/character.json",
+  "purpose": "concept",
+  "state": "Idle",
+  "profileSchema": "factory-manifest-v1",
+  "idleStandard": {
+    "id": "idle-balanced-v1",
+    "required": true,
+    "contract": "config/idle-art-standard-v1.json",
+    "document": "docs/IDLE_ART_STANDARD.md",
+    "playback": {
+      "keyPoses": 5,
+      "cycleMs": 2200,
+      "durationsMs": [
+        400,
+        450,
+        500,
+        450,
+        400
+      ],
+      "headExcursionAt128Px": 2
+    },
+    "exceptionPolicy": "Explicit creator authorization with reason, scope and evidence recorded; agent preference, Job, armor or personality do not grant an exception."
+  },
+  "referenceRoot": "Caminhos relativos a raiz deste repositorio",
+  "images": [
+    {
+      "path": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+      "role": "Referencia visual vigente (OrcWarrior / orc-v1): linguagem pixel art, qualidade de materiais e sombreamento, leitura tatica e politica attack-only-v1; nao copiar anatomia, pele verde ou armadura Orc para outras racas e Jobs."
+    }
+  ],
+  "documents": [
+    {
+      "path": "references/tacticsrpg/Docs/ART_DIRECTION.md",
+      "sha256": "ded9867e62479596c41c8a5674f4a13db8235e29a0c4aa30bb04af3ec5be9638"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS.md",
+      "sha256": "2257ecb21be933c927dd0bfcbeb54fc980b387b99f9d699eba639621318174ee"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS_EXTENDED_DOMAINS.md",
+      "sha256": "421f25f5a679533a40d7e1fd6c4747bd08d8386d2fdca41bb0562c4ce81da272"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/GameDesign/DESIGN_DECISIONS.md",
+      "sha256": "8e9685ada2c1f7f5d88d89502df72fe15c869b71aa0c6c5d34ecc9b3ab51c70d"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/GameDesign/RACES.md",
+      "sha256": "79933cc273c07573f8aeef2b8ec666c839c4a17a290b90249e558c6b89f73ff6"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/GameDesign/JOB_CATALOG.md",
+      "sha256": "f6881061d3b5dc567a6d54d81ae2d87c3bb1e2a69d8f28e8bbe5e7750a518a16"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/GameDesign/JOB_ACCESS_RULES.md",
+      "sha256": "ceea8ce74f0eda721d0b3360863c176b3785c3788714b24a0741f22b09b326dc"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/Art/CHARACTER_PIPELINE.md",
+      "sha256": "aef8a031f611e3ddeac09961d76b83cacf5577144063ed7da8e51b8f26e8d132"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/Art/Characters/CHARACTER_TEMPLATE.md",
+      "sha256": "e325ef96714ca91edb31fe1ce8af1a5437ee15ee4380c6e8ad14d8f541c3a668"
+    },
+    {
+      "path": "references/tacticsrpg/Docs/Art/Characters/ORC_WARRIOR_MVP.md",
+      "sha256": "dccf557c7edd27fcaf03cd4ca118e9989504e82ca440e83a34d053fe27928cd9"
+    },
+    {
+      "path": "references/tacticsrpg/.agents/skills/character-art-design/SKILL.md",
+      "sha256": "564487668d37e6dc97d84fe57394838e93e6d29d6c369b955007253e19af1073"
+    },
+    {
+      "path": "references/tacticsrpg/.agents/skills/character-art-design/references/design-and-reuse.md",
+      "sha256": "c125d4ab9b990e53cc0cb20c35794d2d08efa74e8c83a4b1bb84dfcef2257514"
+    },
+    {
+      "path": "references/tacticsrpg/.agents/skills/character-art-design/references/production.md",
+      "sha256": "e69d145b8c5187ba8b940d56774b82df4de8c03d5d23910f9eb718c3011824dc"
+    },
+    {
+      "path": "docs/ORC_VISUAL_STANDARD.md",
+      "sha256": "307a04dae288985eb88b8d74fafb5f1c581535623885eb6002c99d78ddaedd35"
+    },
+    {
+      "path": "docs/IDLE_ART_STANDARD.md",
+      "sha256": "329f4f324ae1da82a8a0d7cbcb4fff0f49df8e4665c9db9b36022ca272fb4224"
+    },
+    {
+      "path": "config/idle-art-standard-v1.json",
+      "sha256": "1391cae6fb3508bd8719bebfb4cade2acafc881d69255df7b763ae7c1315aaed"
+    },
+    {
+      "path": "docs/WEAPON_ART_STANDARD.md",
+      "sha256": "7cf6e106471d7b39901e56c37e350fccd9700430fd8c47cd3db60d55e1fe5974"
+    },
+    {
+      "path": "docs/MAIN_ORC_ONE_HANDED_RESCUE.md",
+      "sha256": "c283b0fbd45269d6acfd4c37c673b3f84c1b247758d9bd2feae326fae426a6fd"
+    },
+    {
+      "path": "config/master-materials.json",
+      "sha256": "090666e4b490b87fc67594f81e153c535b664fed2deb4095e1903b122eac9be8"
+    },
+    {
+      "path": "config/golden-lineup.json",
+      "sha256": "c3fcab80a1a5ff870fe9f3e40a51cd0ff6d2131eff0c0de4f8bc48ebf20b5695"
+    },
+    {
+      "path": "config/frozen-anchors.json",
+      "sha256": "81bf03ee00963a22d11e0c161bd7f95c701e14e414a7c573476916e7b6b02ad4"
+    }
+  ],
+  "specSha256": "b0c45a72bafe99123cd150cd0fe2b57d95e71c89ab8e8e0a9bc7f0514049b277"
+}

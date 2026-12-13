@@ -4,10 +4,14 @@ A conversa de produção começa e continua na Character Factory. A cada retomad
 
 ## Roteiro por personagem e versão
 
+Comece pela [memória de produção](PRODUCTION_MEMORY.md). Execute `context --race <raça> --job <Job>` para um novo personagem ou `production-resume --character <id>` na retomada. Leia as evidências e compare as capacidades históricas com o diagnóstico da sessão atual. Antes de gerar, confira conflitos. Ao encerrar, referencie o registro de sessão com `memory-add` e inclua limitações, operações efetivamente usadas e próxima etapa.
+
+Para orcs, confira o [padrão visual recomendado](ORC_VISUAL_STANDARD.md) e as variações já confirmadas antes de preparar o prompt ou acionar o motor. Registre a decisão no histórico e leve a escolha confirmada aos guias, ao acabamento e à revisão.
+
 Execute somente as etapas pertinentes ao pedido e ao último gate comprovado. Ao receber um pedido de produção completa, avance até a próxima decisão humana pendente. Nunca trate um pedido de explicação como autorização para gerar imagens.
 
 1. Consulte [identidade visual](VISUAL_IDENTITY.md), [fluxo e status](WORKFLOW.md), [gates](ARTISTIC_QUALITY_GATES.md), catálogos de [raças](../catalogs/races.json) e [Jobs](../catalogs/jobs.json), [âncoras](../config/frozen-anchors.json) e [lineup](../config/golden-lineup.json). Confira a versão instalada, as referências somente leitura e a condição de cada aprovação.
-2. Recupere o histórico do personagem, [receitas aprovadas](RECIPES.md) de raça e Job, materiais, decisões, rejeições e pendências. Em caso de divergência, indique a fonte vigente. Para orcs, a referência estética é o Warrior V11. O [Brawler V3](../characters/orc-brawler/README.md) é candidato para estudar movimento e produção. Consulte a [proveniência](../characters/orc-brawler/playtest-v3/evidence/provenance.json). Não o promova a âncora.
+2. Recupere o histórico do personagem, [receitas aprovadas](RECIPES.md) de raça e Job, materiais, decisões, rejeições e pendências. Em caso de divergência, indique a fonte vigente. Para orcs, a referência estética é o Warrior V11. O [Brawler V3](../characters/orc-brawler/README.md) é candidato para estudar movimento e produção. Consulte a [proveniência](../characters/orc-brawler/playtest-v3/evidence/provenance.json). Não o promova a âncora. O coque da V3 foi rejeitado. Para a aparência do Brawler, use a revisão careca playtest-v4. Consulte a regra de personalização em AGENTS.md antes de redigir prompts.
 3. Verifique a fábrica com node src/cli.mjs doctor e o MCP global pixel-here com doctor. Descubra as ferramentas e assinaturas na sessão. Use caminhos absolutos, saídas novas por versão e diretórios da fábrica quando suportados. Confirme a existência dos arquivos retornados. Não exija uma conversa no Pixel Here.
 4. Solicite a estrutura ao Blender por render_3d_chassis quando o perfil for compatível. Confira anatomia, câmera, iluminação, mão dominante e proporção. O parâmetro character pode aceitar apenas perfis específicos. Verifique o suporte antes de prometer uma classe nova. Se necessário, proponha reutilizar o chassi robusto somente como guia anatômico, identificando as limitações. Não apresente um Brawler renomeado como nova classe.
 5. Prepare as pranchas com prepare_reference_guide, âncora de estilo, referência de movimento e molde 3D da pose. Inspecione a pose antes do acabamento. Corrija primeiro no 3D os problemas de articulação, encurtamento ou apoio. Use quatro vistas reais quando chegar à etapa direcional. Respeite o limite do gate atual.
@@ -19,6 +23,10 @@ Execute somente as etapas pertinentes ao pedido e ao último gate comprovado. Ao
 
 ## Memória e exceções
 
+### Preservação automática dos pares
+
+Siga o [contrato TrainingPair V1](TRAINING_PAIRS.md). Arquive o manifesto de render, o .blend, o identificador exato do shot e os passes cel, profundidade, normais, mat_id, máscara e esqueleto disponíveis. Registre a matriz real de recorte e alinhamento quando conhecida. Declare o quadro final previsto no manifesto lateral da ficha. Execute `pairs-capture --id <id>` ao receber arquivos diretamente por MCP e novamente após a masterização. A CLI captura os vínculos declarados em prepare, import de sprite, editor-apply e export ativo. Execute `pairs-report` e confira o painel. Registre separadamente as divergências de geração, as correções manuais e os casos de oclusão. Preserve a versão anterior e mantenha sem vínculo os quadros ambíguos.
+
 Mantenha um registro de sessão na pasta de trabalho do candidato, fora de inventários congelados. Atualize-o antes de encerrar a conversa. Inclua data, ID, versão, etapa, referências e hashes, decisões do criador, tentativas rejeitadas e motivos, exceções confirmadas, arquivos gerados, testes, pendências e próxima ação. Vincule aprovações ao escopo e hash correspondentes. Salve receitas permanentes somente conforme [RECIPES.md](RECIPES.md).
 
 Exemplo se o pedido for gerar o lote antes de revisar as poses
@@ -28,6 +36,18 @@ Exemplo se o pedido for gerar o lote antes de revisar as poses
 Aguarde confirmação antes da parte conflitante. Se a exceção for confirmada e viável, registre o desvio e o risco mantendo o gate real pendente. Uma confirmação não transforma um teste falho em aprovação.
 
 ## Escopo das ferramentas
+
+### Sequência MCP V2 para novas produções
+
+Consulte a [homologação e as evidências](PIXEL_HERE_QUALIFICATION.md). A disponibilidade varia por sessão. Registre os resultados de `get_capabilities` e `doctor`, versão, contratos, lacunas e caminhos dos jobs. Execute as verificações independentes quando uma etapa falhar.
+
+1. Recupere o perfil com `style-profile`. Valide CharacterSpec, AnimationSpec e StyleProfile plano com `validate_character_spec`. Para aplicar rampas, valide o contrato hierárquico com `validate_style_profile` e declare `material_type` e `colors_hex` por material. Confira o mapeamento efetivo após `apply_style_profile` com mat_id. Preserve o alfa. Confira pele e tecido separadamente.
+2. Consulte `list_motion_clips` e `inspect_motion_clip`. Para clipes da biblioteca use `retarget_motion` e confira o AnimationSpec retornado. Para presets ou shots explícitos use `render_animation_guides`. Confira rig, vistas, reabertura do .blend, poses, hashes RGBA e ritmo. Repita apenas quadros intencionalmente mantidos. Preserve o gate de dois quadros.
+3. Em sequências aprovadas para a etapa, execute `masterize_animation` com tempos e perfil plano. Confira reabertura do Aseprite, tags, camadas, RGBA e relatório de imagem. Compare com a paleta de entrada além da GPL produzida. O ensaio com exact_lock não muda o padrão de produção.
+4. Antes de exportar, execute `audit_animation_consistency` por ação e vista, na ordem do manifesto, com durações, loop, paleta e lista de características persistentes. Inclua esqueleto, máscaras e mat_id somente quando correspondentes à mesma geometria. Confira transições, apoio, escorço e oclusões. Use `generate_temporal_report` para arquivar a evidência. Investigue FAIL e incertezas em 1× e zoom inteiro. Registre falsos positivos com quadro e região. Repita após correções.
+5. Use `export_production_bundle` com subpastas por ação, diretório exclusivo de mestres, fontes, paletas, auditorias e manifesto da fábrica. Compare sequência, tempos, hashes e status antes de qualquer integração. Se o motor omitir durações, mantenha o manifesto da fábrica e bloqueie consumo autônomo do bundle. Nenhum desses passos substitui os gates do criador.
+
+Consulte a [interface dos perfis V2](STYLE_PROFILES_V2.md) antes de fornecer parâmetros ao motor. Confira as ferramentas disponíveis na sessão. A presença do schema local não garante que o MCP em execução aceite o mesmo contrato.
 
 - generate_sprite e generate_turnaround servem para explorações compatíveis. Não use espelhamento para substituir vistas 3D obrigatórias.
 - Os scripts específicos do Brawler não são uma API genérica. Se faltar uma operação, indique a lacuna e avance nas etapas independentes. Não edite o motor durante um pedido de produção sem autorização.

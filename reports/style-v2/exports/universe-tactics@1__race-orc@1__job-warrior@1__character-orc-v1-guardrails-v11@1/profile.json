@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 2,
+  "profiles": [
+    "universe/tactics@1",
+    "race/orc@1",
+    "job/warrior@1",
+    "character/orc-v1/guardrails-v11@1"
+  ],
+  "rules": {
+    "canvas": [
+      128,
+      128
+    ],
+    "groundY": 126,
+    "outline": "#0C0F12",
+    "outlinePx": 1,
+    "alpha": [
+      0,
+      255
+    ],
+    "light": "screen-top-left",
+    "lightDeg": 45,
+    "pitchDeg": [
+      35,
+      40
+    ],
+    "views": [
+      "front_r",
+      "front_l",
+      "back_r",
+      "back_l"
+    ],
+    "flipX": false,
+    "visibility": "attack-only-v1",
+    "animation": "3D-headless",
+    "finish": "aseprite",
+    "shading": "stepped-pixel-clusters",
+    "idle": "idle-balanced-v1",
+    "materials": [
+      "darkIron",
+      "forgedSteel",
+      "leather",
+      "crimsonClothReference"
+    ],
+    "checks": [
+      "silhouette-1x",
+      "values-1x",
+      "color-1x",
+      "ProvingGrounds",
+      "two-frame-gate",
+      "skin-vs-idle-v11",
+      "portrait-continuity",
+      "unarmed-job-readability",
+      "plate-highlights"
+    ],
+    "body": "Robusto",
+    "heads": [
+      5,
+      5.5
+    ],
+    "usefulHeight": [
+      116,
+      122
+    ],
+    "skin": "olive",
+    "hair": "bald",
+    "face": [
+      "mandíbula forte",
+      "presas legíveis",
+      "expressão adulta"
+    ],
+    "variation": [
+      "variar distribuição muscular, rosto, postura e roupa por Job",
+      "confirmar mudança de pele, porte ou personalização individual"
+    ],
+    "signals": [
+      "massa de proteção nos ombros",
+      "peitoral de placas",
+      "apoio firme"
+    ],
+    "individual": [
+      "placas escuras",
+      "ombreiras com espinhos",
+      "acentos vinho"
+    ]
+  },
+  "origins": {
+    "canvas": [
+      "universe/tactics@1"
+    ],
+    "groundY": [
+      "universe/tactics@1"
+    ],
+    "outline": [
+      "universe/tactics@1"
+    ],
+    "outlinePx": [
+      "universe/tactics@1"
+    ],
+    "alpha": [
+      "universe/tactics@1"
+    ],
+    "light": [
+      "universe/tactics@1"
+    ],
+    "lightDeg": [
+      "universe/tactics@1"
+    ],
+    "pitchDeg": [
+      "universe/tactics@1"
+    ],
+    "views": [
+      "universe/tactics@1"
+    ],
+    "flipX": [
+      "universe/tactics@1"
+    ],
+    "visibility": [
+      "universe/tactics@1"
+    ],
+    "animation": [
+      "universe/tactics@1"
+    ],
+    "finish": [
+      "universe/tactics@1"
+    ],
+    "shading": [
+      "universe/tactics@1"
+    ],
+    "idle": [
+      "universe/tactics@1"
+    ],
+    "materials": [
+      "universe/tactics@1",
+      "job/warrior@1"
+    ],
+    "checks": [
+      "universe/tactics@1",
+      "race/orc@1",
+      "job/warrior@1"
+    ],
+    "body": [
+      "race/orc@1"
+    ],
+    "heads": [
+      "race/orc@1"
+    ],
+    "usefulHeight": [
+      "race/orc@1"
+    ],
+    "skin": [
+      "race/orc@1"
+    ],
+    "hair": [
+      "race/orc@1"
+    ],
+    "face": [
+      "race/orc@1"
+    ],
+    "variation": [
+      "race/orc@1"
+    ],
+    "signals": [
+      "job/warrior@1"
+    ],
+    "individual": [
+      "character/orc-v1/guardrails-v11@1"
+    ]
+  },
+  "sources": [
+    {
+      "file": "config/style-v2/profiles.json",
+      "sha256": "ebc6632dc2f0b0bb692f9ff29b179996b527001988a196901e05564b0df69c0a"
+    },
+    {
+      "file": "config/frozen-anchors.json",
+      "sha256": "81bf03ee00963a22d11e0c161bd7f95c701e14e414a7c573476916e7b6b02ad4"
+    },
+    {
+      "file": "AGENTS.md",
+      "sha256": "1b06a2046d1607855ec5a083f3b6cb587277c7a10cbb508ada935b93b7867de0"
+    },
+    {
+      "file": "config/style.json",
+      "sha256": "23b478c48972f1dd97ce35ab80c28975583ab3dfec5120974a9f2e63094f52ee"
+    },
+    {
+      "file": "config/master-materials.json",
+      "sha256": "090666e4b490b87fc67594f81e153c535b664fed2deb4095e1903b122eac9be8"
+    },
+    {
+      "file": "config/idle-art-standard-v1.json",
+      "sha256": "1391cae6fb3508bd8719bebfb4cade2acafc881d69255df7b763ae7c1315aaed"
+    },
+    {
+      "file": "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS.md",
+      "sha256": "2257ecb21be933c927dd0bfcbeb54fc980b387b99f9d699eba639621318174ee"
+    },
+    {
+      "file": "docs/ORC_VISUAL_STANDARD.md",
+      "sha256": "307a04dae288985eb88b8d74fafb5f1c581535623885eb6002c99d78ddaedd35"
+    },
+    {
+      "file": "config/golden-lineup.json",
+      "sha256": "c3fcab80a1a5ff870fe9f3e40a51cd0ff6d2131eff0c0de4f8bc48ebf20b5695"
+    },
+    {
+      "file": "recipes/races/orc.candidate.json",
+      "sha256": "09c324ec137a609bd22651e703c26853ec4770f3ae919f00dc1a34e27dcd7cea"
+    },
+    {
+      "file": "catalogs/jobs.json",
+      "sha256": "4b7c117a3c8f8f07f299f84fb184ddb4e66efc610d3cfb8086e911598ad2a1ca"
+    }
+  ],
+  "governance": {
+    "profileStatus": "candidate",
+    "styleAnchor": "orc-v1.guardrails-v11",
+    "styleApproval": {
+      "status": "CREATOR_APPROVED",
+      "scope": "Unica ancora de personagem aprovada pelo criador como referencia de estilo, qualidade pixel art, contorno #0C0F12, clusters e attack-only-v1.",
+      "approvedAt": "2026-12-02",
+      "evidence": "Docs/Art/AUDITORIA_ANTI_AI_SLOP_PERSONAGENS.md + instrucao explicita do criador em 2026-12-02."
+    },
+    "anchorTreeSha256": "e2a4a55cc2bf00e21369f2988c5b5bd5203d886fb6dd83d25e4c3e27861c426e",
+    "anchorGate3": "PENDING_CREATOR",
+    "character": "orc-v1",
+    "characterStatusScope": "style-reference-only",
+    "characterStatus": "CREATOR_APPROVED",
+    "gate3": "PENDING_CREATOR",
+    "recipeVersions": {
+      "race": null,
+      "job": null
+    },
+    "examples": [],
+    "grantsApproval": false,
+    "grantsTraining": false
+  },
+  "playback": {
+    "keyPoses": 5,
+    "cycleMs": 2200,
+    "durationsMs": [
+      400,
+      450,
+      500,
+      450,
+      400
+    ],
+    "headExcursionAt128Px": 2
+  },
+  "referencePalette": {
+    "source": "characters/orc-brawler/playtest-v3/evidence/OrcWarrior_v11.gpl",
+    "colors": [
+      "#0C0F12",
+      "#230E16",
+      "#181A20",
+      "#251916",
+      "#36171F",
+      "#1A2910",
+      "#25282F",
+      "#4B2226",
+      "#3A2921",
+      "#34373D",
+      "#2A3F16",
+      "#63302E",
+      "#523B2B",
+      "#46494E",
+      "#3A541E",
+      "#7D403B",
+      "#6B4E36",
+      "#595B60",
+      "#4D6B26",
+      "#866445",
+      "#5E7B2C",
+      "#6F7175",
+      "#748B36",
+      "#87898C",
+      "#A2A4A7",
+      "#C2C4C7",
+      "#E5E4E0"
+    ],
+    "ramps": {
+      "ink": [
+        "#0C0F12"
+      ],
+      "skin": [
+        "#1A2910",
+        "#2A3F16",
+        "#3A541E",
+        "#4D6B26",
+        "#5E7B2C",
+        "#748B36"
+      ],
+      "leather": [
+        "#251916",
+        "#3A2921",
+        "#523B2B",
+        "#6B4E36",
+        "#866445"
+      ],
+      "cloth": [
+        "#230E16",
+        "#36171F",
+        "#4B2226",
+        "#63302E",
+        "#7D403B"
+      ],
+      "neutral": [
+        "#181A20",
+        "#25282F",
+        "#34373D",
+        "#46494E",
+        "#595B60",
+        "#6F7175",
+        "#87898C",
+        "#A2A4A7",
+        "#C2C4C7",
+        "#E5E4E0"
+      ]
+    },
+    "shadows": [
+      "#1A2910",
+      "#251916",
+      "#230E16",
+      "#181A20"
+    ],
+    "suggestedSkin": [
+      "#1A2910",
+      "#2A3F16",
+      "#3A541E",
+      "#4D6B26",
+      "#5E7B2C"
+    ],
+    "requireAll": false
+  },
+  "sharedMaterials": {
+    "ink": [
+      "#020203",
+      "#060608",
+      "#0C0F12"
+    ],
+    "darkIron": [
+      "#14141A",
+      "#212228",
+      "#313337",
+      "#4A4C50",
+      "#656669"
+    ],
+    "forgedSteel": [
+      "#252B2F",
+      "#535558",
+      "#757678",
+      "#8D8E8F",
+      "#B0B2B4"
+    ],
+    "restrainedBronzeGold": [
+      "#4A371C",
+      "#7A5C2A",
+      "#A68440",
+      "#C7AB62"
+    ],
+    "leather": [
+      "#1D1919",
+      "#352824",
+      "#3F302A",
+      "#553E35",
+      "#705C49"
+    ],
+    "wood": [
+      "#312019",
+      "#392A20",
+      "#533622",
+      "#74502D"
+    ],
+    "stone": [
+      "#373837",
+      "#45423E",
+      "#514E48",
+      "#69645A",
+      "#84827D"
+    ],
+    "crimsonClothReference": [
+      "#240C16",
+      "#33131C",
+      "#482126",
+      "#5D2E2C"
+    ]
+  },
+  "anchorVariants": {
+    "darkIronRecessHex": "#181A20",
+    "sharedDefaultHex": "#14141A",
+    "note": "Variante deliberada registrada para OrcWarrior v11; novos personagens iniciam pela rampa compartilhada darkIron (#14141A) salvo declaracao explicita em identityProof1x.materialRamps.declaredIndividualOverrides."
+  },
+  "productionColors": [
+    "#0C0F12",
+    "#1A2910",
+    "#2A3F16",
+    "#3A541E",
+    "#4D6B26",
+    "#5E7B2C",
+    "#14141A",
+    "#212228",
+    "#313337",
+    "#4A4C50",
+    "#656669",
+    "#252B2F",
+    "#535558",
+    "#757678",
+    "#8D8E8F",
+    "#B0B2B4",
+    "#1D1919",
+    "#352824",
+    "#3F302A",
+    "#553E35",
+    "#705C49",
+    "#240C16",
+    "#33131C",
+    "#482126",
+    "#5D2E2C"
+  ],
+  "selection": "suggested-subset"
+}

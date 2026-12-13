@@ -1,0 +1,195 @@
+{
+  "doctor": {
+    "version": "0.1.0",
+    "repo_root": "C:\\Users\\João Orlando\\Documents\\Pixel Here",
+    "hardware_profile": "rtx3050-6gb-gentle",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050",
+      "vram_used_mb": 1162,
+      "vram_total_mb": 6144,
+      "temperature_c": 40,
+      "soft_vram_limit_mb": 4500,
+      "max_gpu_temp_c": 75
+    },
+    "neural_bg_remover_cpu": true,
+    "aseprite": {
+      "available": true,
+      "executable": "F:\\SteamLibrary\\steamapps\\common\\Aseprite\\Aseprite.exe",
+      "version": "Aseprite 1.3.18.6-x64",
+      "error": null
+    },
+    "blender_headless": {
+      "available": true,
+      "executable": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\tools\\blender\\blender-4.2.9-windows-x64\\blender.exe",
+      "version": "4.2.9",
+      "error": null
+    },
+    "profiles": [
+      "cozy-48",
+      "retro-lowres",
+      "sidescroller-96",
+      "tactics-128",
+      "tile-64",
+      "universal"
+    ],
+    "default_core_lora": "pixelhere_local_v10",
+    "available_loras": [
+      "pixelhere_grid_v2",
+      "pixelhere_grid2x2_v1",
+      "pixelhere_local_v10",
+      "pixelhere_local_v9",
+      "pixelhere_local_v8",
+      "pixelhere_local_v7",
+      "pixelhere_local_v6",
+      "pixelhere_local_v6_pre_balance",
+      "pixelhere_local_v5",
+      "pixelhere_local_v4",
+      "pixelhere_local_v3",
+      "pixelhere_local_v2",
+      "pixelhere_local_v1"
+    ],
+    "anim_library_packages": 170,
+    "builtin_lpc_recipes": [
+      "lpc_blacksmith",
+      "lpc_farmer",
+      "lpc_gandalf",
+      "lpc_knight",
+      "lpc_orc_warrior",
+      "lpc_villager_f"
+    ],
+    "catalog_db": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\datasets\\catalog.sqlite",
+    "catalog_stats": {
+      "total_assets": 544785,
+      "total_sequences": 27872,
+      "indexed_source_files": 92915,
+      "by_tier": {
+        "owned": 544785
+      },
+      "by_domain": {
+        "character": 235805,
+        "ui": 138988,
+        "tile": 122230,
+        "icon": 12389,
+        "weapon": 10556,
+        "creature": 7934,
+        "vfx": 7121,
+        "prop": 5500,
+        "portrait": 1888,
+        "sprite": 1570,
+        "scene": 804
+      },
+      "by_dataset": {
+        "ogasa_character": 184918,
+        "ogasa_ui": 132821,
+        "ogasa_tile": 105818,
+        "wesnoth": 16169,
+        "universal_lpc_r3": 13992,
+        "universal_lpc_r2": 10764,
+        "ogasa_weapon": 8798,
+        "universal_lpc": 8580,
+        "oga_tile": 8197,
+        "oga_ui": 7753,
+        "oga_creature": 6445,
+        "oga_character": 5516,
+        "oga_vfx": 5238,
+        "oga_icon": 4576,
+        "ogasa_icon": 4559,
+        "ogasa_prop": 3597,
+        "steelcharter": 2756,
+        "oga_prop": 2501,
+        "ogasa_creature": 2498,
+        "oga_desconhecido": 1611,
+        "ogasa_sprite": 1266,
+        "oga_weapon": 1214,
+        "ogasa_portrait": 842,
+        "ogasa_desconhecido": 791,
+        "fantasy_slug": 681,
+        "ogasa_vfx": 571,
+        "oga_portrait": 480,
+        "mystical_farm": 410,
+        "oga_scene": 374,
+        "ogasa_scene": 349,
+        "dont_bring_them_home": 298,
+        "tactics_rpg": 254,
+        "tactics_char_factory": 114,
+        "tactics_rpg_env": 18,
+        "tactics_ideas": 9,
+        "tactics_weapons": 6,
+        "steelcharter_env": 1
+      },
+      "top_grids": [
+        {
+          "grid": "64x64",
+          "count": 391986
+        },
+        {
+          "grid": "64x56",
+          "count": 18289
+        },
+        {
+          "grid": "64x96",
+          "count": 16273
+        },
+        {
+          "grid": "52x64",
+          "count": 10214
+        },
+        {
+          "grid": "72x72",
+          "count": 10079
+        },
+        {
+          "grid": "128x128",
+          "count": 8867
+        },
+        {
+          "grid": "32x32",
+          "count": 8807
+        },
+        {
+          "grid": "16x16",
+          "count": 5560
+        },
+        {
+          "grid": "32x64",
+          "count": 5553
+        },
+        {
+          "grid": "52x56",
+          "count": 5202
+        },
+        {
+          "grid": "192x192",
+          "count": 4223
+        },
+        {
+          "grid": "24x32",
+          "count": 2151
+        }
+      ]
+    }
+  },
+  "tools": {
+    "mcp__pixel_here__anim_library_search": "\n```ts\ndeclare const tools: { mcp__pixel_here__anim_library_search(args: { action?: string | null; category?: string | null; direction?: string | null; export_to_dir?: string | null; include_frames?: boolean; limit?: number; package_ids?: Array<string> | null; query?: string | null; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__animate_lpc": "\n```ts\ndeclare const tools: { mcp__pixel_here__animate_lpc(args: { anims?: Array<string> | null; build_gif?: boolean; build_sheet?: boolean; directions?: Array<string> | null; duration_ms?: number; layer_name?: string; out_dir?: string | null; recipe?: { [key: string]: unknown; } | null; recipe_path?: string | null; repo_dir?: string | null; verify_roundtrip?: boolean; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__animate_original_character": "\n```ts\ndeclare const tools: { mcp__pixel_here__animate_original_character(args: { actions?: Array<string> | null; build_gifs?: boolean; factory_manifest?: boolean; file_prefix?: string | null; from_parts_dir?: string | null; ground_y?: number; identity_label?: string; joint_overlap_px?: number; max_colors?: number; name?: string | null; out_dir?: string | null; profile?: string; turnaround_dir: string; verify_roundtrip?: boolean; walk_back_frames?: number; walk_front_frames?: number; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__aseprite_pack": "\n```ts\ndeclare const tools: { mcp__pixel_here__aseprite_pack(args: { default_duration_ms?: number; durations_ms?: Array<number> | null; frame_paths?: Array<string> | null; layer_name?: string; layers?: Array<{ [key: string]: unknown; }> | null; output_aseprite: string; palette_gpl?: string | null; pivot_x?: number | null; pivot_y?: number | null; tag_name?: string | null; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__aseprite_unpack": "\n```ts\ndeclare const tools: { mcp__pixel_here__aseprite_unpack(args: { also_export_sheet_png?: string | null; export_layers?: boolean; input_aseprite: string; output_dir: string; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__audit_sprite": "\n```ts\ndeclare const tools: { mcp__pixel_here__audit_sprite(args: { compare_mirror_path?: string | null; image_path: string; profile?: string; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__catalog_search": "\n```ts\ndeclare const tools: { mcp__pixel_here__catalog_search(args: { dataset_name?: string | null; domain?: string | null; limit?: number; query?: string | null; }): Promise<CallToolResult<{ result: Array<{ [key: string]: unknown; }>; }>>; };\n```",
+    "mcp__pixel_here__catalog_stats": "\n```ts\ndeclare const tools: { mcp__pixel_here__catalog_stats(args: { [key: string]: unknown; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__doctor": "\n```ts\ndeclare const tools: { mcp__pixel_here__doctor(args: { [key: string]: unknown; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__generate_sprite": "\n```ts\ndeclare const tools: { mcp__pixel_here__generate_sprite(args: { bg_mode?: string; bg_model?: string; domain?: string; guidance_scale?: number; height?: number; lora?: string; lora_scale?: number; max_colors?: number; outline_mode?: string; output_path?: string | null; profile?: string; prompt: string; save_aseprite?: boolean; seed?: number; steps?: number; view?: string; width?: number; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__generate_turnaround": "\n```ts\ndeclare const tools: { mcp__pixel_here__generate_turnaround(args: { back_quadrant?: string; bg_mode?: string; build_gif?: boolean; build_sheet?: boolean; candidates?: number; duration_ms?: number; from_grid?: string | null; grid_layout?: string; guidance_scale?: number; lora?: string; lora_scale?: number; max_colors?: number | null; mirror_sides?: boolean; mode?: string; name?: string | null; out_dir?: string | null; outline_mode?: string; prompt: string; relight_top_left?: boolean; seed?: number; side_source?: string; size?: number; steps?: number; style?: string; verify_roundtrip?: boolean; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__generate_variations": "\n```ts\ndeclare const tools: { mcp__pixel_here__generate_variations(args: { base_seed?: number; bg_mode?: string; count?: number; domain?: string; height?: number; lora?: string; lora_scale?: number; max_colors?: number; outline_mode?: string; output_base_path?: string | null; profile?: string; prompt: string; save_aseprite?: boolean; steps?: number; view?: string; width?: number; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__ingest_dataset": "\n```ts\ndeclare const tools: { mcp__pixel_here__ingest_dataset(args: { dataset_name?: string | null; dhash_threshold?: number; generate_report?: boolean; max_files?: number | null; resume?: boolean; source_path?: string | null; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__list_models": "\n```ts\ndeclare const tools: { mcp__pixel_here__list_models(args: { [key: string]: unknown; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__masterize_external_art": "\n```ts\ndeclare const tools: { mcp__pixel_here__masterize_external_art(args: { auto_relight_mirror?: boolean; ground_y?: number; input_path: string; max_colors?: number; mode?: string; name?: string | null; out_dir?: string | null; pack_aseprite?: boolean; reference_palette_path?: string | null; target_size?: number; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__mirror_25d": "\n```ts\ndeclare const tools: { mcp__pixel_here__mirror_25d(args: { alpha_threshold?: number; anchor?: string; binarize_alpha?: boolean; build_gif?: boolean; build_sheet?: boolean; default_action?: string; duration_ms?: number; layer_name?: string; name: string; ne_dir: string; out_dir?: string | null; se_dir: string; verify_roundtrip?: boolean; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__postprocess_image": "\n```ts\ndeclare const tools: { mcp__pixel_here__postprocess_image(args: { bg_mode?: string | null; bg_model?: string; ground_y?: number | null; height?: number | null; input_path: string; max_colors?: number | null; outline_color?: string | null; outline_mode?: string | null; output_path: string; palette_path?: string | null; profile?: string; width?: number | null; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__preflight_check": "\n```ts\ndeclare const tools: { mcp__pixel_here__preflight_check(args: { source_path?: string | null; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__prepare_reference_guide": "\n```ts\ndeclare const tools: { mcp__pixel_here__prepare_reference_guide(args: { anchor_paths?: Array<string> | null; character?: string; include_3d_mold?: boolean; out_dir?: string | null; pitch_deg?: number; renders_3d_dir?: string | null; scale?: number; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```",
+    "mcp__pixel_here__render_3d_chassis": "\n```ts\ndeclare const tools: { mcp__pixel_here__render_3d_chassis(args: { b2_seed?: number; b2_strength?: number; character?: string; out_dir?: string | null; pack_aseprite?: boolean; pitch_deg?: number; variant?: string; }): Promise<CallToolResult<{ [key: string]: unknown; }>>; };\n```"
+  }
+}

@@ -1,0 +1,651 @@
+{
+  "schema_version": "2.0.0",
+  "experiment_id": "neural_refiner_exp_v1",
+  "phase": "ETAPA_A_PREPARATION_ONLY_NO_TRAINING",
+  "status": "AWAITING_EXPLICIT_CREATOR_AUTHORIZATION",
+  "training_performed": false,
+  "weights_modified": false,
+  "catalog_modified": false,
+  "downloads_performed": false,
+  "cost_usd_incurred": 0.0,
+  "recommended_primary_architecture": {
+    "id": "hybrid_deterministic_neural",
+    "model": "TinyPixelRefinerNet (6 residual dilated blocks, 64 ch, 27-channel 3D multipass input @ 128x128) + Local V2 base + Style Engine OKLab Lock",
+    "parameters": 460611,
+    "estimated_train_vram_mb": 447.0,
+    "estimated_infer_vram_mb": 388.9,
+    "estimated_duration": "8–20 min em RTX 3050 6GB (pausas térmicas <= 75°C, batch=1, checkpoints a cada 10 epochs)",
+    "estimated_cost_usd": 0.0,
+    "critical_alignment_prerequisite": "Exige pares com IoU >= 0.75 após registro afim (e 6 passes 3D completos). Para pares com IoU 0.55–0.70 (como Nano Banana bruto), usar perda perceptual/patch ou T2I-Adapter Tier 2 em vez de L1 pixel-a-pixel puro para evitar borramento."
+  },
+  "reproducible_protocol_for_etapa_b_if_authorized": {
+    "seed": 42,
+    "hardware_guardrails": {
+      "gpu": "rtx3050-6gb-gentle",
+      "vram_soft_limit_mb": 4500,
+      "max_gpu_temp_c": 75,
+      "cooldown_target_temp_c": 66,
+      "batch_size": 1,
+      "checkpoint_every_epochs": 10,
+      "resume_supported": true,
+      "safe_ctrl_c_checkpoint": true,
+      "never_overwrite_existing_models": true,
+      "output_model_dir_isolated": "models/experimental/neural_refiner_exp_v1/"
+    },
+    "data_options_for_creator_decision": [
+      {
+        "option": "OPCAO_1_AGUARDAR_PROMPT_10_E_MULTI_PERSONAGENS (Recomendada para generalização real)",
+        "description": "Executar Prompt 10 na Character Factory e acumular >= 6–10 personagens independentes em >= 3 famílias visuais com os 6 passes 3D alinhados antes de iniciar o treino real."
+      },
+      {
+        "option": "OPCAO_2_TESTE_DE_MEMORIZACAO_PILOTO_SANIDADE (Somente se você autorizar explicitamente)",
+        "description": "Re-renderizar os 6 passes 3D do `.blend` do OrcBrawler V3, filtrar apenas o subconjunto com melhor alinhamento afim (ex.: ~19 quadros IoU >= 0.70 ou ~87 quadros IoU >= 0.55 em `Idle/Walk/Hit/Attack`, excluindo `Defeat` rotacionado) e rodar um TESTE DE MEMORIZAÇÃO / SANIDADE DE PIPELINE (explicitamente NÃO é generalização nem produção)."
+      }
+    ],
+    "evaluation_gate_etapa_c": {
+      "compare_columns": [
+        "blender_cel_raw",
+        "local_v2_cpu",
+        "b2_local_v10_prev",
+        "neural_refiner_exp_v1",
+        "approved_reference_art"
+      ],
+      "auto_promote": false,
+      "training_history_logging_mandatory": true
+    }
+  },
+  "data_audit": {
+    "schema_version": "2.0.0",
+    "generated_at": "2026-12-13T18:07:58Z",
+    "read_only": true,
+    "training_performed": false,
+    "formal_training_pairs_count": 0,
+    "formal_eligible_pairs_count": 0,
+    "raw_recoverable_3d_to_2d_frames_count": 128,
+    "independent_paired_characters_count": 1,
+    "independent_paired_families_count": 1,
+    "actions_distribution_raw": {
+      "AttackUnarmed": 20,
+      "Defeat": 20,
+      "Hit": 20,
+      "Idle": 20,
+      "Walk": 48
+    },
+    "directions_distribution_raw": {
+      "back_l": 28,
+      "back_r": 28,
+      "front_l": 36,
+      "front_r": 36
+    },
+    "geometric_correspondence": {
+      "raw_pairs_measured": 128,
+      "passes_present_in_historical_guides": [
+        "cel_rgba"
+      ],
+      "passes_missing_in_historical_guides": [
+        "mat_id",
+        "depth_normal",
+        "object_id",
+        "ao_curv_nz",
+        "anatomy_surface"
+      ],
+      "raw_unaligned": {
+        "iou_min": 0.0372,
+        "iou_median": 0.4864,
+        "iou_mean": 0.4623,
+        "iou_max": 0.6044,
+        "count_iou_ge_055": 23,
+        "count_iou_ge_070": 0,
+        "ground_y_abs_delta_mean_px": 16.03,
+        "ground_y_abs_delta_max_px": 28,
+        "bbox_height_ratio_mean": 1.318,
+        "centroid_dist_mean_px": 6.93
+      },
+      "affine_bbox_registered": {
+        "iou_min": 0.2042,
+        "iou_median": 0.6309,
+        "iou_mean": 0.5978,
+        "iou_max": 0.8147,
+        "count_iou_ge_055": 87,
+        "count_iou_ge_070": 19,
+        "count_iou_ge_080": 1,
+        "per_action_mean_iou": {
+          "AttackUnarmed": {
+            "frames": 20,
+            "raw_mean_iou": 0.4771,
+            "affine_mean_iou": 0.5703,
+            "affine_min_iou": 0.2623,
+            "affine_ge_070": 3
+          },
+          "Defeat": {
+            "frames": 20,
+            "raw_mean_iou": 0.2977,
+            "affine_mean_iou": 0.5083,
+            "affine_min_iou": 0.2042,
+            "affine_ge_070": 0
+          },
+          "Hit": {
+            "frames": 20,
+            "raw_mean_iou": 0.4863,
+            "affine_mean_iou": 0.6009,
+            "affine_min_iou": 0.4034,
+            "affine_ge_070": 4
+          },
+          "Idle": {
+            "frames": 20,
+            "raw_mean_iou": 0.555,
+            "affine_mean_iou": 0.6687,
+            "affine_min_iou": 0.5955,
+            "affine_ge_070": 4
+          },
+          "Walk": {
+            "frames": 48,
+            "raw_mean_iou": 0.4762,
+            "affine_mean_iou": 0.6156,
+            "affine_min_iou": 0.428,
+            "affine_ge_070": 8
+          }
+        }
+      }
+    },
+    "other_characters_inventory": {
+      "orc_brawler_playtest_v3": {
+        "raw_3d_to_2d_frames": 128,
+        "status": "playtest_raw_not_curated_for_training"
+      },
+      "orc_brawler_playtest_v4": {
+        "png_count": 129,
+        "independent_character": false,
+        "note": "Mesmo personagem/esqueleto do OrcBrawler (não conta como personagem independente)."
+      },
+      "orc_archer_v1": {
+        "png_count": 6,
+        "blend_count": 1,
+        "status": "early_concept_not_animated_or_paired"
+      },
+      "orc_warrior_v11": {
+        "has_3d_paired_passes": false,
+        "status": "approved_2d_aesthetic_reference_only",
+        "note": "Sem guias/passes 3D correspondentes — útil como referência estética/paleta, não como par supervisionado 3D->2D."
+      }
+    },
+    "character_factory_audit": {
+      "found": true,
+      "path": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory",
+      "read_only": true,
+      "prompt10_pair_library_present": false,
+      "discovered_pair_library_paths": [],
+      "characters_discovered": [
+        {
+          "character_folder": "orc-archer",
+          "has_3d_guides_or_blend": true,
+          "png_files": 6,
+          "aseprite_files": 0
+        },
+        {
+          "character_folder": "orc-brawler",
+          "has_3d_guides_or_blend": true,
+          "png_files": 468,
+          "aseprite_files": 15
+        },
+        {
+          "character_folder": "orc-pixellab-01",
+          "has_3d_guides_or_blend": false,
+          "png_files": 39,
+          "aseprite_files": 6
+        },
+        {
+          "character_folder": "orc-pixellab-02",
+          "has_3d_guides_or_blend": false,
+          "png_files": 35,
+          "aseprite_files": 5
+        },
+        {
+          "character_folder": "orc-pixellab-03",
+          "has_3d_guides_or_blend": false,
+          "png_files": 35,
+          "aseprite_files": 5
+        },
+        {
+          "character_folder": "orc-pixellab-04",
+          "has_3d_guides_or_blend": false,
+          "png_files": 75,
+          "aseprite_files": 6
+        },
+        {
+          "character_folder": "orc-pixellab-05",
+          "has_3d_guides_or_blend": false,
+          "png_files": 106,
+          "aseprite_files": 22
+        },
+        {
+          "character_folder": "orc-pixellab-06",
+          "has_3d_guides_or_blend": false,
+          "png_files": 45,
+          "aseprite_files": 6
+        },
+        {
+          "character_folder": "orc-pixellab-10",
+          "has_3d_guides_or_blend": false,
+          "png_files": 56,
+          "aseprite_files": 5
+        },
+        {
+          "character_folder": "orc-pixellab-11",
+          "has_3d_guides_or_blend": false,
+          "png_files": 35,
+          "aseprite_files": 6
+        },
+        {
+          "character_folder": "orc-v1",
+          "has_3d_guides_or_blend": false,
+          "png_files": 10262,
+          "aseprite_files": 596
+        },
+        {
+          "character_folder": "undead-01",
+          "has_3d_guides_or_blend": false,
+          "png_files": 0,
+          "aseprite_files": 0
+        }
+      ],
+      "estimated_paired_characters_in_cf": 2,
+      "estimated_unpaired_reference_characters_in_cf": 9,
+      "local_historical_brawler_v3_present": true,
+      "honest_data_sufficiency_status": "INSUFFICIENT_FOR_GENERALIZATION",
+      "assessment": "Prompt 10 (biblioteca curada de TrainingPair na Character Factory) ainda não foi executado. Atualmente há no máximo 1 personagem com correspondência parcial entre guias 3D e pixel art (OrcBrawler playtest-v3/v4), enquanto OrcWarrior V11 não possui passes 3D pareados (referência estética pura) e OrcArcher está em estágio inicial de conceito. Com apenas 1 personagem independente, qualquer treino supervisionado real seria estritamente um piloto de memorização/sanidade de pipeline, NÃO generalização real."
+    },
+    "training_history_summary": {
+      "total_historical_runs": 15,
+      "orc_brawler_v3_previously_trained": false,
+      "previously_trained_sources_requiring_retrain_confirmation": [
+        "Universal-LPC-Spritesheet-Character-Generator (v2..v10, grid2x2_v1, grid_v2)",
+        "wesnoth/data (v6..v10, grid2x2_v1, grid_v2)",
+        "OpenGameArt-CC-BY-4.0 (v8..v10, grid2x2_v1, grid_v2)",
+        "OpenGameArt-CC-BY-SA-3.0 (v10, grid2x2_v1, grid_v2)",
+        "TacticsRPG-CharacterFactory/characters/orc-v1/sprites e orc-pixellab-01..11 (v5..v10)",
+        "TacticsRPG, Steelcharter, FantasySlug, Mystical Farm, Don't Bring Them Home (v1..v10)"
+      ]
+    },
+    "licenses_and_permissions": {
+      "owned_creator_art_commercial_ok": true,
+      "formal_training_permitted_flag_signed": false,
+      "sd15_base_license": "CreativeML Open RAIL-M (já em cache local offline)",
+      "tiny_pixel_refiner_license": "Clean-room PyTorch autoral (zero restrições de terceiros)",
+      "authorization_status": "PENDING_EXPLICIT_CREATOR_AUTHORIZATION"
+    },
+    "overfitting_and_generalization_risks": [
+      "RISCO EXTREMO DE OVERFITTING (1 único personagem / 1 família visual = OrcBrawler verde sem armadura): qualquer rede neural treinada só nele memorizaria a pele verde, a calça escura e o corpo específico do Brawler em vez de aprender iluminação/textura geral.",
+      "DESALINHAMENTO GEOMÉTRICO DOS PARES NANO BANANA: mesmo após registro afim (escala + groundY), o IoU médio entre os guias 3D e os sprites finais do OrcBrawler V3 é apenas 0.5978 (com Defeat caindo para 0.5083 e mín 0.2042). Loss pixel-a-pixel L1/L2 sobre pares com IoU < 0.75 produz borramento e fantasmas nas bordas!",
+      "PASSES 3D AUSENTES NOS GUIAS ANTIGOS: brawler_playtest_v3/guides possui apenas cel_rgba.png; faltam mat_id, depth_normal, object_id, ao_curv_nz e anatomy_surface (exigiria re-renderizar os 6 passes a partir do .blend no Blender headless).",
+      "CAPACIDADE DE GENERALIZAÇÃO ESPERADA COM DADOS ATUAIS: ZERO (0 personagens independentes disponíveis para validação/teste sem vazamento)."
+    ],
+    "maturity_levels_explanation": {
+      "memorization_test": "Teste de Memorização (1 personagem, ex.: 128 quadros do OrcBrawler V3): serve apenas para checar se o código de treino converge, cabe na VRAM da RTX 3050 e diminui a loss sobre o próprio personagem. NÃO prova generalização — falha em novas raças, classes, armaduras ou proporções.",
+      "technical_pilot": "Piloto Técnico (2–5 personagens independentes, 1–2 famílias visuais, Prompt 10 concluído com pares alinhados IoU >= 0.75): permite medir se o refinador melhora contraste/textura sobre o Local V2 em pelo menos 1 personagem segurado no split `val` sem destruir silhueta, paleta ou estabilidade temporal, mas ainda é limitado em variedade de equipamentos/raças.",
+      "production_ready_model": "Modelo Pronto para Produção (>= 6–10 personagens independentes em >= 3 famílias visuais / perfis corporais, 4 vistas reais + 6 ações, todos os 6 passes 3D alinhados e aprovação formal `ELIGIBLE_FOR_TRAINING`): validado em split `test` 100% inédito (personagens e famílias nunca vistos), superando o Local Renderer V2 nas 9 métricas do `benchmark-refiner` e no Temporal QA sem perda de identidade nem flickering."
+    }
+  },
+  "pre_training_baseline_benchmark": {
+    "b2_local_v10_executed": true,
+    "b2_error": null,
+    "summary_by_method": {
+      "blender_cel_raw": {
+        "frames": 4,
+        "silhouette_iou_mean": 0.9989,
+        "material_correspondence_acc_mean": 0.9977,
+        "palette_foreign_ratio_mean": 0.1263,
+        "mixel_score_mean": 0.1865,
+        "mixel_score_max": 0.2716,
+        "total_partial_alpha": 389,
+        "inference_ms_mean": 0.32,
+        "peak_vram_mb": 0.0,
+        "max_gpu_temp_c": null,
+        "temporal_qa_idle_5f": null
+      },
+      "b1_cpu": {
+        "frames": 4,
+        "silhouette_iou_mean": 0.8639,
+        "material_correspondence_acc_mean": 0.9633,
+        "palette_foreign_ratio_mean": 0.0,
+        "mixel_score_mean": 0.0,
+        "mixel_score_max": 0.0,
+        "total_partial_alpha": 0,
+        "inference_ms_mean": 1018.18,
+        "peak_vram_mb": 0.0,
+        "max_gpu_temp_c": null,
+        "temporal_qa_idle_5f": null
+      },
+      "local_v2_cpu": {
+        "frames": 4,
+        "silhouette_iou_mean": 0.864,
+        "material_correspondence_acc_mean": 0.9529,
+        "palette_foreign_ratio_mean": 0.0,
+        "mixel_score_mean": 0.0,
+        "mixel_score_max": 0.0,
+        "total_partial_alpha": 0,
+        "inference_ms_mean": 1052.11,
+        "peak_vram_mb": 0.0,
+        "max_gpu_temp_c": null,
+        "temporal_qa_idle_5f": {
+          "status": "WARNING",
+          "max_aba_flicker_ratio": 0.0027,
+          "findings_rules": [
+            "HEAD_SIZE_ALTERATION:WARNING"
+          ]
+        }
+      },
+      "b2_local_v10_prev": {
+        "frames": 4,
+        "silhouette_iou_mean": 0.8639,
+        "material_correspondence_acc_mean": 0.9587,
+        "palette_foreign_ratio_mean": 0.0,
+        "mixel_score_mean": 0.001,
+        "mixel_score_max": 0.0042,
+        "total_partial_alpha": 0,
+        "inference_ms_mean": 3957.9,
+        "peak_vram_mb": 3385.0,
+        "max_gpu_temp_c": 56.0,
+        "temporal_qa_idle_5f": {
+          "status": "WARNING",
+          "max_aba_flicker_ratio": 0.0024,
+          "findings_rules": [
+            "HEAD_SIZE_ALTERATION:WARNING"
+          ]
+        }
+      }
+    },
+    "temporal_qa_idle_5f": {
+      "local_v2_cpu": {
+        "status": "WARNING",
+        "max_aba_flicker_ratio": 0.0027,
+        "findings_rules": [
+          "HEAD_SIZE_ALTERATION:WARNING"
+        ]
+      },
+      "b2_local_v10_prev": {
+        "status": "WARNING",
+        "max_aba_flicker_ratio": 0.0024,
+        "findings_rules": [
+          "HEAD_SIZE_ALTERATION:WARNING"
+        ]
+      }
+    },
+    "per_method_frames": {
+      "blender_cel_raw": [
+        {
+          "pose_centroid_err_px": 0.018,
+          "pose_height_ratio": 1.0,
+          "silhouette_iou": 0.9987,
+          "silhouette_alpha_diff_ratio": 0.0013,
+          "material_correspondence_acc": 0.9978,
+          "palette_foreign_ratio": 0.1232,
+          "palette_mean_oklab_error": 0.00525,
+          "unique_colors": 658,
+          "mixel_score": 0.2044,
+          "partial_alpha_pixels": 115,
+          "outline_dark_coverage": 0.1605,
+          "audit_status": "FAIL",
+          "shot_id": "Idle_front_r_00",
+          "inference_ms": 0.2
+        },
+        {
+          "pose_centroid_err_px": 0.024,
+          "pose_height_ratio": 1.0,
+          "silhouette_iou": 0.999,
+          "silhouette_alpha_diff_ratio": 0.001,
+          "material_correspondence_acc": 0.9974,
+          "palette_foreign_ratio": 0.1189,
+          "palette_mean_oklab_error": 0.00525,
+          "unique_colors": 607,
+          "mixel_score": 0.1339,
+          "partial_alpha_pixels": 86,
+          "outline_dark_coverage": 0.1924,
+          "audit_status": "FAIL",
+          "shot_id": "AttackUnarmed_front_r_02",
+          "inference_ms": 0.25
+        },
+        {
+          "pose_centroid_err_px": 0.012,
+          "pose_height_ratio": 1.0,
+          "silhouette_iou": 0.9993,
+          "silhouette_alpha_diff_ratio": 0.0007,
+          "material_correspondence_acc": 0.9985,
+          "palette_foreign_ratio": 0.1177,
+          "palette_mean_oklab_error": 0.00507,
+          "unique_colors": 611,
+          "mixel_score": 0.1363,
+          "partial_alpha_pixels": 103,
+          "outline_dark_coverage": 0.2304,
+          "audit_status": "FAIL",
+          "shot_id": "Walk_front_r_01",
+          "inference_ms": 0.53
+        },
+        {
+          "pose_centroid_err_px": 0.017,
+          "pose_height_ratio": 1.0,
+          "silhouette_iou": 0.9985,
+          "silhouette_alpha_diff_ratio": 0.0015,
+          "material_correspondence_acc": 0.9969,
+          "palette_foreign_ratio": 0.1453,
+          "palette_mean_oklab_error": 0.00595,
+          "unique_colors": 447,
+          "mixel_score": 0.2716,
+          "partial_alpha_pixels": 85,
+          "outline_dark_coverage": 0.1686,
+          "audit_status": "FAIL",
+          "shot_id": "Defeat_front_r_04",
+          "inference_ms": 0.28
+        }
+      ],
+      "b1_cpu": [
+        {
+          "pose_centroid_err_px": 0.401,
+          "pose_height_ratio": 1.0172,
+          "silhouette_iou": 0.8904,
+          "silhouette_alpha_diff_ratio": 0.1096,
+          "material_correspondence_acc": 0.9837,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 45,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Idle_front_r_00",
+          "inference_ms": 1437.81
+        },
+        {
+          "pose_centroid_err_px": 0.355,
+          "pose_height_ratio": 1.0169,
+          "silhouette_iou": 0.9019,
+          "silhouette_alpha_diff_ratio": 0.0981,
+          "material_correspondence_acc": 0.9783,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 44,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "AttackUnarmed_front_r_02",
+          "inference_ms": 1068.78
+        },
+        {
+          "pose_centroid_err_px": 1.508,
+          "pose_height_ratio": 1.0268,
+          "silhouette_iou": 0.896,
+          "silhouette_alpha_diff_ratio": 0.104,
+          "material_correspondence_acc": 0.9477,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 45,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Walk_front_r_01",
+          "inference_ms": 943.54
+        },
+        {
+          "pose_centroid_err_px": 1.869,
+          "pose_height_ratio": 1.05,
+          "silhouette_iou": 0.7672,
+          "silhouette_alpha_diff_ratio": 0.2328,
+          "material_correspondence_acc": 0.9434,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 42,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Defeat_front_r_04",
+          "inference_ms": 622.6
+        }
+      ],
+      "local_v2_cpu": [
+        {
+          "pose_centroid_err_px": 0.401,
+          "pose_height_ratio": 1.0172,
+          "silhouette_iou": 0.8904,
+          "silhouette_alpha_diff_ratio": 0.1096,
+          "material_correspondence_acc": 0.9718,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 44,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Idle_front_r_00",
+          "inference_ms": 1275.41
+        },
+        {
+          "pose_centroid_err_px": 0.355,
+          "pose_height_ratio": 1.0169,
+          "silhouette_iou": 0.9019,
+          "silhouette_alpha_diff_ratio": 0.0981,
+          "material_correspondence_acc": 0.9706,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 44,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "AttackUnarmed_front_r_02",
+          "inference_ms": 1228.0
+        },
+        {
+          "pose_centroid_err_px": 1.508,
+          "pose_height_ratio": 1.0268,
+          "silhouette_iou": 0.896,
+          "silhouette_alpha_diff_ratio": 0.104,
+          "material_correspondence_acc": 0.9355,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 44,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Walk_front_r_01",
+          "inference_ms": 1081.96
+        },
+        {
+          "pose_centroid_err_px": 1.864,
+          "pose_height_ratio": 1.05,
+          "silhouette_iou": 0.7676,
+          "silhouette_alpha_diff_ratio": 0.2324,
+          "material_correspondence_acc": 0.9336,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 42,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Defeat_front_r_04",
+          "inference_ms": 623.07
+        }
+      ],
+      "b2_local_v10_prev": [
+        {
+          "pose_centroid_err_px": 0.401,
+          "pose_height_ratio": 1.0172,
+          "silhouette_iou": 0.8904,
+          "silhouette_alpha_diff_ratio": 0.1096,
+          "material_correspondence_acc": 0.9808,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 43,
+          "mixel_score": 0.0042,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Idle_front_r_00",
+          "inference_ms": 5330.44
+        },
+        {
+          "pose_centroid_err_px": 0.355,
+          "pose_height_ratio": 1.0169,
+          "silhouette_iou": 0.9019,
+          "silhouette_alpha_diff_ratio": 0.0981,
+          "material_correspondence_acc": 0.9729,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 44,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "AttackUnarmed_front_r_02",
+          "inference_ms": 3501.56
+        },
+        {
+          "pose_centroid_err_px": 1.508,
+          "pose_height_ratio": 1.0268,
+          "silhouette_iou": 0.896,
+          "silhouette_alpha_diff_ratio": 0.104,
+          "material_correspondence_acc": 0.9468,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 43,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Walk_front_r_01",
+          "inference_ms": 3822.77
+        },
+        {
+          "pose_centroid_err_px": 1.869,
+          "pose_height_ratio": 1.05,
+          "silhouette_iou": 0.7672,
+          "silhouette_alpha_diff_ratio": 0.2328,
+          "material_correspondence_acc": 0.9342,
+          "palette_foreign_ratio": 0.0,
+          "palette_mean_oklab_error": 0.0,
+          "unique_colors": 43,
+          "mixel_score": 0.0,
+          "partial_alpha_pixels": 0,
+          "outline_dark_coverage": 1.0,
+          "audit_status": "PASS",
+          "shot_id": "Defeat_front_r_04",
+          "inference_ms": 3176.82
+        }
+      ]
+    },
+    "board_png": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\neural_refiner_exp_v1_prep\\pre_training_benchmark\\pre_training_baseline_board_1x_3x.png"
+  },
+  "training_plan_ref": {
+    "training_plan_json": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\neural_refiner_exp_v1_prep\\plan_snapshot\\training_plan.json",
+    "training_plan_md": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\neural_refiner_exp_v1_prep\\plan_snapshot\\training_plan.md"
+  },
+  "artifacts": {
+    "protocol_json": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\neural_refiner_exp_v1_prep\\experiment_v1_protocol.json",
+    "protocol_md": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\neural_refiner_exp_v1_prep\\experiment_v1_protocol.md",
+    "baseline_board_png": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\outputs\\neural_refiner_exp_v1_prep\\pre_training_benchmark\\pre_training_baseline_board_1x_3x.png"
+  }
+}

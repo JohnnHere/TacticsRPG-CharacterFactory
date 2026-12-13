@@ -23,8 +23,22 @@ import {
 } from './aseprite.mjs';
 import { auditGuardrails } from './guardrails.mjs';
 import { buildGoldenLineup } from './lineup.mjs';
+import { beforeOperation, context, memoryCommand, memoryCommands } from './memory.mjs';
+import { styleAudit } from './style-audit.mjs';
+import { resolveStyle, exportStyle } from './style-profiles.mjs';
+import { library, pairCommand } from './training-pairs.mjs';
 
 const help = `Character Factory 0.2 — sprites 2D / Node >=20
+  style-profile | style-export [--character ID --version V | --race Orc --job Archer]
+  style-audit
+  pairs-history | pairs-capture --id ID | pairs-report | pairs-export --name NOME
+  context --character ID [--version V] | --race Orc | --job Archer
+  production-status [--character ID] [--version V]
+  production-resume --character ID [--version V]
+  lessons-search [--query TEXTO] [--race R] [--job J] [--confidence TIPO]
+  memory-add --character ID --kind TIPO --confidence NIVEL --text TEXTO --source ARQUIVO
+  conflict-check --operation OP --character ID [--deviation REGRA --change TEXTO]
+  exception-record (mesmo escopo) --confirm TOKEN --decision confirmed|rejected --reviewer NOME --evidence TEXTO
   doctor
   editor-config --input "CAMINHO/Aseprite.exe"
   editor-check
@@ -190,6 +204,8 @@ function stageExportToQuarantine(buildDirInput, targetQuarantineDir) {
 export function run(argv = process.argv.slice(2)) {
   const [command = 'help', ...rest] = argv;
   const names = [
+    'character', 'version', 'query', 'confidence', 'text', 'next', 'engine-version', 'capabilities',
+    'operation', 'deviation', 'change', 'confirm',
     'id', 'race', 'job', 'from', 'source', 'kind', 'purpose', 'state', 'input', 'name',
     'provider', 'model', 'slot', 'stage', 'manifest', 'gate', 'decision', 'reviewer', 'evidence',
     'build', 'dir', 'mode', 'output', 'profile', 'weapons', 'runtime-id', 'route', 'master',
@@ -212,6 +228,10 @@ export function run(argv = process.argv.slice(2)) {
   });
 
   if (command === 'help' || o.help) return console.log(help);
+  if (memoryCommands.includes(command)) {
+    console.log(JSON.stringify(memoryCommand(command,o),null,2));
+    return;
+  }
   if (command === 'editor-config') { required(o, 'input'); console.log(JSON.stringify(configureAseprite(o.input), null, 2)); return; }
   if (command === 'editor-check') { const result = checkAseprite(); console.log(JSON.stringify(result, null, 2)); return result.status === 'AVAILABLE' ? 0 : 1; }
   if (command === 'sync') { required(o, 'source'); return console.log(JSON.stringify(syncReferences(o.source, o['accept-update']), null, 2)); }
@@ -227,6 +247,21 @@ export function run(argv = process.argv.slice(2)) {
     return errors.length ? 1 : 0;
   }
   if (errors.length) throw Error('Referencias ausentes/alteradas. Execute doctor e sync antes de prosseguir.');
+  if (command.startsWith('pairs-')) {
+    console.log(JSON.stringify(pairCommand(command,o),null,2));
+    return;
+  }
+  if (command === 'style-audit') {
++    console.log(JSON.stringify(styleAudit(),null,2));
+    return;
+  }
+  if (command === 'style-profile' || command === 'style-export') {
+    if ((o.character || o.id) && (o.race || o.job)) throw Error('Escolha personagem ou raça/Job para evitar identidades conflitantes.');
+    const profile = resolveStyle(context(o));
+    console.log(JSON.stringify(command === 'style-export' ? exportStyle(profile) : profile,null,2));
+    return;
+  }
+  beforeOperation(command,o);
 
   if (command === 'editor-template') { required(o, 'manifest'); console.log(JSON.stringify(createEditorTemplate(o.manifest), null, 2)); return; }
   if (command === 'editor-fork') { required(o, 'manifest', 'name'); console.log(JSON.stringify(forkEditorSources(o.manifest, o.name, { jobId: o.job, characterId: o.id }), null, 2)); return; }
@@ -236,7 +271,13 @@ export function run(argv = process.argv.slice(2)) {
     console.log(JSON.stringify({ status: result.status, path: result.path, preview: result.path + '/preview.html', reused: result.reused, summary: result.summary }, null, 2));
     return;
   }
-  if (command === 'editor-apply') { required(o, 'id', 'build'); console.log(JSON.stringify(applyCharacterBuild(o.id, o.build, o.force), null, 2)); return; }
+  if (command === 'editor-apply') {
+    required(o, 'id', 'build');
+    const result=applyCharacterBuild(o.id, o.build, o.force);
+    library().capture(o.id);
+    console.log(JSON.stringify(result,null,2));
+    return;
+  }
   if (command === 'master-check') {
     required(o, 'input');
     const expectedLayers = o['expected-layers'] ? o['expected-layers'].split(',').map(s => s.trim()).filter(Boolean) : null;
@@ -329,6 +370,7 @@ export function run(argv = process.argv.slice(2)) {
   }
   if (command === 'prepare') {
     if (!['concept', 'outfit'].includes(o.purpose ?? 'concept')) requireConcept(spec, dir);
+    library().capture(o.id);
     console.log(JSON.stringify(prepare(o.id, o.purpose ?? 'concept', o.state ?? 'Idle'), null, 2));
     return;
   }
@@ -404,6 +446,7 @@ export function run(argv = process.argv.slice(2)) {
       preparedPromptSha256: fs.existsSync(path.join(dir, 'handoff/prompt.md')) ? hash(fs.readFileSync(path.join(dir, 'handoff/prompt.md'))) : null,
       promptUsage: o['prompt-sent'] ? 'EXPLICITLY_RECORDED_BY_OPERATOR' : 'UNAVAILABLE: prompt efetivamente enviado nao informado; preparedPromptSha256 refere-se apenas ao pacote preparado.',
     });
+    if(o.kind==='sprite') library().capture(o.id,o.slot);
     console.log(`Importado sem reescala: ${rel}`);
     return;
   }
@@ -620,6 +663,7 @@ export function run(argv = process.argv.slice(2)) {
       write(path.join(stage, 'INTEGRATION.md'), fs.readFileSync(path.join(ROOT, 'docs/UNITY.md')));
 
       fs.mkdirSync(path.dirname(dest), { recursive: true });
+      library().capture(o.id);
       fs.cpSync(stage, dest, { recursive: true });
       console.log(`Exportado (factory-manifest-v1, guardrails 0 FAIL): ${dest}\nEntrada obrigatoria por Assets/Art/Quarantine/${runtimeId}/; Gate 3 permanece PENDING_CREATOR.`);
       return;

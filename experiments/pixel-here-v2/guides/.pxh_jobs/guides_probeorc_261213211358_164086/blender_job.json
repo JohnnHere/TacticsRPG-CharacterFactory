@@ -1,0 +1,207 @@
+{
+  "character_spec": {
+    "schema_version": "2.0.0",
+    "character_id": "ProbeOrc",
+    "display_name": "Probe Orc",
+    "version": "v1",
+    "project_id": null,
+    "race": null,
+    "job": null,
+    "dominant_hand": "R",
+    "rig_version": "v2",
+    "joint_limits_enabled": true,
+    "muscle_flex_intensity": 1.0,
+    "fist_curl_l": 0.85,
+    "fist_curl_r": 0.85,
+    "body_profile": {
+      "schema_version": "2.0.0",
+      "name": "robust_orc",
+      "preset": "robust_orc",
+      "standing_height_m": 1.92,
+      "heads_proportion": 5.2,
+      "shoulder_half_width": 0.36,
+      "chest_half_width": 0.275,
+      "chest_depth": 0.215,
+      "chest_height_ratio": 1.0,
+      "waist_half_width": 0.215,
+      "waist_depth": 0.15,
+      "hip_half_width": 0.205,
+      "hip_depth": 0.16,
+      "arm_length_scale": 1.0,
+      "upper_arm_ratio": 0.525,
+      "forearm_ratio": 0.475,
+      "leg_length_scale": 1.0,
+      "thigh_ratio": 0.515,
+      "shin_ratio": 0.485,
+      "muscle_volume": 1.0,
+      "arm_muscle_scale": 1.12,
+      "torso_muscle_scale": 1.0,
+      "leg_muscle_scale": 1.1,
+      "hand_scale": 1.0,
+      "foot_scale": 1.0,
+      "neck_length_scale": 1.0,
+      "neck_thickness_scale": 1.0,
+      "head_scale": 1.02,
+      "head_width_scale": 1.0,
+      "head_depth_scale": 1.0,
+      "head_height_scale": 1.0,
+      "jaw_width_scale": 1.0,
+      "forward_hunch_y": -0.045,
+      "upper_arm_drop": 0.29,
+      "forearm_drop": 0.29,
+      "articulated_arms": true
+    },
+    "kit_preset": "minimal_humanoid",
+    "include_kit_parts": null,
+    "exclude_kit_parts": null,
+    "custom_attachments": [],
+    "material_overrides": {},
+    "style_profile": {
+      "schema_version": "2.0.0",
+      "profile_id": "tactics-character-orc-brawler-playtest-v3-1-4cde85169c",
+      "name": "TacticsRPG • character-orc-brawler-playtest-v3-1-4cde85169c",
+      "audit_profile": "tactics-128",
+      "target_size": [
+        128,
+        128
+      ],
+      "ground_y": 126,
+      "outline_hex": "#0C0F12",
+      "max_colors": 15,
+      "palette_mode": "soft_snap",
+      "palette_path": null,
+      "palette_hex": [
+        "#0C0F12",
+        "#1A2910",
+        "#2A3F16",
+        "#3A541E",
+        "#4D6B26",
+        "#5E7B2C",
+        "#1D1919",
+        "#352824",
+        "#3F302A",
+        "#553E35",
+        "#705C49",
+        "#240C16",
+        "#33131C",
+        "#482126",
+        "#5D2E2C"
+      ],
+      "master_materials_path": null,
+      "material_ramps": {
+        "leather": [
+          "#1D1919",
+          "#352824",
+          "#3F302A",
+          "#553E35",
+          "#705C49"
+        ],
+        "crimsonClothReference": [
+          "#240C16",
+          "#33131C",
+          "#482126",
+          "#5D2E2C"
+        ],
+        "skin": [
+          "#1A2910",
+          "#2A3F16",
+          "#3A541E",
+          "#4D6B26",
+          "#5E7B2C"
+        ]
+      },
+      "hierarchical_profile_path": null,
+      "hierarchical_profile_id": null,
+      "require_top_left_light": true,
+      "lighting_direction": [
+        -0.64,
+        0.62,
+        -0.23
+      ],
+      "target_luminance_range": null,
+      "max_mixel_score": 0.08,
+      "max_saturation_budget": 0.45,
+      "harden_clusters": false,
+      "cool_shadows": false,
+      "light_direction_bias": 0.18
+    },
+    "views": {
+      "front_r": 28.0,
+      "front_l": -28.0,
+      "back_r": 152.0,
+      "back_l": -152.0
+    },
+    "metadata": {}
+  },
+  "out_dir": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\guides\\renders_3d",
+  "projection": "PERSP",
+  "ortho_scale": null,
+  "pitch_deg": 37.5,
+  "lens_mm": 78.0,
+  "sensor_width_mm": 36.0,
+  "render_size": 256,
+  "target_standing_height_px": null,
+  "target_ground_y_px": null,
+  "cel_samples": 2,
+  "ao_distance": 0.24,
+  "screen_light_dir": [
+    -0.64,
+    0.62,
+    -0.23
+  ],
+  "passes": [
+    "cel_rgba",
+    "mat_id"
+  ],
+  "include_skeleton": true,
+  "render_frames": true,
+  "save_blend_path": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\guides\\blender\\ProbeOrc_anim_v1.blend",
+  "verify_blend_reopen": true,
+  "shots": [
+    {
+      "id": "Idle_front_r_00",
+      "pose": "Idle",
+      "view": "front_r",
+      "frame": 0,
+      "frame_count": 5,
+      "duration_ms": 400,
+      "lens_scale": 0.83
+    },
+    {
+      "id": "Idle_front_r_01",
+      "pose": "Idle",
+      "view": "front_r",
+      "frame": 1,
+      "frame_count": 5,
+      "duration_ms": 450,
+      "lens_scale": 0.83
+    },
+    {
+      "id": "Idle_front_r_02",
+      "pose": "Idle",
+      "view": "front_r",
+      "frame": 2,
+      "frame_count": 5,
+      "duration_ms": 500,
+      "lens_scale": 0.83
+    },
+    {
+      "id": "Idle_front_r_03",
+      "pose": "Idle",
+      "view": "front_r",
+      "frame": 3,
+      "frame_count": 5,
+      "duration_ms": 450,
+      "lens_scale": 0.83
+    },
+    {
+      "id": "Idle_front_r_04",
+      "pose": "Idle",
+      "view": "front_r",
+      "frame": 4,
+      "frame_count": 5,
+      "duration_ms": 400,
+      "lens_scale": 0.83
+    }
+  ]
+}

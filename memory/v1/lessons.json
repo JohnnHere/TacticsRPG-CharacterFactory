@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "lessons": [
+    {
+      "id": "soco",
+      "confidence": "fact",
+      "kind": "calibration",
+      "text": "Soco front_r V3. Conferir a projeção do ombro, cotovelo e punho direitos nos cinco quadros. O pico F02 consta no manifesto 3D. O pitch de 26° desse ensaio histórico fica fora do padrão atual de 35° a 40°. Não herdar a câmera do ensaio.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "encurtamento",
+      "confidence": "hypothesis",
+      "kind": "problem",
+      "text": "Encurtamento visual do braço pode decorrer da projeção da câmera. Conferir comprimentos em 3D e alcance projetado antes de alongar o membro. Não há laudo de causa.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "guarda",
+      "confidence": "hypothesis",
+      "kind": "problem",
+      "text": "Abertura excessiva da guarda pode prejudicar a leitura. Conferir a mão livre e o retorno em 1×. A trajetória direita sozinha não comprova esse defeito.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "acessorios",
+      "confidence": "fact",
+      "kind": "correction",
+      "text": "Alterações de acessórios exigiram retoques na braçadeira, na tira e na ombreira. Conferir lado anatômico e continuidade por vista.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "coque",
+      "confidence": "confirmed",
+      "kind": "rejection",
+      "text": "O criador rejeitou o coque. Consultar a revisão careca V4 com faixa preservada. Não herdar o penteado da V3.",
+      "source": "characters/orc-brawler/playtest-v4/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v4",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "luz",
+      "confidence": "fact",
+      "kind": "measurement",
+      "text": "A luminosidade média difere por ação mesmo com paleta compartilhada. Comparar luma de pixels opacos antes dos efeitos de jogo.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/qa/pixel-here.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "paleta",
+      "confidence": "confirmed",
+      "kind": "race-rule",
+      "text": "Usar a paleta compartilhada do Idle V11 como ponto de partida. Confirmar desvios marcantes sem exigir os 27 tons em cada imagem.",
+      "source": "docs/ORC_VISUAL_STANDARD.md",
+      "character": "orc-v1",
+      "version": "guardrails-v11",
+      "race": "orc",
+      "job": "warrior"
+    },
+    {
+      "id": "revisao-3d",
+      "confidence": "confirmed",
+      "kind": "workflow",
+      "text": "Revisar o molde 3D antes do acabamento externo. Corrigir apoio, articulações e perspectiva na fonte.",
+      "source": "docs/PIXEL_HERE_WORKFLOW.md"
+    },
+    {
+      "id": "pranchas",
+      "confidence": "recommendation",
+      "kind": "workflow",
+      "text": "Verificar o fatiamento de pranchas antes de gerar. Walk e ações da V3 usam grades específicas. Não presumir suporte do MCP a todas as grades.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "mestres",
+      "confidence": "recommendation",
+      "kind": "workflow",
+      "text": "Preservar o Blender editável e os mestres Aseprite. Conferir poses após reabertura e usar o manifesto para tempos.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler"
+    },
+    {
+      "id": "archer",
+      "confidence": "fact",
+      "kind": "problem",
+      "text": "O conceito C01 chegou em JPEG com sombras suavizadas. Consultar a proveniência do PNG e revisar acabamento e perspectiva antes do aceite.",
+      "source": "characters/orc-archer/v1/C01/nano.txt",
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer"
+    },
+    {
+      "id": "archer-job",
+      "confidence": "recommendation",
+      "kind": "job-rule",
+      "text": "Verificar leitura do Archer desarmado pelo corte do gibão, braçal e postura. O figurino de C01 ainda é proposta.",
+      "source": "characters/orc-archer/v1/brief.md",
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer"
+    }
+  ]
+}
