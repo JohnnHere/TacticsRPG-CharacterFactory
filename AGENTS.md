@@ -51,3 +51,5 @@ Limite a exceção ao personagem, versão e etapa autorizados. Registre decisão
 
 - **Fronteira dos repositórios:** esta pasta é a fábrica local do projeto irmão `../TacticsRPG`. O snapshot em `references/tacticsrpg/` é somente leitura (conferir via `node src/cli.mjs doctor`). Todo pacote novo entra exclusivamente via `stage-quarantine` → `../TacticsRPG/Assets/Art/Quarantine/<Id>/` → inspeção isolada (`QuarantinePreviewHarness.cs`) → decisão 6/6 + Gate 3 em `promoted-packages.json` (`CharacterPromotionGate.cs`).
 - **Comandos principais:** `doctor`, `editor-check`, `master-check`, `new`, `outfit`, `prepare`, `import`, `preview`, `validate`, `guardrails-check`, `lineup`, `review`, `export`, `stage-quarantine`, `sync`. Nunca chamar geração paga nem aprovar arte pelo criador.
+
+**Vãos internos.** Antes do aceite de sprites, aplique [a verificação de fundo preso](docs/PIXEL_HERE_WORKFLOW.md#fundo-preso-em-vãos-internos). Inspecione alertas `enclosed-matte` sobre fundos contrastantes. Corrija somente resíduos confirmados no mestre e valide o alfa após reabrir. Preserve os materiais legítimos e os passes históricos.

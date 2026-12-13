@@ -195,3 +195,36 @@ test('config master-materials, golden-lineup e comando lineup geram prancha em c
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('enclosed-matte sinaliza cinza e branco fechados sem apagar metal ou transparência', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-'));
+  try {
+    const file = path.join(tmp, 'idle.png');
+    const png = makeCharSprite({fill:[24,26,32,255],highlight:[72,74,79,255]});
+    function check(value, alpha, width) {
+      for (let y=58; y<=77; y++) for (let x=60; x<65; x++) {
+        const c = x<60+width ? value : 24;
+        png.data.set([c,c,c,x<60+width ? alpha : 255],(128*y+x)*4);
+      }
+      savePNG(file,png);
+      const before = fs.readFileSync(file);
+      const result = checkImageGuardrails(file,'character').checks.find(c=>c.check==='enclosed-matte');
+      assert.deepEqual(fs.readFileSync(file),before);
+      return result;
+    }
+    for (const v of [127,255]) {
+      const result = check(v,255,4);
+      assert.equal(result.status,'REQUIRES_ARTISTIC_REVIEW');
+      assert.match(result.detail,/"pixels":80/);
+    }
+    assert.equal(check(127,0,4).status,'PASS');
+    png.data[(128*57+60)*4+3]=0;
+    assert.equal(check(127,255,4).status,'PASS');
+    png.data[(128*57+60)*4+3]=255;
+    assert.equal(check(127,255,1).status,'PASS');
+    assert.equal(check(127,255,2).status,'REQUIRES_ARTISTIC_REVIEW');
+    for(let y=58;y<75;y++) png.data.set([24,26,32,255],(128*y+60)*4);
+    savePNG(file,png);
+    assert.equal(checkImageGuardrails(file,'characterArmed').checks.find(c=>c.check==='enclosed-matte').status,'PASS');
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});

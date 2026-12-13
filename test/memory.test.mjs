@@ -31,8 +31,8 @@ test('retomadas em processos independentes distinguem âncora, playtest e concei
   assert.equal(v3.production.pixelHere.version,'UNAVAILABLE');
   assert.equal(v3.lessons.find(l=>l.id==='soco').projection.length,5);
   const ar=query(ROOT,'production-resume','--character','OrcArcher');
-  assert.equal(ar.production.pending,'concept');
-  assert.equal(ar.production.lastGate,null);
+  assert.equal(ar.production.pending,'base');
+  assert.equal(ar.production.lastGate,'concept');
   assert.ok(ar.production.artifacts.some(a=>a.path.endsWith('nano_raw.png')));
   assert.ok(ar.production.pixelHere.used.includes('prepare_reference_guide'));
   assert.equal(ar.recipes.race.candidate.status,'candidate');
@@ -59,7 +59,7 @@ test('contexto por raça e Job, busca insensível a acentos e origem das mediç�
 
 test('impedimentos técnicos e fronteira de promoção não concedem exceção',()=>{
   const check=(operation,name,...args)=>query(ROOT,'conflict-check','--character',name,'--operation',operation,...args);
-  for(const result of [check('promotion','orc-brawler'),check('prepare','orc-archer','--purpose','animation'),
+  for(const result of [check('promotion','orc-brawler'),
       check('import','orc-v1'),check('import','orc-archer','--provider','A4'),check('prepare','orc-pixellab-01')]){
     assert.equal(result.status,'BLOCKED');
     assert.equal(result.token,null);
@@ -98,6 +98,11 @@ test('registro isolado, consulta automática e confirmação vinculada ao escopo
   run('memory-add','--character',name,'--kind','problem','--source','AGENTS.md','--text','teste isolado','--confidence','hypothesis');
   assert.equal(run('lessons-search','--query','teste isolado').length,1);
   assert.equal(run('production-resume','--character',name).records.length,2);
+  const missing = run('conflict-check','--operation','prepare','--character',name,'--purpose','animation');
+  assert.equal(missing.status,'BLOCKED');
+  assert.equal(missing.rule,'concept');
+  assert.equal(missing.token,null);
+  assert.ok(missing.source && missing.impact && missing.alternative);
   assert.equal(run('conflict-check','--operation','prepare','--id',name,...change).status,'CONFIRMATION_REQUIRED');
   run('exception-record',...scope,'--decision','rejected','--reviewer','TEST','--evidence','revogado','--confirm',check.token);
   assert.equal(run('conflict-check',...scope).status,'CONFIRMATION_REQUIRED');

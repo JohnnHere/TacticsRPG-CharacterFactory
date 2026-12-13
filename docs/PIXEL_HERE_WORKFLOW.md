@@ -79,3 +79,17 @@ Consulte a [interface dos perfis V2](STYLE_PROFILES_V2.md) antes de fornecer par
 - Os scripts específicos do Brawler não são uma API genérica. Se faltar uma operação, indique a lacuna e avance nas etapas independentes. Não edite o motor durante um pedido de produção sem autorização.
 - O Pixel Here desenvolve o manequim, a deformação, a auditoria temporal, o suporte a perfis e o acabamento local. A fábrica mantém a paleta do universo, as regras de raça e Job, os exemplos aprovados e os critérios de aceite. O TacticsRPG valida o resultado em jogo.
 - Preserve pares de guia 3D e arte final com o mesmo ID de pose, vista, quadro, escala e estado de aprovação. Sinalize divergências geométricas. Arquivar não autoriza ingestão nem treino. Treinamento é uma tarefa separada no Pixel Here, com autorização e consulta ao histórico de fontes.
+
+## Fundo preso em vãos internos
+
+Após a masterização, confira os vãos entre braço e tronco, pernas e acessórios. A remoção do fundo externo pode parar no contorno fechado. Uma região cinza pode então virar uma cor opaca da paleta, mesmo com alfa binário e sem halos. Uma cavidade preservada no relatório do motor pede inspeção.
+
+1. Rode `node src/cli.mjs guardrails-check --input arquivo.png --kind character --mode strict`. O teste `enclosed-matte` procura ilhas opacas neutras conectadas por lados, cercadas por pixels opacos. Sinaliza grupos de pelo menos 24 px com mínimo RGB de 100, diferença entre canais de até 12 por pixel, amplitude do canal verde até 32 e pelo menos 75% dos contatos de borda com todos os canais até 64. O limite reduz alertas em reflexos metálicos da V11.
+2. Para `REQUIRES_ARTISTIC_REVIEW`, examine as coordenadas no guia, no bruto e nos quadros vizinhos. Alterne dois fundos contrastantes e os pisos de Proving Grounds em 1× e zoom inteiro. O piso precisa aparecer no vão. Confira também áreas pequenas, abertas ou coloridas que a heurística pode perder. Preserve metais, olhos, presas e costuras. Nunca remova uma cor globalmente.
+3. Se houver resíduo confirmado, preserve o passe anterior, limpe somente a máscara validada no mestre Aseprite, reabra e exporte. Verifique alfa zero em cada pixel marcado e RGBA idêntico fora da máscara. Compare as demais poses, camadas e durações. Repita a auditoria e substitua as prévias de revisão pelo resultado conferido antes de recomendar aceite.
+
+### Casos de regressão de 13/12/2026
+
+- Archer V1 Idle front_r F00. O primeiro passe preservou 77 pixels em x38–44, y58–77 nas cores #87898C e #6F7175. O [script Aseprite](../characters/orc-archer/v1/surgical-v1/master.lua) já corrigiu o [PNG final](../characters/orc-archer/v1/surgical-v1/Idle.png). A reabertura gerou o mesmo PNG. A pasta Idle/ contém o intermediário do motor.
+- Brawler Walk back_r F05. Mesma ocorrência nas versões históricas V3 e V4. [Correção isolada V4](../characters/orc-brawler/matte-review-v4/clean.lua) em 40 pixels de x45–49, y57–72. Somente o índice global 37 mudou nos 48 quadros. Tags, camadas e tempos preservados. A cópia aguarda revisão, sem substituição no jogo.
+- [Comparação](../reports/matte-review/index.html) e [máscaras exatas](../reports/matte-review/results.json). Execute `node reports/matte-review/verify.mjs` a partir da raiz para repetir a comparação dos PNGs e a varredura dos pacotes históricos.

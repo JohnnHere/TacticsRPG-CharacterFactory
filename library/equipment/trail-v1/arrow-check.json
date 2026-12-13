@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-13T23:32:49.781Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 7,
+    "FAIL": 0,
+    "WARNING": 0,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "trail-arrow.png",
+      "sha256": "c64989e25ea8a37166073ea53779e527238b9d89026ab3d10867e71476afe6e8",
+      "kind": "weapon",
+      "metrics": {
+        "width": 64,
+        "height": 16,
+        "opaque": 278,
+        "semiAlpha": 0,
+        "transparent": 746,
+        "uniqueColors": 6,
+        "bbox": {
+          "minX": 1,
+          "maxX": 61,
+          "minY": 3,
+          "maxY": 13,
+          "w": 61,
+          "h": 11
+        },
+        "footBand": {
+          "centroidX": 28.07,
+          "pixels": 109
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.169,
+          "p90": 0.426,
+          "avg": 0.216
+        },
+        "sat": {
+          "p50": 0.333,
+          "p90": 0.553,
+          "avg": 0.373
+        },
+        "border": {
+          "total": 125,
+          "dark": 125,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": 4.2,
+          "dy": -0.48
+        },
+        "materialBuckets": {
+          "neutralIron": 0.291,
+          "redCloth": 0.397,
+          "leatherWood": 0.311
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=278"
+        },
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=6 (max 28)"
+        },
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "trail-arrow.png",
+          "kind": "weapon",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        }
+      ]
+    }
+  ]
+}

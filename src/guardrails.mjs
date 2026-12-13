@@ -384,6 +384,42 @@ export function inferAssetKind(filePath, image) {
   return 'character';
 }
 
+// A flat neutral island can be trapped matte OR intentional metal. Never erase it here.
+export function enclosedMatteCandidates({ width, height, data }) {
+  const state = new Uint8Array(width * height);
+  for (let p = 0; p < state.length; p++) {
+    const i = 4 * p, r = data[i], g = data[i+1], b = data[i+2];
+    const lo = Math.min(r,g,b);
+    if (data[i+3] === 255 && lo >= 100 && Math.max(r,g,b) - lo <= 12) state[p] = 1;
+  }
+  const found = [];
+  for (let p = 0; p < state.length; p++) {
+    if (state[p] !== 1) continue;
+    const queue = [p];
+    state[p] = 2;
+    let x0 = width, x1 = 0, y0 = height, y1 = 0, open = false;
+    let low = 255, high = 0, border = 0, dark = 0;
+    for (let k = 0; k < queue.length; k++) {
+      const q = queue[k], x = q % width, y = Math.floor(q / width);
+      x0 = Math.min(x0,x); x1 = Math.max(x1,x);
+      y0 = Math.min(y0,y); y1 = Math.max(y1,y);
+      low = Math.min(low,data[q*4+1]); high = Math.max(high,data[q*4+1]);
+      if (!x || !y || x === width-1 || y === height-1) open = true;
+      for (const n of [x ? q-1 : -1, x < width-1 ? q+1 : -1, q-width, q+width]) {
+        if (n < 0 || n >= state.length || state[n] === 2) continue;
+        if (state[n] === 1) { state[n] = 2; queue.push(n); continue; }
+        if (data[n*4+3] !== 255) open = true;
+        border++;
+        if (Math.max(data[n*4],data[n*4+1],data[n*4+2]) <= 64) dark++;
+      }
+    }
+    // Smaller compact highlights are common on the Warrior's plates.
+    if (!open && queue.length >= 24 && high-low <= 32 && dark >= border*0.75)
+      found.push({ x0, y0, x1, y1, pixels: queue.length });
+  }
+  return found;
+}
+
 export function checkImageGuardrails(filePath, kind = 'auto', options = {}) {
   const decoded = decode(filePath);
   const resolvedKind = kind === 'auto' ? inferAssetKind(filePath, decoded.image) : kind;
@@ -403,6 +439,12 @@ export function checkImageGuardrails(filePath, kind = 'auto', options = {}) {
   }
   if (profile.requireBinaryAlpha) {
     add('binary-alpha', m.semiAlpha === 0 ? 'PASS' : 'FAIL', `semiAlphaPx=${m.semiAlpha} (requer 0)`);
+  }
+  if (resolvedKind === 'character' || resolvedKind === 'characterArmed') {
+    const islands = enclosedMatteCandidates(decoded.image);
+    add('enclosed-matte', islands.length ? 'REQUIRES_ARTISTIC_REVIEW' : 'PASS',
+      islands.length ? 'Possível fundo preso ou metal. Conferir sobre pisos contrastantes. ' + JSON.stringify(islands)
+        : 'Nenhuma ilha neutra suspeita detectada.');
   }
   if (profile.requireOpaque) {
     add('opaque-tile', m.transparent === 0 ? 'PASS' : 'FAIL', `transparentPx=${m.transparent} (tile deve ser 100% opaco)`);
