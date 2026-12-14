@@ -1,0 +1,4 @@
+# Archer V1 · revisão cirúrgica 3 · 13/12/2026
+
+VISUAL_REVIEW_REQUIRED. O criador rejeitou o perfil lateral de surgical-v2. O Idle com olhos corrigidos permanece idêntico. F04 front_r foi refeito no Blender 4.2.9 com corpo a 42° mais yaw de 28°, elevação de 35° e nova posição dos braços e pernas. Guia e referência Warrior preparados pelo MCP. Nano Banana AN gratuito, sem A3 ou A4. Pixel Here 0.1.0, masterize_external_art em single 128, 27 cores de referência V11 e groundY 126. Aseprite em lote com defeat.lua e reabertura. O mestre de 290 ms passou com quatro camadas. O quadro é isolado. A auditoria temporal do Archer depende de um clipe futuro.
+O teste de projeção localizou desvio máximo de 3 px nesta revisão e 23 px na anterior. Alerta de iluminação da pose dinâmica à direita, sem FAIL estrito. A mão distante tem um punho escuro após o braçal. Conferir com o figurino ao produzir a sequência. Sem lote, instalação ou promoção.

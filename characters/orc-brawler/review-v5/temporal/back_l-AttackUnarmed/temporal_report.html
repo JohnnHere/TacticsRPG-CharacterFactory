@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<title>Temporal QA — OrcBrawler</title>
+<style>
+  body { font-family: Segoe UI, system-ui, sans-serif; background: #0d1016; color: #e6ecf5; margin: 0; padding: 24px; }
+  header { background: #161b24; border-left: 6px solid #38C876; padding: 18px 22px; border-radius: 8px; margin-bottom: 20px; }
+  h1 { margin: 0 0 8px 0; font-size: 22px; }
+  h2 { margin: 24px 0 12px 0; font-size: 16px; color: #9ecbff; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; color: #101216; font-weight: 700; font-size: 12px; margin-right: 8px; }
+  .summary-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .kpi { background: #10141d; border: 1px solid #252c3b; border-radius: 6px; padding: 10px 14px; min-width: 120px; }
+  .kpi .v { font-size: 20px; font-weight: 700; }
+  .kpi .k { font-size: 11px; color: #9aa7bd; text-transform: uppercase; }
+  .charts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .chart-card { background: #161b24; border: 1px solid #252c3b; border-radius: 8px; padding: 10px; }
+  .chart-title { font-size: 12px; color: #c7d2e4; margin-bottom: 6px; display: flex; justify-content: space-between; }
+  .finding-card { background: #161b24; border-radius: 8px; padding: 14px; margin-bottom: 14px; }
+  .finding-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .meta { color: #9aa7bd; font-size: 12px; margin-left: auto; }
+  .triplet { max-width: 100%; height: auto; image-rendering: pixelated; border-radius: 4px; display: block; margin-bottom: 10px; }
+  .finding-body p { margin: 4px 0; font-size: 13px; }
+  .suggestion { color: #8ceba8; }
+  .uncertainty { color: #cbb2ff; }
+  .pass-box { background: #12291d; border: 1px solid #38C876; color: #9bf0bd; padding: 16px; border-radius: 8px; }
+  .unc-list li { margin-bottom: 6px; font-size: 13px; color: #cbb2ff; }
+  .notice { margin-top: 24px; font-size: 12px; color: #8c98ad; border-top: 1px solid #252c3b; padding-top: 12px; }
+  code { background: #0e121a; padding: 1px 5px; border-radius: 4px; color: #9ecbff; }
+</style>
+</head>
+<body>
+  <header>
+    <h1><span class="badge" style="background:#38C876;">PASS</span>
+      Temporal QA Engine V1 — OrcBrawler</h1>
+    <div>Ação: <code>attack</code> · Vista: <code>back_l</code>
+      · Loop: <code>False</code> · Gerado em <code>2026-12-14T00:16:08+00:00</code></div>
+    <div class="summary-grid">
+      <div class="kpi"><div class="v">5</div><div class="k">Quadros</div></div>
+      <div class="kpi"><div class="v">450ms</div><div class="k">Duração</div></div>
+      <div class="kpi"><div class="v" style="color:#EE4C56;">0</div><div class="k">FAIL</div></div>
+      <div class="kpi"><div class="v" style="color:#F5B834;">0</div><div class="k">WARNING</div></div>
+      <div class="kpi"><div class="v" style="color:#9E76FF;">0</div><div class="k">REVIEW</div></div>
+    </div>
+  </header>
+  <section>
+    <h2>Curvas Temporais</h2>
+    <div class="charts"><div class="chart-card"><div class="chart-title">Volume Corporal (vs mediana) <span>[0.972 .. 1.023]</span></div><svg width="320" height="92" viewBox="0 0 320 92"><rect x="0" y="0" width="320" height="92" rx="6" fill="#12161f"/><polyline fill="none" stroke="#6FCF97" stroke-width="2" points="26.0,74.0 93.0,18.0 160.0,25.9 227.0,43.4 294.0,74.0"/><circle cx="26.0" cy="74.0" r="3" fill="#6FCF97" /><circle cx="93.0" cy="18.0" r="3" fill="#6FCF97" /><circle cx="160.0" cy="25.9" r="3" fill="#6FCF97" /><circle cx="227.0" cy="43.4" r="3" fill="#6FCF97" /><circle cx="294.0" cy="74.0" r="3" fill="#6FCF97" /></svg></div><div class="chart-card"><div class="chart-title">Alcance de Membros (norm.) <span>[0.293 .. 0.431]</span></div><svg width="320" height="92" viewBox="0 0 320 92"><rect x="0" y="0" width="320" height="92" rx="6" fill="#12161f"/><polyline fill="none" stroke="#56CCF2" stroke-width="2" points="26.0,74.0 93.0,49.5 160.0,18.0 227.0,28.5 294.0,74.0"/><circle cx="26.0" cy="74.0" r="3" fill="#56CCF2" /><circle cx="93.0" cy="49.5" r="3" fill="#56CCF2" /><circle cx="160.0" cy="18.0" r="3" fill="#56CCF2" /><circle cx="227.0" cy="28.5" r="3" fill="#56CCF2" /><circle cx="294.0" cy="74.0" r="3" fill="#56CCF2" /></svg></div><div class="chart-card"><div class="chart-title">Velocidade por Passo (/s) <span>[3.094 .. 4.654]</span></div><svg width="320" height="92" viewBox="0 0 320 92"><rect x="0" y="0" width="320" height="92" rx="6" fill="#12161f"/><polyline fill="none" stroke="#F2C94C" stroke-width="2" points="26.0,70.1 115.3,74.0 204.7,18.0 294.0,47.5"/><circle cx="26.0" cy="70.1" r="3" fill="#F2C94C" /><circle cx="115.3" cy="74.0" r="3" fill="#F2C94C" /><circle cx="204.7" cy="18.0" r="3" fill="#F2C94C" /><circle cx="294.0" cy="47.5" r="3" fill="#F2C94C" /></svg></div><div class="chart-card"><div class="chart-title">Luminosidade OKLab Média <span>[0.282 .. 0.297]</span></div><svg width="320" height="92" viewBox="0 0 320 92"><rect x="0" y="0" width="320" height="92" rx="6" fill="#12161f"/><polyline fill="none" stroke="#BB6BD9" stroke-width="2" points="26.0,18.0 93.0,37.4 160.0,74.0 227.0,43.4 294.0,18.0"/><circle cx="26.0" cy="18.0" r="3" fill="#BB6BD9" /><circle cx="93.0" cy="37.4" r="3" fill="#BB6BD9" /><circle cx="160.0" cy="74.0" r="3" fill="#BB6BD9" /><circle cx="227.0" cy="43.4" r="3" fill="#BB6BD9" /><circle cx="294.0" cy="18.0" r="3" fill="#BB6BD9" /></svg></div></div>
+  </section>
+  <section>
+    <h2>Achados Diagnósticos (0)</h2>
+    <div class="pass-box">Nenhuma inconsistência temporal detectada neste clipe.</div>
+  </section>
+  <section><h2>Incertezas Registradas</h2><ul class="unc-list"><li><strong>geometric:</strong> Auditoria geométrica executada em modo 2D puro (sem `skeleton_3d_manifest`): escorços profundos em direção à câmera podem ter ambiguidade intrínseca em relação a encurtamento real.</li><li><strong>identity:</strong> Nenhuma característica persistente explícita foi fornecida; a auditoria de identidade de acessórios específicos não foi inventada.</li></ul></section>
+  <div class="notice">A auditoria temporal automatizada detecta anomalias mensuráveis de geometria, identidade, movimento e cor, mas não substitui revisão artística humana para intenção estética, oclusões complexas sem passe 3D/mat_id ou microdetalhes anatômicos ambíguos em baixa resolução.</div>
+</body>
+</html>

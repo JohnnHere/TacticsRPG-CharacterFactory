@@ -53,3 +53,5 @@ Limite a exceção ao personagem, versão e etapa autorizados. Registre decisão
 - **Comandos principais:** `doctor`, `editor-check`, `master-check`, `new`, `outfit`, `prepare`, `import`, `preview`, `validate`, `guardrails-check`, `lineup`, `review`, `export`, `stage-quarantine`, `sync`. Nunca chamar geração paga nem aprovar arte pelo criador.
 
 **Vãos internos.** Antes do aceite de sprites, aplique [a verificação de fundo preso](docs/PIXEL_HERE_WORKFLOW.md#fundo-preso-em-vãos-internos). Inspecione alertas `enclosed-matte` sobre fundos contrastantes. Corrija somente resíduos confirmados no mestre e valide o alfa após reabrir. Preserve os materiais legítimos e os passes históricos.
+
+**Padronização de poses.** Na revisão de Defeat, confira a [projeção por vista e os apoios](docs/PIXEL_HERE_WORKFLOW.md#projeção-da-queda-e-anatomia-da-cabeça). Compare botas, quadril, ombros, cabeça e mãos na mesma direção da V11, em 1× e zoom inteiro. Uma queda de perfil em lugar de uma diagonal exige revisão mesmo quando altura e chão passam. Confira a cabeça careca e a continuidade da faixa nos movimentos do Brawler.

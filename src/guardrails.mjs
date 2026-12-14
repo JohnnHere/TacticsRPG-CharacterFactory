@@ -420,6 +420,35 @@ export function enclosedMatteCandidates({ width, height, data }) {
   return found;
 }
 
+// Projected contact envelope for the terminal 128px Defeat pose. An equal
+// bounding box does not guarantee the same direction or hand placement.
+export function defeatEnvelope({width, height, data}) {
+  if (width !== 128 || height !== 128) return null;
+  const bands = Array.from({length: 16}, () => [128, -1]);
+  for (let y=0; y<128; y++) for (let x=0; x<128; x++) {
+    if (data[(128*y+x)*4+3] < 128) continue;
+    const band = bands[x >> 3];
+    band[0] = Math.min(band[0], y);
+    band[1] = Math.max(band[1], y);
+  }
+  return bands.map(([top,bottom]) => bottom < 0 ? null : [top,bottom]);
+}
+
+export function compareDefeatPose(image, direction) {
+  const profile = readJSON(path.join(ROOT,'config/defeat-projection-v1.json'));
+  const reference = profile.views[direction];
+  const actual = defeatEnvelope(image);
+  if (!reference || !actual) throw Error('Defeat exige vista conhecida e canvas 128×128.');
+  const offsets = reference.map(([top,bottom], i) => actual[i]
+    ? Math.max(Math.abs(top-actual[i][0]),Math.abs(bottom-actual[i][1])) : 128);
+  const outside = offsets.flatMap((v,i) => v > profile.tolerancePx ? [i] : []);
+  return {
+    status: outside.length >= profile.reviewBands ? 'REQUIRES_ARTISTIC_REVIEW' : 'PASS',
+    detail: `Defeat F04 ${direction} vs ${profile.anchor}, faixas de 8 px fora da tolerância de ${profile.tolerancePx} px: [${outside.join(',')}]. Conferir botas, cabeça e mãos.`,
+    outside, offsets,
+  };
+}
+
 export function checkImageGuardrails(filePath, kind = 'auto', options = {}) {
   const decoded = decode(filePath);
   const resolvedKind = kind === 'auto' ? inferAssetKind(filePath, decoded.image) : kind;
@@ -441,6 +470,11 @@ export function checkImageGuardrails(filePath, kind = 'auto', options = {}) {
     add('binary-alpha', m.semiAlpha === 0 ? 'PASS' : 'FAIL', `semiAlphaPx=${m.semiAlpha} (requer 0)`);
   }
   if (resolvedKind === 'character' || resolvedKind === 'characterArmed') {
+    const terminal = path.basename(filePath).match(/(?:^|_)defeat_(front_r|front_l|back_r|back_l)_04\.png$/i);
+    if (terminal && m.width === 128 && m.height === 128) {
+      const pose = compareDefeatPose(decoded.image,terminal[1].toLowerCase());
+      add('defeat-projection',pose.status,pose.detail);
+    }
     const islands = enclosedMatteCandidates(decoded.image);
     add('enclosed-matte', islands.length ? 'REQUIRES_ARTISTIC_REVIEW' : 'PASS',
       islands.length ? 'Possível fundo preso ou metal. Conferir sobre pisos contrastantes. ' + JSON.stringify(islands)

@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-14T00:17:23.985Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 12,
+    "FAIL": 0,
+    "WARNING": 0,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "orc_idle_front_r_00.png",
+      "sha256": "526857c0523b1db43e477439e225966dbd78b732a6434a7786975a9a722b3b93",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 5184,
+        "semiAlpha": 0,
+        "transparent": 11200,
+        "uniqueColors": 24,
+        "bbox": {
+          "minX": 27,
+          "maxX": 105,
+          "minY": 10,
+          "maxY": 126,
+          "w": 79,
+          "h": 117
+        },
+        "footBand": {
+          "centroidX": 59.7,
+          "pixels": 119
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.156,
+          "p90": 0.375,
+          "avg": 0.177
+        },
+        "sat": {
+          "p50": 0.405,
+          "p90": 0.645,
+          "avg": 0.449
+        },
+        "border": {
+          "total": 466,
+          "dark": 465,
+          "darkPct": 99.8,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -10.38,
+          "dy": -21.99
+        },
+        "materialBuckets": {
+          "greenTone": 0.42,
+          "redCloth": 0.247,
+          "neutralIron": 0.209,
+          "leatherWood": 0.125
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=5184"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=24 (max 48)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=99.8% (min 95%)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-10.38, dy:-21.99); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.449 (max 0.45)"
+        },
+        {
+          "file": "orc_idle_front_r_00.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

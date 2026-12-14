@@ -1,12 +1,17 @@
 # OrcBrawler desarmado · playtest V4
 
+## Revisão de transparência · V4 careca
+
+A quarentena ativa para a comparação no Editor passou a ser OrcBrawlerV4Matte. A V4 original continua arquivada. A correção substitui apenas Walk back_r F05 e atualiza o manifesto. Para verificar a instalação a partir do build da fábrica, use `node tools/import-orc-brawler-playtest.mjs --bald --matte --stage-quarantine`. Sem promoção.
+
+
 ## Revisão em 13/12/2026 · playtest-v4
 
 O criador rejeitou o coque da V3. O Brawler é careca nas quatro vistas, nos cinco estados e no retrato. A faixa de tecido foi preservada. Personalizações exigem solicitação explícita. A V3 continua arquivada para rastrear as poses e os insumos originais.
 
 O retoque dos seis mestres no Aseprite preservou 128 quadros de corpo, retrato, 20 clipes, tags e tempos. Foram reconstruídas as áreas antes cobertas pelo coque, inclusive na queda, e ajustadas sombras com a paleta V11. Houve correção de fragmentos isolados e saturação. Sem nova geração, treino ou promoção.
 
-O playtest de ambos os times usa `Assets/Art/Quarantine/OrcBrawlerV4/`. A árvore de 130 arquivos tem SHA-256 `c7593a40caf890a457cd36b42495b3e3e33c82e17d8b5de8029706fb979663f3`. A auditoria registrou 1.554 verificações aprovadas, zero falhas, três alertas de iluminação em Hit e Defeat e 18 comparações direcionais para revisão. A licença do Unity bloqueou o EditMode antes da execução com código 198. PlayMode, revisão artística, 6/6 e Gate 3 pendentes.
+O playtest anterior de ambos os times usava `Assets/Art/Quarantine/OrcBrawlerV4/`. A árvore de 130 arquivos tem SHA-256 `c7593a40caf890a457cd36b42495b3e3e33c82e17d8b5de8029706fb979663f3`. A auditoria registrou 1.554 verificações aprovadas, zero falhas, três alertas de iluminação em Hit e Defeat e 18 comparações direcionais para revisão. A licença do Unity bloqueou o EditMode antes da execução com código 198. PlayMode, revisão artística, 6/6 e Gate 3 pendentes.
 
 Para verificar a V4 pelo acervo ou instalar em uma quarentena vazia, execute na fábrica
 

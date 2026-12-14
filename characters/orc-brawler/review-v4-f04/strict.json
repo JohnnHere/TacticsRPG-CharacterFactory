@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-14T00:28:20.363Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 12,
+    "FAIL": 0,
+    "WARNING": 1,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [
+    {
+      "file": "orc_defeat_front_r_04.png",
+      "kind": "character",
+      "check": "lighting-top-left",
+      "status": "WARNING",
+      "detail": "lightDelta=(dx:3.87, dy:-3.19); esperado dy<0 e dx<=1.5 (pose dinamica; validar luz na base estatica/Idle)"
+    }
+  ],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "orc_defeat_front_r_04.png",
+      "sha256": "56c7ad22372263d865f73fd3926c5a6c2d3f7cec1f0e6816f6891e0b31550182",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 2764,
+        "semiAlpha": 0,
+        "transparent": 13620,
+        "uniqueColors": 17,
+        "bbox": {
+          "minX": 3,
+          "maxX": 123,
+          "minY": 89,
+          "maxY": 126,
+          "w": 121,
+          "h": 38
+        },
+        "footBand": {
+          "centroidX": 73.69,
+          "pixels": 103
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.169,
+          "p90": 0.375,
+          "avg": 0.183
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.651,
+          "avg": 0.448
+        },
+        "border": {
+          "total": 263,
+          "dark": 263,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": 3.87,
+          "dy": -3.19
+        },
+        "materialBuckets": {
+          "neutralIron": 0.261,
+          "greenTone": 0.423,
+          "redCloth": 0.177,
+          "leatherWood": 0.139
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=2764"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "defeat-projection",
+          "status": "PASS",
+          "detail": "Defeat F04 front_r vs orc-v1.guardrails-v11, faixas de 8 px fora da tolerância de 8 px: []. Conferir botas, cabeça e mãos."
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=17 (max 48)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "WARNING",
+          "detail": "lightDelta=(dx:3.87, dy:-3.19); esperado dy<0 e dx<=1.5 (pose dinamica; validar luz na base estatica/Idle)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.448 (max 0.45)"
+        },
+        {
+          "file": "orc_defeat_front_r_04.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

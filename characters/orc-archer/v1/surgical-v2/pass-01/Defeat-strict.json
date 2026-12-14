@@ -1,0 +1,165 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-14T00:05:25.719Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 11,
+    "FAIL": 0,
+    "WARNING": 1,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [
+    {
+      "file": "Defeat.png",
+      "kind": "character",
+      "check": "lighting-top-left",
+      "status": "WARNING",
+      "detail": "lightDelta=(dx:20.06, dy:0.37); esperado dy<0 e dx<=1.5 (pose dinamica; validar luz na base estatica/Idle)"
+    }
+  ],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "Defeat.png",
+      "sha256": "f22c059dc6f6cf3c48a649e23eccaf8173d7b2d5937ec9743f0cf7ce1e2f40bb",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 3330,
+        "semiAlpha": 0,
+        "transparent": 13054,
+        "uniqueColors": 17,
+        "bbox": {
+          "minX": 2,
+          "maxX": 125,
+          "minY": 79,
+          "maxY": 126,
+          "w": 124,
+          "h": 48
+        },
+        "footBand": {
+          "centroidX": 88.46,
+          "pixels": 69
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.173,
+          "p90": 0.375,
+          "avg": 0.206
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.643,
+          "avg": 0.43
+        },
+        "border": {
+          "total": 359,
+          "dark": 359,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": 20.06,
+          "dy": 0.37
+        },
+        "materialBuckets": {
+          "greenTone": 0.213,
+          "neutralIron": 0.264,
+          "leatherWood": 0.335,
+          "redCloth": 0.188
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=3330"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=17 (max 48)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "WARNING",
+          "detail": "lightDelta=(dx:20.06, dy:0.37); esperado dy<0 e dx<=1.5 (pose dinamica; validar luz na base estatica/Idle)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.43 (max 0.45)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

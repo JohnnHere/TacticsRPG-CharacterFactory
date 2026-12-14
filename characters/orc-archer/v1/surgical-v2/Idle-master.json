@@ -1,0 +1,79 @@
+{
+  "source": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\characters\\orc-archer\\v1\\surgical-v2\\Idle.aseprite",
+  "sourceSha256": "6a0193217a3a45699000c86b8d5b8469b88d97eafda0d7a35e6ac36bc8978f5d",
+  "asepriteVersion": "Aseprite 1.3.18.6-x64",
+  "canvas": [
+    128,
+    128
+  ],
+  "layers": [
+    "weaponBack",
+    "body",
+    "weaponFront",
+    "handFront"
+  ],
+  "celCount": 1,
+  "durationsMs": [
+    400
+  ],
+  "frames": [
+    {
+      "frame": 0,
+      "durationMs": 400,
+      "rgbaSha256": "fad7db46d55e123c51f0af20c8210b2ea10452f9f41c02a3448cc47e23c79fd0",
+      "bottom": 126,
+      "contentHeight": 118,
+      "partial": 0
+    }
+  ],
+  "layersOff": {
+    "excludedLayers": [
+      "weaponBack",
+      "weaponFront"
+    ],
+    "frames": [
+      {
+        "frame": 0,
+        "bottom": 126,
+        "contentHeight": 118,
+        "partial": 0,
+        "rgbaSha256": "fad7db46d55e123c51f0af20c8210b2ea10452f9f41c02a3448cc47e23c79fd0"
+      }
+    ]
+  },
+  "rgbaMismatchDetails": [],
+  "checks": [
+    {
+      "check": "layer-order",
+      "status": "PASS",
+      "detail": "camadas=[weaponBack -> body -> weaponFront -> handFront]"
+    },
+    {
+      "check": "cels-present",
+      "status": "PASS",
+      "detail": "cels=1"
+    },
+    {
+      "check": "header-export-timing-match",
+      "status": "PASS",
+      "detail": "header=[400] export=[400]"
+    },
+    {
+      "check": "manifest-durations-match",
+      "status": "PASS",
+      "detail": "export=[400] esperado=[400]"
+    },
+    {
+      "check": "groundY-F0",
+      "status": "PASS",
+      "detail": "bottom=126 (alvo 126)"
+    },
+    {
+      "check": "layers-off-body",
+      "status": "PASS",
+      "detail": "excluded=[weaponBack,weaponFront], frames=1, ok=true"
+    }
+  ],
+  "status": "PASS",
+  "failCount": 0
+}

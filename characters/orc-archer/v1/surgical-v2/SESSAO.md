@@ -1,0 +1,5 @@
+# Revisão cirúrgica 2 · Orc Archer V1
+
+VISUAL_REVIEW_REQUIRED. C02 aprovado. O criador manteve a revisão dos dois quadros antes do lote. Não há autorização de promoção.
+Idle front_r F00, 400 ms. eyes.lua parte do mestre anterior, realça os olhos sob a sobrancelha em 11 pixels e preserva todo o alfa. Defeat front_r F04, 290 ms. Blender headless 4.2.9 com 20 ossos, 35 graus e novos ângulos de braços, cabeça e pernas. Guias prepare_reference_guide. Nano Banana AN gratuito com C02, queda V4 e guia do Archer. Bruto, prompt e parâmetros em nano.txt. Pixel Here masterize_external_art single, 128, ground 126, GPL V11, máximo 27 cores. Primeiro passe preservado. defeat.lua reduz a luminosidade de pele e couro no Aseprite.
+Altura da queda em pixels, Warrior 42, Brawler 38, Archer anterior 61, revisão 48. Persiste alerta de luz à direita na pose horizontal. Mestres reabertos, master-check e guardrails estritos sem falha, sem fundo preso. São quadros isolados. Continuidade temporal, vistas, clipes, equipamentos e playtest do Archer pendentes. Prancha em review.html e pares RAW sem autorização de treino.
