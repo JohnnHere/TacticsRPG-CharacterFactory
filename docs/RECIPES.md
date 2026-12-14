@@ -1,5 +1,7 @@
 # Memoria visual por raca e Job
 
+A [memória de produção](PRODUCTION_MEMORY.md) consulta `activeRecipe` e identifica candidatos separadamente. Decisões, hipóteses e recomendações registradas como aprendizado não ativam receitas. Continue usando `recipe-save` e `recipe-review` para o ciclo oficial.
+
 A referencia visual vigente (`OrcWarrior` / `orc-v1`) mantem a barra de qualidade e linguagem pixel art; uma receita aprovada mantem a concepcao de Archer ou de Orc por meses. Receitas registram texto de regras e imagens copiadas para uma versao imutavel. Geracao por IA continua estocastica, mas as referencias aprovadas ficam guardadas.
 
 Receitas de Job descrevem a identidade de classe na roupa, postura e silhueta do personagem sem depender de arma embutida. Armas permanecem assets independentes e sua aparicao depende de equipamento e acao; nao inclua arma como requisito visual de uma receita de personagem.

@@ -1,0 +1,94 @@
+# Proveniência — Orc Archer v1 · Surgical V3 · Defeat front_r F04 (Nano Banana / image-generator)
+
+Data/Hora local: 2026-12-13T21:14:38-03:00 (2026-12-14T00:14:38Z)
+Personagem: orc-archer
+Versão: v1
+Estudo/ID: surgical-v3 / Defeat front_r F04 (quadro cirúrgico único autorizado; sem associação a lote runtime; sem ingestão ou treino)
+Etapa: surgical-gate (base / gate cirúrgico de 2 quadros)
+Status: VISUAL_REVIEW_REQUIRED (sem aceite artístico; aguardando masterização em .aseprite e revisão do criador frente a OrcWarrior V11)
+
+## 1. Provedor, instância e parâmetros de execução
+- Harness/Plataforma: Antigravity (via T3 Code, exclusivamente instância AN atual; sem fallback; sem troca de instância; A3 e A4 proibidas e não utilizadas; sem cobrança / sem APIs pagas)
+- Identificador de instância exposto pelo ambiente: UNAVAILABLE
+- Thread de origem (T3): c6b1c86c-fe10-4e01-95ca-0529ec57a6f9
+- Conversa do agente executor: 6b9e3899-b856-47d1-935f-088d7d63dca3
+- Modelo do agente executor: Gemini 4 Neon (High)
+- Subagente invocado: invoke_subagent (TypeName: image-generator, Role: "Orc Archer Defeat F04 Generator", Model: inherit, conversationId: dfae57ae-6ed6-48b0-a699-f96928e4cc21)
+- Ferramenta interna de geração: generate_image (Nano Banana integrado gratuito ao Antigravity)
+- Quantidade de chamadas: 1 única chamada (sem retentativas, sem variantes descartadas, sem fallback)
+- Modelo exato / versão do backend Nano Banana: UNAVAILABLE
+- Job ID / Request ID: UNAVAILABLE
+- Seed: UNAVAILABLE
+- Sampler / Steps / Guidance / CFG / Denoise: UNAVAILABLE
+- Duração / Latência reportada pela ferramenta: 18s
+- Parâmetros expostos enviados à ferramenta generate_image:
+  - ImageName: "orc_archer_surgical_v3_defeat_f04"
+  - AspectRatio: "1:1"
+  - ImagePaths: exatamente 3 caminhos absolutos na ordem exata solicitada (listados na seção 2)
+  - Prompt: texto integral e literal (100% verbatim, sem alteração) de surgical-v3/prompt.txt (seção 4)
+
+## 2. Entradas e confirmação de ordem em ImagePaths
+O subagente image-generator confirmou a leitura de surgical-v3/prompt.txt e a inspeção prévia das 3 imagens de referência, enviando exatamente os 3 caminhos absolutos em ImagePaths na ordem abaixo:
+
+1. ImagePaths[0] — Pose, silhueta, contatos e estilo (âncora Warrior V11 Defeat front_r F04):
+   - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\surgical-v3\warrior\ref_anchor_1views_5x.png
+   - Dimensões: 640x640 (PNG, Format24bppRgb)
+   - Tamanho: 7802 bytes
+   - SHA-256: 52fa77a4a64dd1aadc2afd571116f3ec457b05f44b5e40bdf4502bdb4edcab7b
+   - Confirmação: leitura prévia + ImagePaths[0]
+
+2. ImagePaths[1] — Vestuário, corpo e cores (conceito C02 aprovado do Orc Archer):
+   - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\C02\nano_raw.jpg
+   - Dimensões: 1024x1024 (JPEG, Format24bppRgb)
+   - Tamanho: 362671 bytes
+   - SHA-256: 895ad34b1c7784d1b696b620316ff80e5428a0527d26f6429711a27bb14303c4
+   - Confirmação: leitura prévia + ImagePaths[1]
+
+3. ImagePaths[2] — Guia 3D de anatomia (chassi invisível surgical-v3):
+   - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\surgical-v3\guia\ref_anchor_1views_1x.png
+   - Dimensões: 512x512 (PNG, Format24bppRgb)
+   - Tamanho: 51802 bytes
+   - SHA-256: 5461cfb4c3e4d1b98f0d8e5409f636b6b2b92b78ab348ad603c8672ac5753c90
+   - Confirmação: leitura prévia + ImagePaths[2]
+
+## 3. Arquivo de saída preservado sem conversão e integridade
+- Saída nativa retornada pela ferramenta generate_image:
+  - Caminho original no diretório de artefatos da conversa: C:\Users\João Orlando\.t3\userdata\providers\antigravity\ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32\antigravity-acp\brain\6b9e3899-b856-47d1-935f-088d7d63dca3\orc_archer_surgical_v3_defeat_f04_1797207250597.jpg
+  - Formato nativo real verificado por magic bytes: JPEG (FF D8 FF E0 00 10 4A 46, PixelFormat: Format24bppRgb)
+  - Extensão real: .jpg
+  - Dimensões: 1024x1024 (proporção 1:1)
+  - Tamanho: 343942 bytes
+  - SHA-256: a180196d0f1456f1c7ac508ef8830b8bdab0e18f861fcf81840cdcad7bfe8cd6
+
+- Cópia original preservada na fábrica sem conversão (byte-a-byte idêntica):
+  - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\surgical-v3\defeat_raw.jpg
+  - Tamanho: 343942 bytes
+  - SHA-256: a180196d0f1456f1c7ac508ef8830b8bdab0e18f861fcf81840cdcad7bfe8cd6 (HASH_MATCH = True)
+  - Conversão de formato: NENHUMA (original mantido intacto com extensão real .jpg; nenhum outro arquivo de imagem criado)
+
+- Amostra do fundo nos 4 cantos:
+  - TL=#7F8180, TR=#7E7E7E, BL=#7E7E7E, BR=#7E7E7E (cinza neutro uniforme ~#808080 com variação residual ±1–2 típica de compressão JPEG)
+
+## 4. Prompt-fonte enviado integralmente (verbatim)
+- Arquivo-fonte: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\surgical-v3\prompt.txt
+- Tamanho: 1575 bytes
+- SHA-256: 45ab75293aabcf605173da47fbc3254287bbb7ee13b57db4765508d8de115d20
+- Fidelidade do envio: 100% verbatim (1 linha integral, sem tradução, resumo ou acréscimos)
+
+--- BEGIN VERBATIM PROMPT SENT TO generate_image ---
+One square tactical RPG pixel-art sprite. Re-dress the exact DIAGONAL knockout pose of image 1 (Orc Warrior) as the bald olive orc archer in image 2. Image 1 controls the projected silhouette and pose, ALL contact locations, foreshortening and pixel style. Image 2 controls only clothing, body and colors. Image 3 is the invisible 3D anatomy guide. Draw one figure, unconscious FACE DOWN, seen diagonally FROM THE HEAD END, looking across his back toward his boots. Match image 1: both overlapping boots recede upper LEFT behind the hips. The spine points diagonally DOWN RIGHT towards the viewer. Rounded back. Chin and face hidden on the floor, dark outlined bald crown seen from above BETWEEN two separate splayed hands on the same lower edge. Near elbow back beside ribs, near short fingerless glove and GREEN fingers resting on ground in lower MIDDLE at x52%, far laced bracer and open hand resting lower RIGHT at x92%. Neither hand above the skull. Keep head centered x71%, feet x9%. No side-on profile, no visible face, no horizontal straight body, no arm above head, no separated parallel long legs. Use NO warrior armor. Only the archer's wine scarf, tailored dark brown sleeveless stitched leather tunic covering the entire back, belt, split leather flaps, charcoal trousers, leather boots. No hair, headband, ornaments, weapons, arrows or quiver. Crisp native 128x128 sprite at integer 8x zoom, dark one pixel contour, compact stepped top-left highlights, no gradients. Figure spans x4 to x124, y84 to y126, solid grey #808080 all around, no cast shadow or text.
+--- END VERBATIM PROMPT SENT TO generate_image ---
+
+## 5. Resultado observado e limitações
+
+### 5.1 Aderências observadas na inspeção visual
+- Figura única quadrada (1024x1024), sobre fundo cinza neutro chapado (~#808080), sem sombra projetada e sem texto.
+- Alta aderência à silhueta diagonal e aos pontos de contato de ImagePaths[0] (OrcWarrior Defeat front_r F04): figura inconsciente de bruços vista pelo lado da cabeça olhando ao longo das costas para as botas sobrepostas recuando à esquerda superior; coluna inclinada para baixo-direita; dorso arredondado; rosto/queixo ocultos contra o chão com topo careca verde-oliva contornado em escuro entre as duas mãos abertas separadas na mesma borda inferior; cotovelo próximo recuado junto às costelas com luva curta sem dedos e dedos verdes apoiados no centro-inferior e braço distante com braçal e mão aberta apoiada à direita inferior; nenhuma mão acima do crânio.
+- Vestuário aderente ao conceito C02 do Archer e sem armadura/espinhos do Warrior: lenço vinho ao redor do pescoço/gola, túnica marrom-escura sem mangas cobrindo as costas, cinto, abas de couro divididas, calças carvão/ardósia e botas de couro escuras; sem cabelo, faixa de cabeça, adornos, armas, flechas ou aljava.
+- Linguagem visual em blocos de pixel art bem definidos, contorno escuro de ~1 pixel fonte em escala aparente 8x e luz topo-esquerda em degraus sem degradês suaves.
+
+### 5.2 Limitações técnicas e divergências para avaliação e masterização
+- Metadados não expostos pelo Nano Banana integrado: identificador de instância, nome/versão exata do modelo backend, seed, job/request ID e parâmetros internos de amostragem permanecem UNAVAILABLE.
+- Formato nativo lossy JPEG (1024x1024, 24 bpp) em vez de PNG 128x128 nativo: exige redução para grade 128x128, reindexação de paleta, limpeza de eventuais resíduos/vãos internos (enclosed-matte) e masterização editável em .aseprite antes de compor a revisão cirúrgica ou qualquer uso em runtime.
+- Mão distante (direita do observador): além do braçal de couro marrom no antebraço, aparece com uma cobertura escura tipo luva sem dedos sobre o dorso da mão (no conceito C02, a mão esquerda abaixo do braçal longo é verde descoberta, enquanto apenas a mão direita usa luva curta sem dedos); ponto a verificar na masterização em .aseprite e na revisão do criador.
+- Escopo preservado: apenas surgical-v3/defeat_raw.jpg e surgical-v3/nano.txt criados; nenhum outro arquivo modificado ou adicionado.

@@ -1,0 +1,68 @@
+{
+  "status": "WARNING",
+  "width": 128,
+  "height": 128,
+  "detected_scale": 1,
+  "native_width": 128,
+  "native_height": 128,
+  "opaque_pixels": 2744,
+  "partial_alpha_pixels": 0,
+  "bright_halo_pixels": 0,
+  "unique_colors": 17,
+  "outline_dark_coverage": 0.9962,
+  "mixel_score": 0.0,
+  "avg_luminance": 0.1789,
+  "p10_luminance": 0.0572,
+  "p90_luminance": 0.3751,
+  "avg_saturation": 0.4463,
+  "light_offset_dx": 2.24,
+  "light_offset_dy": -3.08,
+  "findings": [
+    {
+      "rule": "binary_alpha",
+      "severity": "PASS",
+      "message": "Alfa 100% binário (0/255).",
+      "value": 0
+    },
+    {
+      "rule": "bright_halo",
+      "severity": "PASS",
+      "message": "Zero pixels claros vazando na borda.",
+      "value": 0
+    },
+    {
+      "rule": "color_budget",
+      "severity": "PASS",
+      "message": "Orçamento de paleta válido (17 cores).",
+      "value": 17
+    },
+    {
+      "rule": "outline_coverage",
+      "severity": "PASS",
+      "message": "Perímetro externo escuro sólido (99.6%).",
+      "value": 0.9962
+    },
+    {
+      "rule": "mixel_score",
+      "severity": "PASS",
+      "message": "Grade limpa sem mixels relevantes (0.000).",
+      "value": 0.0
+    },
+    {
+      "rule": "top_left_lighting",
+      "severity": "WARNING",
+      "message": "Centróide de brilho deslocado (dx=+2.2px, dy=-3.1px); conferir luz topo-esquerda.",
+      "value": {
+        "dx": 2.24,
+        "dy": -3.08
+      }
+    },
+    {
+      "rule": "luminance_range",
+      "severity": "PASS",
+      "message": "Luminância média dentro da faixa (0.18).",
+      "value": 0.179
+    }
+  ],
+  "file": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\characters\\orc-brawler\\review-v4-f04-r3\\orc_defeat_front_r_04.png"
+}

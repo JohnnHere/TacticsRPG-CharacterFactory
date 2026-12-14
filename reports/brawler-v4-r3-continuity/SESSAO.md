@@ -1,0 +1,7 @@
+# Orc Brawler V4 R3 · inspeção de continuidade
+
+13/12/2026 · revisão em leitura. [Visualizador](review.html) montado a partir dos 20 clipes e durações do manifesto em dist/orc-brawler/playtest-v4-r3. Os 130 SHA-256 desse pacote conferem com a quarentena OrcBrawlerV4R3. Sem alteração de arte, pacote, aprovação ou Unity.
+
+[Resumo](summary.json) e [auditoria individual](sprites.json). Pixel Here 0.1.0 conferiu 128 imagens e 20 sequências. Cada pasta de vista e ação contém temporal_report.json e HTML. Parâmetros do MCP incluem groundY 126, contorno #0C0F12, GPL V11, direção, loop e tempos do manifesto. A faixa foi estimada pelos tons #4B2226, #63302E e #7D403B nos 25% superiores, com mínimo de 5 pixels e tolerância OKLab 0,012. Em Defeat foi preciso ampliar a região à altura inteira, com risco de confundir a faixa com outras peças vinho.
+
+Oito sequências passaram. Nove receberam FAIL, duas pedem revisão artística e uma tem aviso. As heurísticas de raio da cabeça e da faixa exigem comparação com pose e oclusão. Em [Walk front_r](front_r/Walk/temporal_report.html) F08 e F12 a faixa ainda aparece escura, apesar do alerta. A fivela perde o aspecto cinza do Idle e o rosto perde contraste em movimento. Conferir também Walk back_l, AttackUnarmed front_l e Hit. A revisão automática pode confundir cores próximas e não comprova a perda física das peças. Avaliação pendente com o criador. Não propagar alterações a partir destes alertas.

@@ -1,0 +1,3 @@
+## Brawler V4 careca · correção do vão interno
+
+A entrada de playtest do Editor usa OrcBrawlerV4Matte nos dois times. A V4 original foi preservada. O pacote playtest-v4-matte difere da V4 somente pelo manifesto e pelo Walk back_r F05, com 40 pixels de fundo removidos. A árvore conferida tem 130 arquivos e SHA-256 3afbcb68159212dad8d2fdd9ed27cbaf3c74fff18d20805f3bb2241a6d298df6. A auditoria temporal da caminhada alterada passou com limitações de análise 2D. O Unity 6000.6.3f1 encerrou o EditMode por licença inválida (198). PlayMode, revisão visual, 6/6 e Gate 3 continuam pendentes. A promoção permanece bloqueada.

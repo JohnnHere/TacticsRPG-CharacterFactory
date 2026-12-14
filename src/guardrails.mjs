@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, DIRECTIONS, now, pngFiles, slash, readJSON, loadCharacter } from './core.mjs';
 import { decode } from './images.mjs';
+import { continuityChecks } from './continuity.mjs';
 
 export const GUARDRAIL_PROFILES = {
   character: {
@@ -384,6 +385,71 @@ export function inferAssetKind(filePath, image) {
   return 'character';
 }
 
+// A flat neutral island can be trapped matte OR intentional metal. Never erase it here.
+export function enclosedMatteCandidates({ width, height, data }) {
+  const state = new Uint8Array(width * height);
+  for (let p = 0; p < state.length; p++) {
+    const i = 4 * p, r = data[i], g = data[i+1], b = data[i+2];
+    const lo = Math.min(r,g,b);
+    if (data[i+3] === 255 && lo >= 100 && Math.max(r,g,b) - lo <= 12) state[p] = 1;
+  }
+  const found = [];
+  for (let p = 0; p < state.length; p++) {
+    if (state[p] !== 1) continue;
+    const queue = [p];
+    state[p] = 2;
+    let x0 = width, x1 = 0, y0 = height, y1 = 0, open = false;
+    let low = 255, high = 0, border = 0, dark = 0;
+    for (let k = 0; k < queue.length; k++) {
+      const q = queue[k], x = q % width, y = Math.floor(q / width);
+      x0 = Math.min(x0,x); x1 = Math.max(x1,x);
+      y0 = Math.min(y0,y); y1 = Math.max(y1,y);
+      low = Math.min(low,data[q*4+1]); high = Math.max(high,data[q*4+1]);
+      if (!x || !y || x === width-1 || y === height-1) open = true;
+      for (const n of [x ? q-1 : -1, x < width-1 ? q+1 : -1, q-width, q+width]) {
+        if (n < 0 || n >= state.length || state[n] === 2) continue;
+        if (state[n] === 1) { state[n] = 2; queue.push(n); continue; }
+        if (data[n*4+3] !== 255) open = true;
+        border++;
+        if (Math.max(data[n*4],data[n*4+1],data[n*4+2]) <= 64) dark++;
+      }
+    }
+    // Smaller compact highlights are common on the Warrior's plates.
+    if (!open && queue.length >= 24 && high-low <= 32 && dark >= border*0.75)
+      found.push({ x0, y0, x1, y1, pixels: queue.length });
+  }
+  return found;
+}
+
+// Projected contact envelope for the terminal 128px Defeat pose. An equal
+// bounding box does not guarantee the same direction or hand placement.
+export function defeatEnvelope({width, height, data}) {
+  if (width !== 128 || height !== 128) return null;
+  const bands = Array.from({length: 16}, () => [128, -1]);
+  for (let y=0; y<128; y++) for (let x=0; x<128; x++) {
+    if (data[(128*y+x)*4+3] < 128) continue;
+    const band = bands[x >> 3];
+    band[0] = Math.min(band[0], y);
+    band[1] = Math.max(band[1], y);
+  }
+  return bands.map(([top,bottom]) => bottom < 0 ? null : [top,bottom]);
+}
+
+export function compareDefeatPose(image, direction) {
+  const profile = readJSON(path.join(ROOT,'config/defeat-projection-v1.json'));
+  const reference = profile.views[direction];
+  const actual = defeatEnvelope(image);
+  if (!reference || !actual) throw Error('Defeat exige vista conhecida e canvas 128×128.');
+  const offsets = reference.map(([top,bottom], i) => actual[i]
+    ? Math.max(Math.abs(top-actual[i][0]),Math.abs(bottom-actual[i][1])) : 128);
+  const outside = offsets.flatMap((v,i) => v > profile.tolerancePx ? [i] : []);
+  return {
+    status: outside.length >= profile.reviewBands ? 'REQUIRES_ARTISTIC_REVIEW' : 'PASS',
+    detail: `Defeat F04 ${direction} vs ${profile.anchor}, faixas de 8 px fora da tolerância de ${profile.tolerancePx} px: [${outside.join(',')}]. Conferir botas, cabeça e mãos.`,
+    outside, offsets,
+  };
+}
+
 export function checkImageGuardrails(filePath, kind = 'auto', options = {}) {
   const decoded = decode(filePath);
   const resolvedKind = kind === 'auto' ? inferAssetKind(filePath, decoded.image) : kind;
@@ -403,6 +469,17 @@ export function checkImageGuardrails(filePath, kind = 'auto', options = {}) {
   }
   if (profile.requireBinaryAlpha) {
     add('binary-alpha', m.semiAlpha === 0 ? 'PASS' : 'FAIL', `semiAlphaPx=${m.semiAlpha} (requer 0)`);
+  }
+  if (resolvedKind === 'character' || resolvedKind === 'characterArmed') {
+    const terminal = path.basename(filePath).match(/(?:^|_)defeat_(front_r|front_l|back_r|back_l)_04\.png$/i);
+    if (terminal && m.width === 128 && m.height === 128) {
+      const pose = compareDefeatPose(decoded.image,terminal[1].toLowerCase());
+      add('defeat-projection',pose.status,pose.detail);
+    }
+    const islands = enclosedMatteCandidates(decoded.image);
+    add('enclosed-matte', islands.length ? 'REQUIRES_ARTISTIC_REVIEW' : 'PASS',
+      islands.length ? 'Possível fundo preso ou metal. Conferir sobre pisos contrastantes. ' + JSON.stringify(islands)
+        : 'Nenhuma ilha neutra suspeita detectada.');
   }
   if (profile.requireOpaque) {
     add('opaque-tile', m.transparent === 0 ? 'PASS' : 'FAIL', `transparentPx=${m.transparent} (tile deve ser 100% opaco)`);
@@ -749,6 +826,9 @@ export function auditGuardrails({ input, dir, characterId, kind = 'auto', skipGr
   const clips = groupSequentialClips(fileResults);
   for (const [clipKey, seq] of clips.entries()) {
     if (seq.length < 2) continue;
+    const continuity = continuityChecks(clipKey, seq);
+    motionChecks.push(...continuity);
+    allChecks.push(...continuity);
     const m = analyzeClipMotion(seq);
     if (!m) continue;
     const isIdle = /idle/i.test(clipKey);

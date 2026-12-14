@@ -1,0 +1,782 @@
+{
+  "schema_version": "2.0.0",
+  "subject_type": "animation",
+  "subject_id": "ProbeOrc",
+  "profile_name": "temporal-qa-v1:idle",
+  "status": "PASS",
+  "summary": {
+    "temporal_report_id": "tqa_ProbeOrc_f79e22d859",
+    "action_type": "idle",
+    "view": "front_r",
+    "is_loop": true,
+    "frame_count": 5,
+    "total_duration_ms": 2200,
+    "counts_by_severity": {
+      "PASS": 0,
+      "WARNING": 0,
+      "FAIL": 0,
+      "REQUIRES_ARTISTIC_REVIEW": 0
+    },
+    "counts_by_category": {},
+    "total_findings": 0,
+    "high_confidence_findings": 0,
+    "uncertainties_logged": 1,
+    "has_3d_skeleton": true,
+    "has_mat_id_pass": false,
+    "has_reference_palette": true,
+    "persistent_features_count": 0,
+    "frame_paths": [
+      "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\exact\\frames\\ProbeOrc_Idle_front_r_00.png",
+      "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\exact\\frames\\ProbeOrc_Idle_front_r_01.png",
+      "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\exact\\frames\\ProbeOrc_Idle_front_r_02.png",
+      "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\exact\\frames\\ProbeOrc_Idle_front_r_03.png",
+      "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\exact\\frames\\ProbeOrc_Idle_front_r_04.png"
+    ]
+  },
+  "frame_reports": {
+    "frame_00": {
+      "frame_index": 0,
+      "duration_ms": 400,
+      "empty": false,
+      "opaque_area": 4432,
+      "bbox": [
+        27,
+        8,
+        100,
+        126
+      ],
+      "useful_height": 119,
+      "useful_width": 74,
+      "ground_y": 126,
+      "centroid": [
+        61.36,
+        61.37
+      ],
+      "torso_cx": 59.0,
+      "head": {
+        "area": 355,
+        "width": 26,
+        "height": 18,
+        "equiv_radius": 10.63,
+        "centroid": [
+          63.74,
+          17.8
+        ],
+        "bbox": [
+          52,
+          8,
+          77,
+          25
+        ],
+        "radius_ratio_vs_median": 0.9944
+      },
+      "limbs": {
+        "left_reach_px": 32.0,
+        "right_reach_px": 41.0,
+        "dominant_reach_side": "right",
+        "arm_span_px": 74.0,
+        "torso_core_w_px": 31.0,
+        "left_arm_tip": [
+          27.0,
+          52.0
+        ],
+        "right_arm_tip": [
+          100.0,
+          69.85
+        ],
+        "left_arm_bbox": [
+          25,
+          37,
+          59,
+          77
+        ],
+        "right_arm_bbox": [
+          59,
+          37,
+          102,
+          77
+        ],
+        "sole_cx": 57.64,
+        "foot_left_x": 48.15,
+        "foot_right_x": 82.74,
+        "foot_bbox": [
+          43,
+          116,
+          87,
+          126
+        ]
+      },
+      "light_dx": -0.0483,
+      "light_dy": -0.0959,
+      "detached_components": [],
+      "skeleton_3d_alignment": {
+        "joints_in_silhouette_ratio": 1.0,
+        "segments": {
+          "upper_arm.R": {
+            "projected_len_px": 24.11,
+            "observed_reach_px": 24.11,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              36,
+              42,
+              45,
+              74
+            ]
+          },
+          "forearm.R": {
+            "projected_len_px": 20.43,
+            "observed_reach_px": 20.43,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              37,
+              66,
+              59,
+              89
+            ]
+          }
+        }
+      },
+      "volume_ratio_vs_median": 1.0,
+      "height_ratio_vs_median": 1.0,
+      "mirror_check": {
+        "iou_direct": 0.9288,
+        "iou_flipped": 0.5788,
+        "lab_sim_direct": 0.834,
+        "lab_sim_flipped": 0.4001,
+        "light_flipped": false
+      },
+      "ground_y_drift_px": 0,
+      "chromatic": {
+        "unique_colors": 12,
+        "luminance_mean": 0.4164,
+        "saturation_mean": 0.5683,
+        "contrast_p90_p10": 0.2829,
+        "outline_coverage": 1.0,
+        "isolated_pixel_ratio": 0.0412,
+        "light_dx": -0.0483,
+        "light_dy": -0.0959,
+        "material_shares": {
+          "cloth": 0.0003,
+          "leather": 0.0749,
+          "metal": 0.1134,
+          "skin": 0.8114
+        },
+        "foreign_colors_count": 0,
+        "foreign_pixel_ratio": 0.0,
+        "aba_flicker_ratio": 0.0006,
+        "luminance_delta_vs_median": 0.0,
+        "max_material_share_delta": 0.0011
+      }
+    },
+    "frame_01": {
+      "frame_index": 1,
+      "duration_ms": 450,
+      "empty": false,
+      "opaque_area": 4420,
+      "bbox": [
+        27,
+        10,
+        101,
+        126
+      ],
+      "useful_height": 117,
+      "useful_width": 75,
+      "ground_y": 126,
+      "centroid": [
+        61.89,
+        62.37
+      ],
+      "torso_cx": 60.0,
+      "head": {
+        "area": 356,
+        "width": 26,
+        "height": 18,
+        "equiv_radius": 10.645,
+        "centroid": [
+          64.86,
+          19.84
+        ],
+        "bbox": [
+          53,
+          10,
+          78,
+          27
+        ],
+        "radius_ratio_vs_median": 0.9958
+      },
+      "limbs": {
+        "left_reach_px": 33.0,
+        "right_reach_px": 41.0,
+        "dominant_reach_side": "right",
+        "arm_span_px": 75.0,
+        "torso_core_w_px": 31.0,
+        "left_arm_tip": [
+          27.0,
+          52.38
+        ],
+        "right_arm_tip": [
+          101.0,
+          70.52
+        ],
+        "left_arm_bbox": [
+          25,
+          38,
+          60,
+          78
+        ],
+        "right_arm_bbox": [
+          60,
+          38,
+          103,
+          78
+        ],
+        "sole_cx": 59.21,
+        "foot_left_x": 47.95,
+        "foot_right_x": 82.56,
+        "foot_bbox": [
+          43,
+          116,
+          87,
+          126
+        ]
+      },
+      "light_dx": -0.0452,
+      "light_dy": -0.096,
+      "detached_components": [],
+      "skeleton_3d_alignment": {
+        "joints_in_silhouette_ratio": 1.0,
+        "segments": {
+          "upper_arm.R": {
+            "projected_len_px": 23.62,
+            "observed_reach_px": 23.62,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              36,
+              42,
+              45,
+              74
+            ]
+          },
+          "forearm.R": {
+            "projected_len_px": 19.95,
+            "observed_reach_px": 19.95,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              37,
+              66,
+              58,
+              89
+            ]
+          }
+        }
+      },
+      "prev_aligned_iou": 0.9148,
+      "prev_boundary_hd95_px": 2.0,
+      "volume_ratio_vs_median": 0.9973,
+      "height_ratio_vs_median": 0.9832,
+      "mirror_check": {
+        "iou_direct": 0.9381,
+        "iou_flipped": 0.5992,
+        "lab_sim_direct": 0.8543,
+        "lab_sim_flipped": 0.4133,
+        "light_flipped": false
+      },
+      "ground_y_drift_px": 0,
+      "foot_slip_metrics": {
+        "dx_left_px": -0.2,
+        "dx_right_px": -0.18,
+        "dx_sole_px": 1.57,
+        "support_step_slip_px": 0.18,
+        "support_cumulative_slip_px": 0.18
+      },
+      "chromatic": {
+        "unique_colors": 13,
+        "luminance_mean": 0.417,
+        "saturation_mean": 0.5685,
+        "contrast_p90_p10": 0.2829,
+        "outline_coverage": 1.0,
+        "isolated_pixel_ratio": 0.0461,
+        "light_dx": -0.0452,
+        "light_dy": -0.096,
+        "material_shares": {
+          "cloth": 0.0005,
+          "leather": 0.0733,
+          "metal": 0.1153,
+          "skin": 0.8109
+        },
+        "foreign_colors_count": 0,
+        "foreign_pixel_ratio": 0.0,
+        "aba_flicker_ratio": 0.0018,
+        "luminance_delta_vs_median": 0.0006,
+        "max_material_share_delta": 0.0016
+      }
+    },
+    "frame_02": {
+      "frame_index": 2,
+      "duration_ms": 500,
+      "empty": false,
+      "opaque_area": 4432,
+      "bbox": [
+        27,
+        9,
+        101,
+        126
+      ],
+      "useful_height": 118,
+      "useful_width": 75,
+      "ground_y": 126,
+      "centroid": [
+        61.69,
+        61.7
+      ],
+      "torso_cx": 60.0,
+      "head": {
+        "area": 361,
+        "width": 27,
+        "height": 18,
+        "equiv_radius": 10.72,
+        "centroid": [
+          64.45,
+          18.89
+        ],
+        "bbox": [
+          52,
+          9,
+          78,
+          26
+        ],
+        "radius_ratio_vs_median": 1.0028
+      },
+      "limbs": {
+        "left_reach_px": 33.0,
+        "right_reach_px": 41.0,
+        "dominant_reach_side": "right",
+        "arm_span_px": 75.0,
+        "torso_core_w_px": 31.0,
+        "left_arm_tip": [
+          27.0,
+          52.14
+        ],
+        "right_arm_tip": [
+          101.0,
+          69.64
+        ],
+        "left_arm_bbox": [
+          25,
+          37,
+          60,
+          77
+        ],
+        "right_arm_bbox": [
+          60,
+          37,
+          103,
+          77
+        ],
+        "sole_cx": 57.93,
+        "foot_left_x": 48.1,
+        "foot_right_x": 82.81,
+        "foot_bbox": [
+          43,
+          116,
+          87,
+          126
+        ]
+      },
+      "light_dx": -0.0468,
+      "light_dy": -0.0951,
+      "detached_components": [],
+      "skeleton_3d_alignment": {
+        "joints_in_silhouette_ratio": 1.0,
+        "segments": {
+          "upper_arm.R": {
+            "projected_len_px": 23.81,
+            "observed_reach_px": 23.81,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              36,
+              42,
+              45,
+              74
+            ]
+          },
+          "forearm.R": {
+            "projected_len_px": 20.14,
+            "observed_reach_px": 20.14,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              37,
+              66,
+              58,
+              89
+            ]
+          }
+        }
+      },
+      "prev_aligned_iou": 0.9614,
+      "prev_boundary_hd95_px": 1.0,
+      "volume_ratio_vs_median": 1.0,
+      "height_ratio_vs_median": 0.9916,
+      "mirror_check": {
+        "iou_direct": 0.949,
+        "iou_flipped": 0.6118,
+        "lab_sim_direct": 0.8739,
+        "lab_sim_flipped": 0.4204,
+        "light_flipped": false
+      },
+      "ground_y_drift_px": 0,
+      "foot_slip_metrics": {
+        "dx_left_px": 0.15,
+        "dx_right_px": 0.25,
+        "dx_sole_px": -1.28,
+        "support_step_slip_px": 0.15,
+        "support_cumulative_slip_px": 0.05
+      },
+      "chromatic": {
+        "unique_colors": 12,
+        "luminance_mean": 0.4163,
+        "saturation_mean": 0.5678,
+        "contrast_p90_p10": 0.2829,
+        "outline_coverage": 1.0,
+        "isolated_pixel_ratio": 0.0349,
+        "light_dx": -0.0468,
+        "light_dy": -0.0951,
+        "material_shares": {
+          "cloth": 0.0005,
+          "leather": 0.0744,
+          "metal": 0.1158,
+          "skin": 0.8093
+        },
+        "foreign_colors_count": 0,
+        "foreign_pixel_ratio": 0.0,
+        "aba_flicker_ratio": 0.0003,
+        "luminance_delta_vs_median": -0.0001,
+        "max_material_share_delta": 0.0015
+      }
+    },
+    "frame_03": {
+      "frame_index": 3,
+      "duration_ms": 450,
+      "empty": false,
+      "opaque_area": 4470,
+      "bbox": [
+        26,
+        7,
+        99,
+        126
+      ],
+      "useful_height": 120,
+      "useful_width": 74,
+      "ground_y": 126,
+      "centroid": [
+        60.8,
+        60.94
+      ],
+      "torso_cx": 59.0,
+      "head": {
+        "area": 359,
+        "width": 26,
+        "height": 18,
+        "equiv_radius": 10.69,
+        "centroid": [
+          62.72,
+          16.78
+        ],
+        "bbox": [
+          51,
+          7,
+          76,
+          24
+        ],
+        "radius_ratio_vs_median": 1.0
+      },
+      "limbs": {
+        "left_reach_px": 33.0,
+        "right_reach_px": 40.0,
+        "dominant_reach_side": "right",
+        "arm_span_px": 74.0,
+        "torso_core_w_px": 31.0,
+        "left_arm_tip": [
+          26.0,
+          51.5
+        ],
+        "right_arm_tip": [
+          99.0,
+          70.05
+        ],
+        "left_arm_bbox": [
+          24,
+          36,
+          59,
+          77
+        ],
+        "right_arm_bbox": [
+          59,
+          36,
+          101,
+          77
+        ],
+        "sole_cx": 57.98,
+        "foot_left_x": 47.82,
+        "foot_right_x": 82.37,
+        "foot_bbox": [
+          42,
+          116,
+          87,
+          126
+        ]
+      },
+      "light_dx": -0.0483,
+      "light_dy": -0.0945,
+      "detached_components": [],
+      "skeleton_3d_alignment": {
+        "joints_in_silhouette_ratio": 1.0,
+        "segments": {
+          "upper_arm.R": {
+            "projected_len_px": 24.39,
+            "observed_reach_px": 24.39,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              35,
+              41,
+              45,
+              74
+            ]
+          },
+          "forearm.R": {
+            "projected_len_px": 20.72,
+            "observed_reach_px": 20.72,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              37,
+              66,
+              59,
+              89
+            ]
+          }
+        }
+      },
+      "prev_aligned_iou": 0.9365,
+      "prev_boundary_hd95_px": 2.0,
+      "volume_ratio_vs_median": 1.0086,
+      "height_ratio_vs_median": 1.0084,
+      "mirror_check": {
+        "iou_direct": 0.9345,
+        "iou_flipped": 0.5998,
+        "lab_sim_direct": 0.8512,
+        "lab_sim_flipped": 0.4127,
+        "light_flipped": false
+      },
+      "ground_y_drift_px": 0,
+      "foot_slip_metrics": {
+        "dx_left_px": -0.28,
+        "dx_right_px": -0.44,
+        "dx_sole_px": 0.05,
+        "support_step_slip_px": 0.28,
+        "support_cumulative_slip_px": 0.33
+      },
+      "chromatic": {
+        "unique_colors": 12,
+        "luminance_mean": 0.4183,
+        "saturation_mean": 0.5677,
+        "contrast_p90_p10": 0.2829,
+        "outline_coverage": 1.0,
+        "isolated_pixel_ratio": 0.0426,
+        "light_dx": -0.0483,
+        "light_dy": -0.0945,
+        "material_shares": {
+          "cloth": 0.001,
+          "leather": 0.077,
+          "metal": 0.1127,
+          "skin": 0.8093
+        },
+        "foreign_colors_count": 0,
+        "foreign_pixel_ratio": 0.0,
+        "aba_flicker_ratio": 0.0009,
+        "luminance_delta_vs_median": 0.0019,
+        "max_material_share_delta": 0.0021
+      }
+    },
+    "frame_04": {
+      "frame_index": 4,
+      "duration_ms": 400,
+      "empty": false,
+      "opaque_area": 4472,
+      "bbox": [
+        27,
+        6,
+        99,
+        126
+      ],
+      "useful_height": 121,
+      "useful_width": 73,
+      "ground_y": 126,
+      "centroid": [
+        61.41,
+        60.67
+      ],
+      "torso_cx": 59.0,
+      "head": {
+        "area": 380,
+        "width": 27,
+        "height": 19,
+        "equiv_radius": 10.998,
+        "centroid": [
+          63.23,
+          16.48
+        ],
+        "bbox": [
+          51,
+          6,
+          77,
+          24
+        ],
+        "radius_ratio_vs_median": 1.0288
+      },
+      "limbs": {
+        "left_reach_px": 32.0,
+        "right_reach_px": 40.0,
+        "dominant_reach_side": "right",
+        "arm_span_px": 73.0,
+        "torso_core_w_px": 30.0,
+        "left_arm_tip": [
+          27.0,
+          51.43
+        ],
+        "right_arm_tip": [
+          99.0,
+          70.1
+        ],
+        "left_arm_bbox": [
+          25,
+          35,
+          59,
+          76
+        ],
+        "right_arm_bbox": [
+          59,
+          35,
+          101,
+          76
+        ],
+        "sole_cx": 58.47,
+        "foot_left_x": 48.79,
+        "foot_right_x": 83.24,
+        "foot_bbox": [
+          43,
+          116,
+          88,
+          126
+        ]
+      },
+      "light_dx": -0.0541,
+      "light_dy": -0.0984,
+      "detached_components": [],
+      "skeleton_3d_alignment": {
+        "joints_in_silhouette_ratio": 1.0,
+        "segments": {
+          "upper_arm.R": {
+            "projected_len_px": 24.56,
+            "observed_reach_px": 24.56,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              35,
+              41,
+              45,
+              74
+            ]
+          },
+          "forearm.R": {
+            "projected_len_px": 20.9,
+            "observed_reach_px": 20.9,
+            "reach_ratio": 1.0,
+            "coverage": 1.0,
+            "foreshortening_3d": null,
+            "legitimate_foreshortening": false,
+            "bbox": [
+              37,
+              66,
+              59,
+              89
+            ]
+          }
+        }
+      },
+      "prev_aligned_iou": 0.9326,
+      "prev_boundary_hd95_px": 1.0,
+      "volume_ratio_vs_median": 1.009,
+      "height_ratio_vs_median": 1.0168,
+      "mirror_check": {
+        "iou_direct": 0.9377,
+        "iou_flipped": 0.5782,
+        "lab_sim_direct": 0.8556,
+        "lab_sim_flipped": 0.3994,
+        "light_flipped": false
+      },
+      "ground_y_drift_px": 0,
+      "foot_slip_metrics": {
+        "dx_left_px": 0.97,
+        "dx_right_px": 0.87,
+        "dx_sole_px": 0.49,
+        "support_step_slip_px": 0.87,
+        "support_cumulative_slip_px": 0.5
+      },
+      "chromatic": {
+        "unique_colors": 12,
+        "luminance_mean": 0.4159,
+        "saturation_mean": 0.5673,
+        "contrast_p90_p10": 0.2829,
+        "outline_coverage": 1.0,
+        "isolated_pixel_ratio": 0.0447,
+        "light_dx": -0.0541,
+        "light_dy": -0.0984,
+        "material_shares": {
+          "cloth": 0.0005,
+          "leather": 0.0749,
+          "metal": 0.1143,
+          "skin": 0.8103
+        },
+        "foreign_colors_count": 0,
+        "foreign_pixel_ratio": 0.0,
+        "aba_flicker_ratio": 0.0027,
+        "luminance_delta_vs_median": -0.0005,
+        "max_material_share_delta": 0.0
+      }
+    }
+  },
+  "palette_audit": {
+    "reference_palette_supplied": true,
+    "reference_palette_size": 15,
+    "total_foreign_colors": 0
+  },
+  "mirror_audit": null,
+  "findings": [],
+  "generated_at": "2026-12-13T21:18:01+00:00"
+}

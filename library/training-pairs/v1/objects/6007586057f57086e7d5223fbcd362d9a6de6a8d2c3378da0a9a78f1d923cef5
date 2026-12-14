@@ -1,0 +1,101 @@
+# Proveniência — Orc Archer v1 · Conceito C02 (Nano Banana / image-generator)
+
+Data/Hora local: 2026-12-13T19:13:11-03:00 (2026-12-13T22:13:11Z)
+Personagem: orc-archer
+Versão: v1
+Estudo/ID: C02 (estudo de conceito; sem associação a quadros runtime; sem animação; sem ingestão ou treino)
+Etapa: concept
+Status: VISUAL_REVIEW_REQUIRED (sem aceite artístico; aguardando revisão e comparação do criador frente a Warrior V11 e Brawler V4)
+
+## 1. Provedor, instância e parâmetros de execução
+- Harness/Plataforma: Antigravity (via T3 Code, exclusivamente instância AN atual; sem troca de instância; A3 e A4 proibidas e não utilizadas; sem cobrança / sem APIs pagas)
+- Identificador de instância exposto pelo ambiente: UNAVAILABLE
+- Thread de origem (T3): c6b1c86c-fe10-4e01-95ca-0529ec57a6f9
+- Conversa do agente executor: 876a8583-2982-4f10-82a0-6e3da0fad507
+- Modelo do agente executor: Gemini 4 Neon (High)
+- Subagente invocado: invoke_subagent (TypeName: image-generator, Role: "Orc Archer C02 Concept Generator", Model: inherit, conversationId: 917c55ce-8c76-47a8-8477-0ca4238dc2a7)
+- Ferramenta interna de geração: generate_image (Nano Banana integrado gratuito ao Antigravity)
+- Quantidade de chamadas: 1 única chamada (sem retentativas, sem variantes descartadas, sem fallback)
+- Modelo exato / versão do backend Nano Banana: UNAVAILABLE
+- Job ID / Request ID: UNAVAILABLE
+- Seed: UNAVAILABLE
+- Sampler / Steps / Guidance / CFG / Denoise: UNAVAILABLE
+- Duração / Latência reportada pela ferramenta: 15s
+- Parâmetros expostos enviados à ferramenta generate_image:
+  - ImageName: "orc_archer_C02_concept"
+  - AspectRatio: "1:1"
+  - ImagePaths: exatamente 3 caminhos absolutos na ordem exata solicitada (listados na seção 2)
+  - Prompt: texto integral e literal (100% verbatim, sem alteração) de C02/prompt.txt (seção 4)
+
+## 2. Entradas e confirmação de ordem em ImagePaths
+O subagente image-generator confirmou a leitura de C02/prompt.txt e a inspeção prévia das 3 imagens via read_file, enviando exatamente as 3 imagens em ImagePaths na ordem abaixo:
+
+1. ImagePaths[0] — Estilo (âncora Warrior V11):
+   - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\referencias\estilo\ref_anchor_1views_3x.png
+   - Dimensões: 384x384 (PNG)
+   - Tamanho: 10237 bytes
+   - SHA-256: 8aec3c3ef0cfe8c061448d703d4f67c31e0f50e08fe5b0be56aef741afcd4bc8
+   - Confirmação: read_file + ImagePaths[0]
+
+2. ImagePaths[1] — Anatomia (referência Orc Brawler V4):
+   - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\referencias\anatomia-v4\ref_anchor_1views_3x.png
+   - Dimensões: 384x384 (PNG)
+   - Tamanho: 8374 bytes
+   - SHA-256: b7fd53afe31b56af12c59bc7740a32390555127fd68de6ac4ea366c18960cd21
+   - Confirmação: read_file + ImagePaths[1]
+
+3. ImagePaths[2] — Guia de postura / chassi 3D C02:
+   - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\C02\guia\ref_anchor_1views_1x.png
+   - Dimensões: 512x512 (PNG)
+   - Tamanho: 76835 bytes
+   - SHA-256: 2699fe998d6e37c7d08d289a9109b9a49a1996d96cf94d5ee190b95e5ceecf77
+   - Confirmação: read_file + ImagePaths[2]
+
+## 3. Arquivo de saída preservado sem conversão e integridade
+- Saída nativa retornada pela ferramenta generate_image:
+  - Caminho original no diretório de artefatos da conversa: C:\Users\João Orlando\.t3\userdata\providers\antigravity\ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32\antigravity-acp\brain\876a8583-2982-4f10-82a0-6e3da0fad507\orc_archer_c02_concept_1797199982186.jpg
+  - Formato nativo real verificado por magic bytes: JPEG (FF D8 FF E0 00 10 4A 46, PixelFormat: Format24bppRgb)
+  - Extensão real: .jpg
+  - Dimensões: 1024x1024 (proporção 1:1)
+  - Tamanho: 362671 bytes
+  - SHA-256: 895ad34b1c7784d1b696b620316ff80e5428a0527d26f6429711a27bb14303c4
+
+- Cópia original preservada na fábrica sem conversão (byte-a-byte idêntica):
+  - Caminho absoluto: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\C02\nano_raw.jpg
+  - Tamanho: 362671 bytes
+  - SHA-256: 895ad34b1c7784d1b696b620316ff80e5428a0527d26f6429711a27bb14303c4 (HASH_MATCH = True)
+  - Conversão de formato: NENHUMA (original mantido intacto com extensão real .jpg; nenhum outro arquivo de imagem criado)
+
+- Amostra do fundo nos 4 cantos:
+  - TL=#7F7F7F, TR=#7F7F7F, BL=#7F7F7F, BR=#7F817E (cinza neutro uniforme ~#808080 com variação residual ±1–2 típica de JPEG)
+
+## 4. Prompt-fonte enviado integralmente (verbatim)
+- Arquivo-fonte: C:\Users\João Orlando\Documents\Projetos Unity\TacticsRPG-CharacterFactory\characters\orc-archer\v1\C02\prompt.txt
+- Tamanho: 1743 bytes
+- SHA-256: 6d16888a3c04db875d301e96709a5a523e25602eca9d8461209a0baf7998affe
+- Fidelidade do envio: 100% verbatim (4 linhas exatas, sem tradução, resumo ou acréscimos)
+
+--- BEGIN VERBATIM PROMPT SENT TO generate_image ---
+Draw ONE new playable ORC ARCHER sprite for the exact same tactical RPG roster as image 1. Imagine the pixel artist of image 1 drew the next class. Copy its PIXEL GRID, outline weight, shadows, scale, visual density and olive skin. Image 2 shows bare Orc anatomy only. Image 3 is an invisible skeleton for stance only. Discard ALL its rendering, shapes of facial features, mitten hands and rounded shoes. Redraw each form as crisp pixel clusters like image 1.
+Single full figure front-right diagonal, facing viewer's right, planted broad feet, alert asymmetric stance, elbows slightly bent, strong hands with articulated knuckles. Match apparent perspective of the sprites. Adult robust 5.25 heads, agile waist, massive forearms, bald broad head, heavy brow, intense narrow eyes, flattened nose, powerful angular jaw and two short tusks. No hair, headband, marks or personal ornaments.
+Light archery gear. Folded down hood behind neck, asymmetric dark wine scarf, fitted sleeveless chestnut leather jerkin with overlapping tailored panels, crisp ochre edge stitches, small iron buckle, split leather waist flaps, long laced protective bracer on left forearm, short fingerless glove on right. Slate pants, sturdy angular dark leather boots with wrapped gaiters and defined soles. No weapons, arrows, quiver, pauldrons or bare chest.
+True 128x128 sprite shown at integer nearest-neighbor zoom, character 116-120 source pixels tall. Dark #0C0F12 one source pixel outline, hand-placed interior lines, deliberate angular broken highlights on edges, 4-5 flat olive skin shades, top-left light. No smooth shading, blurry edges, gradients, 3D render, cartoon, vector, toy, text, cast shadow or additional figures. Solid flat neutral grey background.
+--- END VERBATIM PROMPT SENT TO generate_image ---
+
+## 5. Resultado observado e limitações
+
+### 5.1 Aderências observadas na inspeção visual
+- Figura única de corpo inteiro em 1:1 (1024x1024), orientada em diagonal frontal-direita voltada para a direita do observador, fundo cinza neutro chapado, sem texto, sem sombra projetada e sem figuras adicionais.
+- Linguagem visual claramente baseada em clusters de pixel art com contorno escuro forte, sombras planas em degraus, luz topo-esquerda e paleta verde-oliva compatível com a família da imagem 1 (melhora sensível frente ao aspecto 3D suavizado do C01).
+- Cabeça careca larga, sobrancelha pesada, olhos estreitos, nariz achatado, mandíbula angular e duas presas curtas; orelha direita pontiaguda visível e íntegra; sem cabelo, faixa de cabeça, cicatrizes, tatuagens, marcas ou adornos pessoais.
+- Vestuário funcional de arqueiro leve: lenço/gola vinho escuro assimétrico com volume de capuz abaixado atrás do pescoço, gibão castanho sem mangas com painéis sobrepostos, costuras em ocre, abas divididas na cintura e pequena fivela metálica, braçal longo com cadarço no antebraço esquerdo (direita do observador), luva curta sem dedos na mão direita (esquerda do observador), calças ardósia e botas robustas escuras com polainas/dobras e solas definidas.
+- Sem armas, arco, flechas, aljava, ombreiras ou peito nu; mãos articuladas com nós dos dedos visíveis em vez de luvas/mitenes arredondadas do molde 3D.
+
+### 5.2 Limitações técnicas e divergências para avaliação do criador
+- Metadados não expostos pelo Nano Banana integrado: identificador de instância, nome/versão exata do modelo backend, seed, job/request ID e parâmetros internos de amostragem permanecem UNAVAILABLE.
+- Formato nativo lossy JPEG (1024x1024, 24 bpp) em vez de PNG 128x128 nativo: a compressão JPEG gera ruído sutil e mistura de cores ao redor do contorno e dos clusters; o bruto não pode ser usado diretamente em runtime sem redução/reindexação e masterização editável em .aseprite caso o conceito seja aprovado.
+- Grade virtual e enquadramento: o sprite aparece ampliado sobre 1024x1024 (~88% de altura útil), com pequenas irregularidades sub-pixel/mixel inerentes à geração rasterizada em alta resolução.
+- Posição da fivela metálica: a pequena fivela de ferro foi posicionada no fecho superior do peito (sob o lenço vinho), enquanto o cinto da cintura traz uma pala/passante de couro sem fivela metálica.
+- Integração do capuz abaixado: o capuz dobrado atrás do pescoço funde-se visualmente ao lenço vinho escuro na mesma massa de cor, sem grande separação de contorno entre as duas peças.
+- Elevação da câmera: a vista resultante aparenta inclinação ligeiramente menos elevada que os 35° do molde guia C02/guia/ref_anchor_1views_1x.png; recomenda-se conferência direta lado a lado com OrcWarrior V11 e OrcBrawler V4 antes de qualquer decisão de conceito.
+- Escopo preservado: nenhuma animação gerada, nenhum treino ou ingestão executado, nenhum arquivo fora de C02/nano_raw.jpg e C02/nano.txt criado ou modificado.

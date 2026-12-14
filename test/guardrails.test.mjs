@@ -195,3 +195,62 @@ test('config master-materials, golden-lineup e comando lineup geram prancha em c
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test('enclosed-matte sinaliza cinza e branco fechados sem apagar metal ou transparência', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'matte-'));
+  try {
+    const file = path.join(tmp, 'idle.png');
+    const png = makeCharSprite({fill:[24,26,32,255],highlight:[72,74,79,255]});
+    function check(value, alpha, width) {
+      for (let y=58; y<=77; y++) for (let x=60; x<65; x++) {
+        const c = x<60+width ? value : 24;
+        png.data.set([c,c,c,x<60+width ? alpha : 255],(128*y+x)*4);
+      }
+      savePNG(file,png);
+      const before = fs.readFileSync(file);
+      const result = checkImageGuardrails(file,'character').checks.find(c=>c.check==='enclosed-matte');
+      assert.deepEqual(fs.readFileSync(file),before);
+      return result;
+    }
+    for (const v of [127,255]) {
+      const result = check(v,255,4);
+      assert.equal(result.status,'REQUIRES_ARTISTIC_REVIEW');
+      assert.match(result.detail,/"pixels":80/);
+    }
+    assert.equal(check(127,0,4).status,'PASS');
+    png.data[(128*57+60)*4+3]=0;
+    assert.equal(check(127,255,4).status,'PASS');
+    png.data[(128*57+60)*4+3]=255;
+    assert.equal(check(127,255,1).status,'PASS');
+    assert.equal(check(127,255,2).status,'REQUIRES_ARTISTIC_REVIEW');
+    for(let y=58;y<75;y++) png.data.set([24,26,32,255],(128*y+60)*4);
+    savePNG(file,png);
+    assert.equal(checkImageGuardrails(file,'characterArmed').checks.find(c=>c.check==='enclosed-matte').status,'PASS');
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});
+
+test('Defeat F04 compara a projeção da vista mesmo com altura e chão idênticos', () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'defeat-projection-'));
+  try {
+    const profile = readJSON(path.join(ROOT, 'config/defeat-projection-v1.json'));
+    const anchor = readJSON(path.join(ROOT,'config/frozen-anchors.json')).anchors[profile.anchor];
+    const folder = path.join(ROOT,anchor.stagingRoot,path.dirname(anchor.manifestPath),'Defeat');
+    for (const dir of ['front_r','front_l','back_r','back_l']) {
+      const src = path.join(folder,'orc_defeat_'+dir+'_04.png');
+      const result = checkImageGuardrails(src);
+      const check = result.checks.find(c=>c.check==='defeat-projection');
+      assert.equal(check.status,'PASS');
+      assert.match(check.detail,/\[\]/);
+    }
+    const flat = new PNG({width:128,height:128});
+    for (let y=85; y<=126; ++y) for (let x=3;x<=124;++x)
+      flat.data.set([12,15,18,255],4*(y*128+x));
+    for(const index of ['03','04']) {
+      const file = path.join(tmp,'orc_defeat_front_r_'+index+'.png');
+      savePNG(file,flat);
+      const check=checkImageGuardrails(file).checks.find(c=>c.check==='defeat-projection');
+      if(index==='03') assert.equal(check,undefined);
+      else assert.equal(check.status,'REQUIRES_ARTISTIC_REVIEW');
+    }
+  } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+});

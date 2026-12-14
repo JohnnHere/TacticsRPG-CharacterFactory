@@ -1,5 +1,9 @@
 # Identidade visual
 
+Para orcs, consulte o [padrão visual recomendado e a paleta de 27 tons](ORC_VISUAL_STANDARD.md) antes de definir a aparência. O documento distingue variações normais de Job das mudanças que pedem confirmação do criador.
+
+**Personalizações individuais · decisão de 13/12/2026.** Só adicionar penteados, coques, cicatrizes, entalhes, tatuagens, pinturas ou adornos pessoais quando o criador os pedir explicitamente. Preservar o corpo base e distinguir o Job pela postura, pelos materiais e pelo vestuário funcional. A referência de movimento não autoriza copiar seus detalhes individuais. O OrcBrawler é careca em todas as vistas e no retrato. A faixa de tecido existente integra o figurino.
+
 ## Direção vigente — 2026-11-23
 
 - **Referência visual e técnica vigente:** **`OrcWarrior` (`orc-v1` / Verde Warcraft)** (`characters/orc-v1/`), integrado ao runtime de `../TacticsRPG` (`Assets/Resources/Characters/OrcWarrior/`). O antigo piloto `Human Warrior Pilot` (`WarriorPilot` / `hero-reference`) e sua antiga âncora (`character_style_anchor_v1.png`), bem como os conceitos descartados `orc-01*` V1–V4 e `orc-pixellab-07` V4 Reimaginado, foram aposentados e removidos dos dois repositórios.

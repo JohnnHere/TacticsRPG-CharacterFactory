@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "characters": {
+    "orc-brawler": {
+      "race": "orc",
+      "job": "brawler",
+      "current": "playtest-v4",
+      "versions": [
+        "playtest-v3",
+        "playtest-v4"
+      ]
+    },
+    "orc-archer": {
+      "current": "v1",
+      "versions": [
+        "v1"
+      ]
+    }
+  },
+  "references": [
+    {
+      "role": "anatomia",
+      "path": "characters/orc-brawler/playtest-v4/package/Idle/orc_idle_front_r_00.png",
+      "status": "experimental",
+      "race": "orc"
+    },
+    {
+      "role": "movimento",
+      "path": "characters/orc-brawler/playtest-v3/evidence/blender/OrcBrawler.blend",
+      "status": "experimental",
+      "race": "orc"
+    },
+    {
+      "role": "movimento",
+      "path": "characters/orc-brawler/playtest-v3/evidence/blender/timeline.json",
+      "status": "experimental",
+      "race": "orc"
+    },
+    {
+      "role": "paleta",
+      "path": "characters/orc-brawler/playtest-v3/evidence/OrcWarrior_v11.gpl",
+      "status": "recomendada",
+      "race": "orc"
+    },
+    {
+      "role": "calibração",
+      "path": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "status": "experimental",
+      "race": "orc"
+    },
+    {
+      "role": "figurino",
+      "path": "characters/orc-archer/v1/brief.md",
+      "status": "proposta",
+      "race": "orc",
+      "job": "archer"
+    }
+  ],
+  "rules": [
+    {
+      "id": "orc-standard",
+      "source": "docs/ORC_VISUAL_STANDARD.md",
+      "impact": "Alterar pele, porte ou personalização muda a leitura do Orc.",
+      "alternative": "Preservar a paleta de partida, porte robusto e cabeça careca.",
+      "race": "orc"
+    },
+    {
+      "id": "surgical-gate",
+      "source": "AGENTS.md",
+      "impact": "Um lote antes da revisão propaga erros de pose.",
+      "alternative": "Revisar apenas Idle e uma ação 3D junto ao Warrior."
+    },
+    {
+      "id": "external-finish",
+      "source": "docs/PIXEL_HERE_WORKFLOW.md",
+      "impact": "O acabamento pode consolidar falhas de articulação.",
+      "alternative": "Inspecionar o molde 3D e corrigir as poses primeiro."
+    }
+  ]
+}

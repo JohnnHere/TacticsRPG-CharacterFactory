@@ -1,0 +1,1300 @@
+{
+  "guides": {
+    "character_spec": {
+      "schema_version": "2.0.0",
+      "character_id": "ProbeOrc",
+      "display_name": "Probe Orc",
+      "body_profile": {
+        "preset": "robust_orc",
+        "name": "robust_orc",
+        "heads_proportion": 5.2,
+        "articulated_arms": true
+      },
+      "rig_version": "v2",
+      "style_profile": {
+        "schema_version": "2.0.0",
+        "profile_id": "tactics-character-orc-brawler-playtest-v3-1-4cde85169c",
+        "name": "TacticsRPG • character-orc-brawler-playtest-v3-1-4cde85169c",
+        "audit_profile": "tactics-128",
+        "target_size": [
+          128,
+          128
+        ],
+        "ground_y": 126,
+        "outline_hex": "#0C0F12",
+        "max_colors": 15,
+        "palette_mode": "soft_snap",
+        "palette_hex": [
+          "#0C0F12",
+          "#1A2910",
+          "#2A3F16",
+          "#3A541E",
+          "#4D6B26",
+          "#5E7B2C",
+          "#1D1919",
+          "#352824",
+          "#3F302A",
+          "#553E35",
+          "#705C49",
+          "#240C16",
+          "#33131C",
+          "#482126",
+          "#5D2E2C"
+        ],
+        "material_ramps": {
+          "leather": [
+            "#1D1919",
+            "#352824",
+            "#3F302A",
+            "#553E35",
+            "#705C49"
+          ],
+          "crimsonClothReference": [
+            "#240C16",
+            "#33131C",
+            "#482126",
+            "#5D2E2C"
+          ],
+          "skin": [
+            "#1A2910",
+            "#2A3F16",
+            "#3A541E",
+            "#4D6B26",
+            "#5E7B2C"
+          ]
+        },
+        "require_top_left_light": true,
+        "lighting_direction": [
+          -0.64,
+          0.62,
+          -0.23
+        ],
+        "max_saturation_budget": 0.45
+      }
+    },
+    "animation_spec": {
+      "motion_preset": "idle_cycle",
+      "views": [
+        "front_r"
+      ],
+      "camera": {
+        "render_size": 256,
+        "cel_samples": 2,
+        "passes": [
+          "cel_rgba",
+          "mat_id"
+        ]
+      }
+    },
+    "output_dir": "C:/Users/João Orlando/Documents/Projetos Unity/TacticsRPG-CharacterFactory/experiments/pixel-here-v2/guides",
+    "save_blend": true,
+    "verify_blend_reopen": true
+  },
+  "retarget": {
+    "name": "retarget_motion",
+    "args": {
+      "clip_id_or_path": "idle_combat",
+      "target_profile": "robust_orc",
+      "rig_version": "v2",
+      "views": [
+        "front_r"
+      ],
+      "render_size": 256,
+      "cel_samples": 2,
+      "output_dir": "C:/Users/João Orlando/Documents/Projetos Unity/TacticsRPG-CharacterFactory/experiments/pixel-here-v2/retarget",
+      "save_blend": true,
+      "evaluate_in_blender": true
+    },
+    "v": {
+      "schema_version": "2.0.0",
+      "source_clip_id": "idle_combat",
+      "source_clip_version": "1.0.0",
+      "source_clip_path": "C:\\Users\\João Orlando\\Documents\\Pixel Here\\assets\\motion_library\\idle_combat.motion.json",
+      "target_profile_name": "robust_orc",
+      "target_landmarks": {
+        "standing_height": 1.92,
+        "head_height": 0.3766,
+        "effective_heads_proportion": 5.098,
+        "neck_height": 0.0904,
+        "ankle_z": 0.0998,
+        "knee_z": 0.4891,
+        "hip_z": 0.9024,
+        "pelvis_top_z": 1.0235,
+        "spine_lower_top_z": 1.1502,
+        "spine_upper_top_z": 1.2823,
+        "neck_base_z": 1.453,
+        "head_base_z": 1.5434,
+        "crown_z": 1.92,
+        "shoulder_z": 1.4257,
+        "thigh_len": 0.4133,
+        "shin_len": 0.3892,
+        "upper_arm_len": 0.378,
+        "forearm_len": 0.342,
+        "hand_len": 0.1695,
+        "foot_len": 0.2712,
+        "torso_span": 0.5506,
+        "leg_span": 0.8026
+      },
+      "rig_version": "v2",
+      "scaling_factors": {
+        "height_ratio": 1.0667,
+        "leg_span_ratio": 1.0667,
+        "arm_span_ratio": 1.0667,
+        "chest_clearance_deg": 3.828,
+        "mirrored_dominant_hand": false
+      },
+      "pre_clamp_violations": [],
+      "character_spec": {
+        "character_id": "Mannequin_robust_orc_v2",
+        "display_name": "Retarget Target robust_orc (v2)",
+        "rig_version": "v2",
+        "dominant_hand": "R",
+        "body_profile": {
+          "schema_version": "2.0.0",
+          "name": "robust_orc",
+          "preset": "robust_orc",
+          "standing_height_m": 1.92,
+          "heads_proportion": 5.2,
+          "shoulder_half_width": 0.36,
+          "chest_half_width": 0.275,
+          "chest_depth": 0.215,
+          "chest_height_ratio": 1,
+          "waist_half_width": 0.215,
+          "waist_depth": 0.15,
+          "hip_half_width": 0.205,
+          "hip_depth": 0.16,
+          "arm_length_scale": 1,
+          "upper_arm_ratio": 0.525,
+          "forearm_ratio": 0.475,
+          "leg_length_scale": 1,
+          "thigh_ratio": 0.515,
+          "shin_ratio": 0.485,
+          "muscle_volume": 1,
+          "arm_muscle_scale": 1.12,
+          "torso_muscle_scale": 1,
+          "leg_muscle_scale": 1.1,
+          "hand_scale": 1,
+          "foot_scale": 1,
+          "neck_length_scale": 1,
+          "neck_thickness_scale": 1,
+          "head_scale": 1.02,
+          "head_width_scale": 1,
+          "head_depth_scale": 1,
+          "head_height_scale": 1,
+          "jaw_width_scale": 1,
+          "forward_hunch_y": -0.045,
+          "upper_arm_drop": 0.29,
+          "forearm_drop": 0.29,
+          "articulated_arms": false
+        },
+        "kit_preset": "none",
+        "joint_limits_enabled": true
+      },
+      "animation_spec": {
+        "animation_id": "idle_combat_on_robust_orc",
+        "clip_name": "Idle",
+        "views": [
+          "front_r"
+        ],
+        "shots": [
+          {
+            "id": "idle_combat_front_r_00",
+            "pose": {
+              "name": "idle_combat_00_idle_00",
+              "description": "Retargeted idle_combat@1.0.0 frame 0 -> robust_orc",
+              "root_rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "root_location": [
+                0,
+                0,
+                0
+              ],
+              "pelvis_location": [
+                0,
+                0,
+                -0.0369
+              ],
+              "bone_rotations_deg": {
+                "pelvis": [
+                  2,
+                  0,
+                  -3
+                ],
+                "thigh.L": [
+                  -14,
+                  -10,
+                  6
+                ],
+                "shin.L": [
+                  22,
+                  2,
+                  0
+                ],
+                "foot.L": [
+                  -8,
+                  6,
+                  4
+                ],
+                "toe.L": [
+                  2,
+                  0,
+                  0
+                ],
+                "thigh.R": [
+                  -8,
+                  10,
+                  -6
+                ],
+                "shin.R": [
+                  16,
+                  -2,
+                  0
+                ],
+                "foot.R": [
+                  -8,
+                  -6,
+                  -4
+                ],
+                "toe.R": [
+                  2,
+                  0,
+                  0
+                ],
+                "clavicle.L": [
+                  0,
+                  4,
+                  8
+                ],
+                "upper_arm.L": [
+                  -28,
+                  14.172,
+                  -22
+                ],
+                "forearm.L": [
+                  -84,
+                  4,
+                  -14
+                ],
+                "hand.L": [
+                  -6,
+                  0,
+                  -8
+                ],
+                "clavicle.R": [
+                  0,
+                  -4,
+                  -6
+                ],
+                "upper_arm.R": [
+                  -18,
+                  -12.172,
+                  20
+                ],
+                "forearm.R": [
+                  -78,
+                  -4,
+                  12
+                ],
+                "hand.R": [
+                  -4,
+                  0,
+                  8
+                ],
+                "spine_lower": [
+                  3,
+                  0,
+                  -2
+                ],
+                "spine_upper": [
+                  3,
+                  0,
+                  -2
+                ],
+                "chest": [
+                  2,
+                  0,
+                  -2
+                ],
+                "neck": [
+                  -3,
+                  0,
+                  3
+                ],
+                "head": [
+                  -4,
+                  0,
+                  4
+                ]
+              },
+              "recenter_xy_on_bbox": false,
+              "ik_targets": {
+                "foot.L": {
+                  "offset": [
+                    0.0722,
+                    -0.0883,
+                    -0.0201
+                  ],
+                  "influence": 0.92
+                },
+                "foot.R": {
+                  "offset": [
+                    -0.0722,
+                    0.0883,
+                    0
+                  ],
+                  "influence": 0.92
+                }
+              },
+              "fist_curl_l": 0.95,
+              "fist_curl_r": 0.95,
+              "muscle_flex_intensity": 0.85
+            },
+            "view": "front_r",
+            "frame": 0,
+            "duration_ms": 400,
+            "lens_scale": 1
+          },
+          {
+            "id": "idle_combat_front_r_01",
+            "pose": {
+              "name": "idle_combat_01_idle_01",
+              "description": "Retargeted idle_combat@1.0.0 frame 1 -> robust_orc",
+              "root_rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "root_location": [
+                0,
+                0,
+                0
+              ],
+              "pelvis_location": [
+                0,
+                0,
+                -0.0445
+              ],
+              "bone_rotations_deg": {
+                "pelvis": [
+                  2,
+                  0,
+                  -3
+                ],
+                "thigh.L": [
+                  -14,
+                  -10,
+                  6
+                ],
+                "shin.L": [
+                  22,
+                  2,
+                  0
+                ],
+                "foot.L": [
+                  -8,
+                  6,
+                  4
+                ],
+                "toe.L": [
+                  2,
+                  0,
+                  0
+                ],
+                "thigh.R": [
+                  -8,
+                  10,
+                  -6
+                ],
+                "shin.R": [
+                  16,
+                  -2,
+                  0
+                ],
+                "foot.R": [
+                  -8,
+                  -6,
+                  -4
+                ],
+                "toe.R": [
+                  2,
+                  0,
+                  0
+                ],
+                "clavicle.L": [
+                  0,
+                  4,
+                  8
+                ],
+                "upper_arm.L": [
+                  -30.378,
+                  14.172,
+                  -22
+                ],
+                "forearm.L": [
+                  -86.853,
+                  4,
+                  -14
+                ],
+                "hand.L": [
+                  -6,
+                  0,
+                  -8
+                ],
+                "clavicle.R": [
+                  0,
+                  -4,
+                  -6
+                ],
+                "upper_arm.R": [
+                  -20.378,
+                  -12.172,
+                  20
+                ],
+                "forearm.R": [
+                  -80.853,
+                  -4,
+                  12
+                ],
+                "hand.R": [
+                  -4,
+                  0,
+                  8
+                ],
+                "spine_lower": [
+                  4.141,
+                  0,
+                  -2
+                ],
+                "spine_upper": [
+                  4.427,
+                  0,
+                  -2
+                ],
+                "chest": [
+                  3.712,
+                  0,
+                  -2
+                ],
+                "neck": [
+                  -3.761,
+                  0,
+                  3
+                ],
+                "head": [
+                  -4.761,
+                  0,
+                  4
+                ]
+              },
+              "recenter_xy_on_bbox": false,
+              "ik_targets": {
+                "foot.L": {
+                  "offset": [
+                    0.0722,
+                    -0.0883,
+                    -0.0201
+                  ],
+                  "influence": 0.92
+                },
+                "foot.R": {
+                  "offset": [
+                    -0.0722,
+                    0.0883,
+                    0
+                  ],
+                  "influence": 0.92
+                }
+              },
+              "fist_curl_l": 0.95,
+              "fist_curl_r": 0.95,
+              "muscle_flex_intensity": 0.85
+            },
+            "view": "front_r",
+            "frame": 1,
+            "duration_ms": 450,
+            "lens_scale": 1
+          },
+          {
+            "id": "idle_combat_front_r_02",
+            "pose": {
+              "name": "idle_combat_02_idle_02",
+              "description": "Retargeted idle_combat@1.0.0 frame 2 -> robust_orc",
+              "root_rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "root_location": [
+                0,
+                0,
+                0
+              ],
+              "pelvis_location": [
+                0,
+                0,
+                -0.0417
+              ],
+              "bone_rotations_deg": {
+                "pelvis": [
+                  2,
+                  0,
+                  -3
+                ],
+                "thigh.L": [
+                  -14,
+                  -10,
+                  6
+                ],
+                "shin.L": [
+                  22,
+                  2,
+                  0
+                ],
+                "foot.L": [
+                  -8,
+                  6,
+                  4
+                ],
+                "toe.L": [
+                  2,
+                  0,
+                  0
+                ],
+                "thigh.R": [
+                  -8,
+                  10,
+                  -6
+                ],
+                "shin.R": [
+                  16,
+                  -2,
+                  0
+                ],
+                "foot.R": [
+                  -8,
+                  -6,
+                  -4
+                ],
+                "toe.R": [
+                  2,
+                  0,
+                  0
+                ],
+                "clavicle.L": [
+                  0,
+                  4,
+                  8
+                ],
+                "upper_arm.L": [
+                  -29.469,
+                  14.172,
+                  -22
+                ],
+                "forearm.L": [
+                  -85.763,
+                  4,
+                  -14
+                ],
+                "hand.L": [
+                  -6,
+                  0,
+                  -8
+                ],
+                "clavicle.R": [
+                  0,
+                  -4,
+                  -6
+                ],
+                "upper_arm.R": [
+                  -19.469,
+                  -12.172,
+                  20
+                ],
+                "forearm.R": [
+                  -79.763,
+                  -4,
+                  12
+                ],
+                "hand.R": [
+                  -4,
+                  0,
+                  8
+                ],
+                "spine_lower": [
+                  3.705,
+                  0,
+                  -2
+                ],
+                "spine_upper": [
+                  3.882,
+                  0,
+                  -2
+                ],
+                "chest": [
+                  3.058,
+                  0,
+                  -2
+                ],
+                "neck": [
+                  -3.47,
+                  0,
+                  3
+                ],
+                "head": [
+                  -4.47,
+                  0,
+                  4
+                ]
+              },
+              "recenter_xy_on_bbox": false,
+              "ik_targets": {
+                "foot.L": {
+                  "offset": [
+                    0.0722,
+                    -0.0883,
+                    -0.0201
+                  ],
+                  "influence": 0.92
+                },
+                "foot.R": {
+                  "offset": [
+                    -0.0722,
+                    0.0883,
+                    0
+                  ],
+                  "influence": 0.92
+                }
+              },
+              "fist_curl_l": 0.95,
+              "fist_curl_r": 0.95,
+              "muscle_flex_intensity": 0.85
+            },
+            "view": "front_r",
+            "frame": 2,
+            "duration_ms": 500,
+            "lens_scale": 1
+          },
+          {
+            "id": "idle_combat_front_r_03",
+            "pose": {
+              "name": "idle_combat_03_idle_03",
+              "description": "Retargeted idle_combat@1.0.0 frame 3 -> robust_orc",
+              "root_rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "root_location": [
+                0,
+                0,
+                0
+              ],
+              "pelvis_location": [
+                0,
+                0,
+                -0.0322
+              ],
+              "bone_rotations_deg": {
+                "pelvis": [
+                  2,
+                  0,
+                  -3
+                ],
+                "thigh.L": [
+                  -14,
+                  -10,
+                  6
+                ],
+                "shin.L": [
+                  22,
+                  2,
+                  0
+                ],
+                "foot.L": [
+                  -8,
+                  6,
+                  4
+                ],
+                "toe.L": [
+                  2,
+                  0,
+                  0
+                ],
+                "thigh.R": [
+                  -8,
+                  10,
+                  -6
+                ],
+                "shin.R": [
+                  16,
+                  -2,
+                  0
+                ],
+                "foot.R": [
+                  -8,
+                  -6,
+                  -4
+                ],
+                "toe.R": [
+                  2,
+                  0,
+                  0
+                ],
+                "clavicle.L": [
+                  0,
+                  4,
+                  8
+                ],
+                "upper_arm.L": [
+                  -26.531,
+                  14.172,
+                  -22
+                ],
+                "forearm.L": [
+                  -82.237,
+                  4,
+                  -14
+                ],
+                "hand.L": [
+                  -6,
+                  0,
+                  -8
+                ],
+                "clavicle.R": [
+                  0,
+                  -4,
+                  -6
+                ],
+                "upper_arm.R": [
+                  -16.531,
+                  -12.172,
+                  20
+                ],
+                "forearm.R": [
+                  -76.237,
+                  -4,
+                  12
+                ],
+                "hand.R": [
+                  -4,
+                  0,
+                  8
+                ],
+                "spine_lower": [
+                  2.295,
+                  0,
+                  -2
+                ],
+                "spine_upper": [
+                  2.118,
+                  0,
+                  -2
+                ],
+                "chest": [
+                  0.942,
+                  0,
+                  -2
+                ],
+                "neck": [
+                  -2.53,
+                  0,
+                  3
+                ],
+                "head": [
+                  -3.53,
+                  0,
+                  4
+                ]
+              },
+              "recenter_xy_on_bbox": false,
+              "ik_targets": {
+                "foot.L": {
+                  "offset": [
+                    0.0722,
+                    -0.0883,
+                    -0.0201
+                  ],
+                  "influence": 0.92
+                },
+                "foot.R": {
+                  "offset": [
+                    -0.0722,
+                    0.0883,
+                    0
+                  ],
+                  "influence": 0.92
+                }
+              },
+              "fist_curl_l": 0.95,
+              "fist_curl_r": 0.95,
+              "muscle_flex_intensity": 0.85
+            },
+            "view": "front_r",
+            "frame": 3,
+            "duration_ms": 450,
+            "lens_scale": 1
+          },
+          {
+            "id": "idle_combat_front_r_04",
+            "pose": {
+              "name": "idle_combat_04_idle_04",
+              "description": "Retargeted idle_combat@1.0.0 frame 4 -> robust_orc",
+              "root_rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "root_location": [
+                0,
+                0,
+                0
+              ],
+              "pelvis_location": [
+                0,
+                0,
+                -0.0293
+              ],
+              "bone_rotations_deg": {
+                "pelvis": [
+                  2,
+                  0,
+                  -3
+                ],
+                "thigh.L": [
+                  -14,
+                  -10,
+                  6
+                ],
+                "shin.L": [
+                  22,
+                  2,
+                  0
+                ],
+                "foot.L": [
+                  -8,
+                  6,
+                  4
+                ],
+                "toe.L": [
+                  2,
+                  0,
+                  0
+                ],
+                "thigh.R": [
+                  -8,
+                  10,
+                  -6
+                ],
+                "shin.R": [
+                  16,
+                  -2,
+                  0
+                ],
+                "foot.R": [
+                  -8,
+                  -6,
+                  -4
+                ],
+                "toe.R": [
+                  2,
+                  0,
+                  0
+                ],
+                "clavicle.L": [
+                  0,
+                  4,
+                  8
+                ],
+                "upper_arm.L": [
+                  -25.622,
+                  14.172,
+                  -22
+                ],
+                "forearm.L": [
+                  -81.147,
+                  4,
+                  -14
+                ],
+                "hand.L": [
+                  -6,
+                  0,
+                  -8
+                ],
+                "clavicle.R": [
+                  0,
+                  -4,
+                  -6
+                ],
+                "upper_arm.R": [
+                  -15.622,
+                  -12.172,
+                  20
+                ],
+                "forearm.R": [
+                  -75.147,
+                  -4,
+                  12
+                ],
+                "hand.R": [
+                  -4,
+                  0,
+                  8
+                ],
+                "spine_lower": [
+                  1.859,
+                  0,
+                  -2
+                ],
+                "spine_upper": [
+                  1.573,
+                  0,
+                  -2
+                ],
+                "chest": [
+                  0.288,
+                  0,
+                  -2
+                ],
+                "neck": [
+                  -2.239,
+                  0,
+                  3
+                ],
+                "head": [
+                  -3.239,
+                  0,
+                  4
+                ]
+              },
+              "recenter_xy_on_bbox": false,
+              "ik_targets": {
+                "foot.L": {
+                  "offset": [
+                    0.0722,
+                    -0.0883,
+                    -0.0201
+                  ],
+                  "influence": 0.92
+                },
+                "foot.R": {
+                  "offset": [
+                    -0.0722,
+                    0.0883,
+                    0
+                  ],
+                  "influence": 0.92
+                }
+              },
+              "fist_curl_l": 0.95,
+              "fist_curl_r": 0.95,
+              "muscle_flex_intensity": 0.85
+            },
+            "view": "front_r",
+            "frame": 4,
+            "duration_ms": 400,
+            "lens_scale": 1
+          }
+        ],
+        "durations_ms": [
+          400,
+          450,
+          500,
+          450,
+          400
+        ],
+        "loop": true,
+        "camera": {
+          "projection": "PERSP",
+          "ortho_scale": null,
+          "pitch_deg": 37.5,
+          "render_size": 256,
+          "cel_samples": 2,
+          "passes": [
+            "cel_rgba",
+            "mat_id",
+            "depth_normal"
+          ],
+          "include_skeleton": true,
+          "render_debug_overlay": true
+        },
+        "metadata": {
+          "source_clip_id": "idle_combat",
+          "source_clip_version": "1.0.0",
+          "target_profile": "robust_orc",
+          "mirrored_dominant_hand": false
+        }
+      },
+      "evaluated_in_blender": true,
+      "biomechanics": {
+        "clip_id": "idle_combat",
+        "view": "front_r",
+        "frame_count": 5,
+        "status": "PASS",
+        "foot_slip": {
+          "max_effective_slip_xy_m": 0.0043,
+          "max_ground_clearance_m": 0.0832,
+          "violations_count": 0,
+          "intervals": [
+            {
+              "foot": "L",
+              "frames": [
+                0,
+                4
+              ],
+              "effective_slip_xy_m": 0.0033,
+              "raw_max_step_xy_m": 0.0033,
+              "max_ground_clearance_m": 0.0832,
+              "allowed_slip_m": 0.03,
+              "treadmill_cycle_compensated": false
+            },
+            {
+              "foot": "R",
+              "frames": [
+                0,
+                4
+              ],
+              "effective_slip_xy_m": 0.0043,
+              "raw_max_step_xy_m": 0.0043,
+              "max_ground_clearance_m": 0.0247,
+              "allowed_slip_m": 0.03,
+              "treadmill_cycle_compensated": false
+            }
+          ]
+        },
+        "balance": {
+          "max_com_offset_norm": 0.245,
+          "violations_count": 0,
+          "frames": [
+            {
+              "frame": 0,
+              "is_grounded": true,
+              "stance_width_m": 0.5297,
+              "com_outside_support_m": 0.1171,
+              "com_from_center_m": 0.1255,
+              "com_offset_norm": 0.221,
+              "limit_norm": 0.32,
+              "status": "PASS"
+            },
+            {
+              "frame": 1,
+              "is_grounded": true,
+              "stance_width_m": 0.5313,
+              "com_outside_support_m": 0.1054,
+              "com_from_center_m": 0.1135,
+              "com_offset_norm": 0.198,
+              "limit_norm": 0.32,
+              "status": "PASS"
+            },
+            {
+              "frame": 2,
+              "is_grounded": true,
+              "stance_width_m": 0.5307,
+              "com_outside_support_m": 0.1098,
+              "com_from_center_m": 0.118,
+              "com_offset_norm": 0.207,
+              "limit_norm": 0.32,
+              "status": "PASS"
+            },
+            {
+              "frame": 3,
+              "is_grounded": true,
+              "stance_width_m": 0.5285,
+              "com_outside_support_m": 0.1246,
+              "com_from_center_m": 0.1331,
+              "com_offset_norm": 0.236,
+              "limit_norm": 0.32,
+              "status": "PASS"
+            },
+            {
+              "frame": 4,
+              "is_grounded": true,
+              "stance_width_m": 0.5276,
+              "com_outside_support_m": 0.1293,
+              "com_from_center_m": 0.1379,
+              "com_offset_norm": 0.245,
+              "limit_norm": 0.32,
+              "status": "PASS"
+            }
+          ]
+        },
+        "hyperextension_and_rigidity": {
+          "max_telescopic_bone_drift_m": 0,
+          "bone_length_drifts_m": {
+            "upper_arm.R": 0,
+            "forearm.R": 0,
+            "upper_arm.L": 0,
+            "forearm.L": 0,
+            "thigh.R": 0,
+            "shin.R": 0,
+            "thigh.L": 0,
+            "shin.L": 0
+          },
+          "hyperextension_flags": [],
+          "pre_clamp_violations_count": 0,
+          "joint_angles_per_frame": [
+            {
+              "frame": 0,
+              "elbow.L_deg": 87.75,
+              "knee.L_deg": 160.33,
+              "elbow.R_deg": 93.83,
+              "knee.R_deg": 150.33
+            },
+            {
+              "frame": 1,
+              "elbow.L_deg": 85.2,
+              "knee.L_deg": 155.07,
+              "elbow.R_deg": 91.26,
+              "knee.R_deg": 146.78
+            },
+            {
+              "frame": 2,
+              "elbow.L_deg": 86.17,
+              "knee.L_deg": 156.86,
+              "elbow.R_deg": 92.24,
+              "knee.R_deg": 148.04
+            },
+            {
+              "frame": 3,
+              "elbow.L_deg": 89.34,
+              "knee.L_deg": 164.61,
+              "elbow.R_deg": 95.43,
+              "knee.R_deg": 152.77
+            },
+            {
+              "frame": 4,
+              "elbow.L_deg": 90.32,
+              "knee.L_deg": 168.16,
+              "elbow.R_deg": 96.42,
+              "knee.R_deg": 154.4
+            }
+          ]
+        },
+        "foreshortening": {
+          "severe_flags_count": 0,
+          "severe_flags": [],
+          "per_frame": [
+            {
+              "frame": 0,
+              "lengths_2d_128_px": {
+                "upper_arm.R": 24.11,
+                "forearm.R": 18.11,
+                "upper_arm.L": 25.19,
+                "forearm.L": 11.28,
+                "thigh.R": 24.02,
+                "shin.R": 12.25,
+                "thigh.L": 23.22,
+                "shin.L": 15.02,
+                "head": 25.46
+              },
+              "ratios": {
+                "forearm_vs_upper_arm_R": 0.829,
+                "forearm_vs_upper_arm_L": 0.494
+              }
+            },
+            {
+              "frame": 1,
+              "lengths_2d_128_px": {
+                "upper_arm.R": 23.62,
+                "forearm.R": 17.7,
+                "upper_arm.L": 24.93,
+                "forearm.L": 11.69,
+                "thigh.R": 24.44,
+                "shin.R": 11.7,
+                "thigh.L": 23.82,
+                "shin.L": 14.32,
+                "head": 24.75
+              },
+              "ratios": {
+                "forearm_vs_upper_arm_R": 0.827,
+                "forearm_vs_upper_arm_L": 0.517
+              }
+            },
+            {
+              "frame": 2,
+              "lengths_2d_128_px": {
+                "upper_arm.R": 23.81,
+                "forearm.R": 17.86,
+                "upper_arm.L": 25.03,
+                "forearm.L": 11.53,
+                "thigh.R": 24.3,
+                "shin.R": 11.89,
+                "thigh.L": 23.63,
+                "shin.L": 14.56,
+                "head": 25.04
+              },
+              "ratios": {
+                "forearm_vs_upper_arm_R": 0.828,
+                "forearm_vs_upper_arm_L": 0.508
+              }
+            },
+            {
+              "frame": 3,
+              "lengths_2d_128_px": {
+                "upper_arm.R": 24.39,
+                "forearm.R": 18.36,
+                "upper_arm.L": 25.33,
+                "forearm.L": 11.06,
+                "thigh.R": 23.73,
+                "shin.R": 12.62,
+                "thigh.L": 22.73,
+                "shin.L": 15.59,
+                "head": 25.86
+              },
+              "ratios": {
+                "forearm_vs_upper_arm_R": 0.831,
+                "forearm_vs_upper_arm_L": 0.482
+              }
+            },
+            {
+              "frame": 4,
+              "lengths_2d_128_px": {
+                "upper_arm.R": 24.56,
+                "forearm.R": 18.52,
+                "upper_arm.L": 25.41,
+                "forearm.L": 10.95,
+                "thigh.R": 23.52,
+                "shin.R": 12.88,
+                "thigh.L": 22.3,
+                "shin.L": 16.06,
+                "head": 26.08
+              },
+              "ratios": {
+                "forearm_vs_upper_arm_R": 0.832,
+                "forearm_vs_upper_arm_L": 0.476
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": {
+        "animation_spec_json": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\retargeted_idle_combat_robust_orc.animation_spec.json",
+        "blend_path": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\blender\\Mannequin_robust_orc_v2_idle_combat_on_robust_orc.blend",
+        "guide_strip": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\guides\\guide_strip_5f.png",
+        "debug_overlays": {
+          "idle_combat_front_r_00": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\debug_overlays\\debug_idle_combat_front_r_00.png",
+          "idle_combat_front_r_01": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\debug_overlays\\debug_idle_combat_front_r_01.png",
+          "idle_combat_front_r_02": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\debug_overlays\\debug_idle_combat_front_r_02.png",
+          "idle_combat_front_r_03": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\debug_overlays\\debug_idle_combat_front_r_03.png",
+          "idle_combat_front_r_04": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\debug_overlays\\debug_idle_combat_front_r_04.png"
+        },
+        "retarget_report_json": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\retarget_report.json"
+      },
+      "blend_verification": {
+        "blend_path": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\blender\\Mannequin_robust_orc_v2_idle_combat_on_robust_orc.blend",
+        "frame_count": 5,
+        "verified_reopen": true,
+        "max_bone_delta": 5e-7,
+        "bones_count": 39,
+        "camera_present": true,
+        "markers_count": 5,
+        "camera_projection": "PERSP",
+        "reopened_frame_end": 5,
+        "timeline_json": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\blender\\timeline.json"
+      },
+      "render_result_manifest": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory\\experiments\\pixel-here-v2\\retarget\\blender_eval\\renders_3d\\render_manifest.json"
+    }
+  }
+}

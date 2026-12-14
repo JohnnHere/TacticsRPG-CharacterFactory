@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-13T23:34:30.254Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 10,
+    "FAIL": 0,
+    "WARNING": 1,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [
+    {
+      "file": "Defeat.png",
+      "kind": "character",
+      "check": "lighting-top-left",
+      "status": "WARNING",
+      "detail": "lightDelta=(dx:20.39, dy:0.88); esperado dy<0 e dx<=1.5 (pose dinamica; validar luz na base estatica/Idle)"
+    }
+  ],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "Defeat.png",
+      "sha256": "880070d083a446264ce9b449ffaa8f838563d7f45730e63afd8dc57f329e277f",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 4516,
+        "semiAlpha": 0,
+        "transparent": 11868,
+        "uniqueColors": 18,
+        "bbox": {
+          "minX": 1,
+          "maxX": 126,
+          "minY": 66,
+          "maxY": 126,
+          "w": 126,
+          "h": 61
+        },
+        "footBand": {
+          "centroidX": 104.77,
+          "pixels": 61
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.156,
+          "p90": 0.292,
+          "avg": 0.169
+        },
+        "sat": {
+          "p50": 0.405,
+          "p90": 0.643,
+          "avg": 0.406
+        },
+        "border": {
+          "total": 372,
+          "dark": 372,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": 20.39,
+          "dy": 0.88
+        },
+        "materialBuckets": {
+          "neutralIron": 0.297,
+          "greenTone": 0.224,
+          "leatherWood": 0.285,
+          "redCloth": 0.193,
+          "other": 0.001
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=4516"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=18 (max 48)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "WARNING",
+          "detail": "lightDelta=(dx:20.39, dy:0.88); esperado dy<0 e dx<=1.5 (pose dinamica; validar luz na base estatica/Idle)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.406 (max 0.45)"
+        },
+        {
+          "file": "Defeat.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

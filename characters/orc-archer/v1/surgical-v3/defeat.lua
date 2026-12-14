@@ -1,0 +1,32 @@
+local d=app.params.dir.."/"
+local a=app.params.action
+local s=app.open(d..a.."/"..a..".png")
+local body=s.layers[1]
+body.name="body"
+local cel=s.cels[1]
+local im=cel.image:clone()
+
+local ramp={[0x748b36]=0x5e7b2c,[0x5e7b2c]=0x4d6b26,[0x4d6b26]=0x3a541e,[0x3a541e]=0x2a3f16,[0x2a3f16]=0x1a2910,[0x6b4e36]=0x523b2b,[0x523b2b]=0x3a2921,[0x3a2921]=0x251916,[0x63302e]=0x4b2226,[0x4b2226]=0x36171f,[0x36171f]=0x230e16}
+local pc=app.pixelColor
+for it in im:pixels() do
+ local v=it()
+ local t=ramp[pc.rgbaR(v)*65536+pc.rgbaG(v)*256+pc.rgbaB(v)]
+ if t and pc.rgbaA(v)==255 then it(pc.rgba(t>>16,(t>>8)&255,t&255,255)) end
+end
+cel.image=im
+local rear=s:newLayer()
+rear.name="weaponBack"
+rear.stackIndex=1
+s:newLayer().name="weaponFront"
+s:newLayer().name="handFront"
+s.frames[1].duration=tonumber(app.params.ms)/1000
+s:newTag(1,1).name=a.."_front_r_"..(a=="Idle" and "00" or "04")
+s:saveAs(d..a..".aseprite")
+s:close()
+local reopened=app.open(d..a..".aseprite")
+assert(#reopened.layers==4)
+reopened:saveCopyAs(d..a..".png")
+reopened:close()
+
+
+

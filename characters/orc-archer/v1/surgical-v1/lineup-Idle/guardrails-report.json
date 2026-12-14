@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-13T23:34:29.118Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 11,
+    "FAIL": 0,
+    "WARNING": 0,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "Idle.png",
+      "sha256": "df60908d20d5e85268932acd179c28fa4765376fceae56bfb54f134bb2f75ce5",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 5417,
+        "semiAlpha": 0,
+        "transparent": 10967,
+        "uniqueColors": 21,
+        "bbox": {
+          "minX": 24,
+          "maxX": 103,
+          "minY": 9,
+          "maxY": 126,
+          "w": 80,
+          "h": 118
+        },
+        "footBand": {
+          "centroidX": 55.86,
+          "pixels": 125
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.156,
+          "p90": 0.323,
+          "avg": 0.177
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.643,
+          "avg": 0.431
+        },
+        "border": {
+          "total": 489,
+          "dark": 473,
+          "darkPct": 96.7,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -7.48,
+          "dy": -21.58
+        },
+        "materialBuckets": {
+          "greenTone": 0.276,
+          "neutralIron": 0.249,
+          "leatherWood": 0.264,
+          "redCloth": 0.211
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=5417"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=21 (max 48)"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=96.7% (min 95%)"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-7.48, dy:-21.58); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.431 (max 0.45)"
+        },
+        {
+          "file": "Idle.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Fluxo de produção e comandos
 
+A [memória de produção](PRODUCTION_MEMORY.md) descreve os comandos de consulta, retomada e verificação de conflitos. O contexto produzido por `prepare` é uma fotografia do momento. Atualize a leitura pela CLI antes de agir.
+
 Antes de iniciar ou retomar uma produção, siga o [fluxo com Pixel Here](PIXEL_HERE_WORKFLOW.md) e a [regra de confirmação de exceções](../AGENTS.md).
 
 ## 1. Taxonomia de status de entrega
