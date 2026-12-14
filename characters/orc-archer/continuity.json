@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "reference": "sprites/Idle/orc_archer_idle_front_r_00.png",
+  "instruction": "Siga o Idle aprovado. Medalha de ferro escuro no peito sob a gola vinho, cinto de couro sem fivela metálica visível. Manter as costuras, botas, luva curta direita e braçal longo esquerdo. Preservar os valores de pele, tecido e couro em todas as poses. Permitir oclusão física documentada.",
+  "materials": ["couro fosco", "tecido grosso", "ferro escuro na medalha peitoral"],
+  "clip": "orc_archer_bow_front_r",
+  "canvas": 256,
+  "regions": [
+    { "id": "cabeça", "box": [115, 73, 140, 94], "family": "skin", "minPixels": 200, "maxDelta": 6 },
+    { "id": "pele", "box": [0, 0, 256, 256], "family": "skin", "minPixels": 700, "maxDelta": 7 },
+    { "id": "gola", "box": [109, 86, 143, 108], "family": "wine", "minPixels": 80, "maxDelta": 5 },
+    { "id": "botas", "box": [92, 168, 158, 191], "family": "leather", "minPixels": 245, "maxPixels": 315, "maxDelta": 4 },
+    { "id": "medalha", "box": [128, 109, 137, 117], "family": "iron", "minPixels": 8, "minComposite": 5 },
+    { "id": "cinto", "box": [125, 131, 137, 139], "family": "iron", "maxPixels": 0, "maxComposite": 4 }
+  ]
+}

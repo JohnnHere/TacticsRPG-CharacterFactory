@@ -33,6 +33,10 @@ Use como ponto de partida os 27 tons do conjunto completo de quadros e vistas do
 
 Usar um subconjunto dos tons, variar a proporção das cores ou adaptar materiais ao Job dispensa aviso. Avise se o pedido trocar a família de pele, mudar de forma marcante a paleta dominante, abandonar o porte robusto ou acrescentar personalização individual. Um tom adicional isolado não justifica alerta por si só.
 
+## Continuidade durante a ação
+
+Depois da definição do visual, siga a [conferência por material e por peça](PIXEL_HERE_WORKFLOW.md#continuidade-de-materiais-e-figurino). A pele oliva e o figurino mantêm o mesmo acabamento ao mudar de ação. O Archer V1 tem medalha de ferro no peito sob a gola vinho e cinto de couro sem fivela metálica visível no Idle front_r. A descrição inicial de fivela na ficha histórica diverge da vista aprovada. Use o [registro de continuidade](../characters/orc-archer/continuity.json) nos novos prompts. No Brawler, confira a faixa vinho, a tira diagonal, a ombreira e a fivela na cintura.
+
 ## Alcance da confirmação
 
 O desvio visual por si só não gera `FAIL` técnico nem exige uma receita racial aprovada. Mantenha os requisitos obrigatórios do AGENTS.md, inclusive proporção adulta, contorno, luz, equipamento independente, Caminho B, Aseprite e gates. Se houver conflito obrigatório, siga a regra de conflito correspondente. A confirmação estética não concede aprovação de arte, treino ou promoção.

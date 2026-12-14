@@ -27,10 +27,21 @@ import { beforeOperation, context, memoryCommand, memoryCommands } from './memor
 import { styleAudit } from './style-audit.mjs';
 import { resolveStyle, exportStyle } from './style-profiles.mjs';
 import { library, pairCommand } from './training-pairs.mjs';
+import {
+  discoverPixelHere,
+  buildFactoryCharacterSpec,
+  verifyProductionBundle,
+  runLiveMcpV2Qualification,
+  withPixelHereMcp,
+} from './pixel-here-v2.mjs';
 
 const help = `Character Factory 0.2 — sprites 2D / Node >=20
   style-profile | style-export [--character ID --version V | --race Orc --job Archer]
   style-audit
+  pxh-discover | pxh-motions [--tag TAG] [--action ACAO]
+  pxh-spec [--character ID --version V | --race Orc --job Archer] [--mannequin-base male|female|quadruped] [--loadout knight|warrior|archer|mage] [--equipment sword,shield]
+  pxh-verify-bundle --dir CAMINHO_BUNDLE
+  pxh-qualify --output PASTA [--race Orc --job Archer --clip attack_bow_shot --speed 1.0]
   pairs-history | pairs-capture --id ID | pairs-report | pairs-export --name NOME
   context --character ID [--version V] | --race Orc | --job Archer
   production-status [--character ID] [--version V]
@@ -211,6 +222,7 @@ export function run(argv = process.argv.slice(2)) {
     'build', 'dir', 'mode', 'output', 'profile', 'weapons', 'runtime-id', 'route', 'master',
     'seed', 'job-id', 'prompt-sent', 'raw-sha256', 'corrections', 'ref', 'compare-candidate',
     'gate-6of6', 'expected-layers', 'durations', 'ground-y', 'visible-interval', 'target',
+    'mannequin-base', 'loadout', 'equipment', 'clip', 'speed', 'tag', 'action',
   ];
   const { values: o } = parseArgs({
     args: rest,
@@ -237,6 +249,54 @@ export function run(argv = process.argv.slice(2)) {
   if (command === 'sync') { required(o, 'source'); return console.log(JSON.stringify(syncReferences(o.source, o['accept-update']), null, 2)); }
 
   const errors = verifyReferences();
+  if (command === 'pxh-spec') {
+    const eq = o.equipment ? o.equipment.split(',').map(s => s.trim()).filter(Boolean) : null;
+    const built = buildFactoryCharacterSpec({
+      character: o.character ?? o.id ?? null,
+      version: o.version ?? null,
+      race: o.race ?? null,
+      job: o.job ?? null,
+      mannequinBase: o['mannequin-base'] ?? 'male',
+      equipmentLoadout: o.loadout ?? null,
+      equipment: eq,
+    });
+    console.log(JSON.stringify(built, null, 2));
+    return 0;
+  }
+  if (command === 'pxh-verify-bundle') {
+    required(o, 'dir');
+    const report = verifyProductionBundle(o.dir, { requireDurations: true });
+    console.log(JSON.stringify(report, null, 2));
+    return report.valid ? 0 : 1;
+  }
+  if (command === 'pxh-discover' || command === 'pxh-motions' || command === 'pxh-qualify') {
+    return (async () => {
+      if (command === 'pxh-discover') {
+        const res = await discoverPixelHere();
+        console.log(JSON.stringify(res, null, 2));
+        return res.connected ? 0 : 1;
+      }
+      if (command === 'pxh-motions') {
+        const res = await withPixelHereMcp(client => client.callTool('list_motion_clips', {
+          ...(o.action ? { action: o.action } : {}),
+          ...(o.tag ? { tag: o.tag } : {}),
+        }));
+        console.log(JSON.stringify(res, null, 2));
+        return 0;
+      }
+      const outDir = o.output ?? path.join(ROOT, 'tmp', 'pxh-v2-qualification');
+      const res = await runLiveMcpV2Qualification(outDir, {
+        race: o.race ?? 'Orc',
+        job: o.job ?? 'Archer',
+        mannequinBase: o['mannequin-base'] ?? 'male',
+        clipId: o.clip ?? 'attack_bow_shot',
+        speedScale: o.speed ? Number(o.speed) : 1.0,
+        equipmentLoadout: o.loadout ?? null,
+      });
+      console.log(JSON.stringify(res, null, 2));
+      return res.status === 'QUALIFIED_TECHNICAL' ? 0 : 1;
+    })();
+  }
   if (command === 'doctor') {
     console.log(JSON.stringify({
       node: process.version, root: ROOT, referenceErrors: errors, cloudCalls: 'none',
@@ -675,5 +735,8 @@ export function run(argv = process.argv.slice(2)) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { process.exitCode = run() ?? 0; } catch (error) { console.error('ERRO:', error.message); process.exitCode = 2; }
+  Promise.resolve()
+    .then(() => run())
+    .then(code => { process.exitCode = code ?? 0; })
+    .catch(error => { console.error('ERRO:', error.message); process.exitCode = 2; });
 }

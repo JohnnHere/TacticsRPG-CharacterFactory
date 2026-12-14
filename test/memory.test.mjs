@@ -31,8 +31,10 @@ test('retomadas em processos independentes distinguem âncora, playtest e concei
   assert.equal(v3.production.pixelHere.version,'UNAVAILABLE');
   assert.equal(v3.lessons.find(l=>l.id==='soco').projection.length,5);
   const ar=query(ROOT,'production-resume','--character','OrcArcher');
-  assert.equal(ar.production.pending,'base');
-  assert.equal(ar.production.lastGate,'concept');
+  assert.equal(ar.production.pending,'representative');
+  assert.equal(ar.production.lastGate,'base');
+  assert.deepEqual(ar.production.currentApprovals,['concept','base']);
+  assert.equal(ar.production.status,'ARTISTIC_REVISION_REQUIRED');
   assert.ok(ar.production.artifacts.some(a=>a.path.endsWith('nano_raw.png')));
   assert.ok(ar.production.pixelHere.used.includes('prepare_reference_guide'));
   assert.equal(ar.recipes.race.candidate.status,'candidate');

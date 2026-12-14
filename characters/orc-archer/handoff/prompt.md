@@ -1,5 +1,7 @@
 Consulte production-context.json e atualize com node src/cli.mjs production-resume --character orc-archer antes de produzir.
 
+Siga o Idle aprovado. Medalha de ferro escuro no peito sob a gola vinho, cinto de couro sem fivela metálica visível. Manter as costuras, botas, luva curta direita e braçal longo esquerdo. Preservar os valores de pele, tecido e couro em todas as poses. Permitir oclusão física documentada. Referência em sprites/Idle/orc_archer_idle_front_r_00.png
+
 # Pedido de criacao — orc-archer
 
 Etapa: representative. Produzir pose-chave e UM clipe representativo em front_r (Idle) no Aseprite com duracoes reais e revisar a 1x antes de expandir o lote.
@@ -129,7 +131,7 @@ Todos os personagens novos e variantes devem seguir docs/IDLE_ART_STANDARD.md e 
     "materials": [
       "couro fosco",
       "tecido grosso",
-      "ferro escuro na fivela"
+      "ferro escuro na medalha peitoral"
     ],
     "equipmentMode": "weapon-independent-base",
     "weapon": "Independente. Sem arco, aljava ou flechas no conceito e no corpo."
@@ -539,6 +541,10 @@ Use como ponto de partida os 27 tons do conjunto completo de quadros e vistas do
 | Neutros, ferro e luz | `#181A20` `#25282F` `#34373D` `#46494E` `#595B60` `#6F7175` `#87898C` `#A2A4A7` `#C2C4C7` `#E5E4E0` |
 
 Usar um subconjunto dos tons, variar a proporção das cores ou adaptar materiais ao Job dispensa aviso. Avise se o pedido trocar a família de pele, mudar de forma marcante a paleta dominante, abandonar o porte robusto ou acrescentar personalização individual. Um tom adicional isolado não justifica alerta por si só.
+
+## Continuidade durante a ação
+
+Depois da definição do visual, siga a [conferência por material e por peça](PIXEL_HERE_WORKFLOW.md#continuidade-de-materiais-e-figurino). A pele oliva e o figurino mantêm o mesmo acabamento ao mudar de ação. O Archer V1 tem medalha de ferro no peito sob a gola vinho e cinto de couro sem fivela metálica visível no Idle front_r. A descrição inicial de fivela na ficha histórica diverge da vista aprovada. Use o [registro de continuidade](../characters/orc-archer/continuity.json) nos novos prompts. No Brawler, confira a faixa vinho, a tira diagonal, a ombreira e a fivela na cintura.
 
 ## Alcance da confirmação
 

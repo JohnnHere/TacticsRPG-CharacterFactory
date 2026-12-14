@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, DIRECTIONS, now, pngFiles, slash, readJSON, loadCharacter } from './core.mjs';
 import { decode } from './images.mjs';
+import { continuityChecks } from './continuity.mjs';
 
 export const GUARDRAIL_PROFILES = {
   character: {
@@ -825,6 +826,9 @@ export function auditGuardrails({ input, dir, characterId, kind = 'auto', skipGr
   const clips = groupSequentialClips(fileResults);
   for (const [clipKey, seq] of clips.entries()) {
     if (seq.length < 2) continue;
+    const continuity = continuityChecks(clipKey, seq);
+    motionChecks.push(...continuity);
+    allChecks.push(...continuity);
     const m = analyzeClipMotion(seq);
     if (!m) continue;
     const isIdle = /idle/i.test(clipKey);

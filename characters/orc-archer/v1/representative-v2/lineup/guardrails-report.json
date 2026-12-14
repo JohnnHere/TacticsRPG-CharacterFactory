@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-14T02:47:17.723Z",
+  "summary": {
+    "filesAudited": 1,
+    "PASS": 12,
+    "FAIL": 0,
+    "WARNING": 0,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "orc_archer_bow_body_front_r_03.png",
+      "sha256": "66b928602e0a7f3e9b5dcea4b474e21464f56d07c25e3f965798066e87835d44",
+      "kind": "character",
+      "metrics": {
+        "width": 256,
+        "height": 256,
+        "opaque": 4945,
+        "semiAlpha": 0,
+        "transparent": 60591,
+        "uniqueColors": 22,
+        "bbox": {
+          "minX": 83,
+          "maxX": 186,
+          "minY": 73,
+          "maxY": 190,
+          "w": 104,
+          "h": 118
+        },
+        "footBand": {
+          "centroidX": 119.86,
+          "pixels": 125
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.156,
+          "p90": 0.323,
+          "avg": 0.172
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.643,
+          "avg": 0.425
+        },
+        "border": {
+          "total": 467,
+          "dark": 467,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -4.83,
+          "dy": -25.47
+        },
+        "materialBuckets": {
+          "greenTone": 0.246,
+          "neutralIron": 0.261,
+          "redCloth": 0.221,
+          "leatherWood": 0.272
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=4945"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=22 (max 48)"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-4.83, dy:-25.47); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.425 (max 0.45)"
+        },
+        {
+          "file": "orc_archer_bow_body_front_r_03.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=190 (alvo 190)"
+        }
+      ]
+    }
+  ]
+}

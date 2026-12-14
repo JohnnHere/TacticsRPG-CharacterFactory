@@ -1,0 +1,78 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TITLE</title>
+<style>
+*{box-sizing:border-box}body{color:var(--foreground,#eee);font:14px var(--font-sans,system-ui);margin:0 auto;max-width:760px;color-scheme:dark}
+button,select{color:inherit;background:var(--secondary,#303943);border:1px solid var(--border,#59616e);border-radius:7px;padding:6px 9px;cursor:pointer;font:inherit}
+button[aria-pressed=true]{background:var(--primary,#c4e6bc);color:var(--primary-foreground,#183929)}button:hover,select:hover{outline:1px solid var(--ring,#b1d2cb)}
+nav,header,footer{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}header span,small{color:var(--muted-foreground,#acb4c3);font-size:12px}header strong{font-size:16px}header span{margin-left:auto}
+#stage{display:flex;justify-content:space-evenly;text-align:center;overflow:hidden;border-radius:10px;background:#46505c}
+canvas{display:block;image-rendering:pixelated;margin:auto}figure{margin:0}figcaption{font-size:12px;color:white;padding:7px 0;background:#10171eaa;border-radius:0 0 6px 6px}
+#strip{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:8px 0}#strip button{font:12px var(--font-mono,monospace);padding:6px 0}#strip .flag{box-shadow:inset 0 -3px #f1a14b}output{font-variant-numeric:tabular-nums;font-weight:600}
+#hint{min-height:38px;line-height:1.4}#chart{display:flex;align-items:center;gap:12px;font-size:12px}svg{flex:1;max-width:330px}
+@media(max-width:610px){figure:first-child{display:none}#stage{justify-content:center}#chart{flex-wrap:wrap}}
+@media(max-width:405px){figure:nth-child(2){display:none}}
+</style><body>
+<header><strong id="title"></strong><span id="time"></span></header>
+<nav id="views"></nav>
+<nav><button id="play">Pausar</button><button id="prev" aria-label="Anterior">‹</button><button id="next" aria-label="Seguinte">›</button>
+<select id="speed" aria-label="Velocidade"><option value="1">Normal</option><option value=".5">½ ritmo</option><option value=".25">¼ ritmo</option></select>
+<select id="zoom" aria-label="Zoom"><option value="2">2×</option><option value="1">1×</option><option value="3">3×</option></select>
+<select id="floor" aria-label="Fundo"><option value="mud">Proving Grounds</option><option value="#556273">Cinza</option><option value="#d4d2ca">Claro</option><option value="#181b20">Escuro</option></select></nav>
+<div id="stage"></div><div id="strip"></div>
+<footer><output id="pos"></output><span id="hint"></span></footer><div id="chart"></div>
+<script>
+const data=DATASET, archer=!!data.after, $=id=>document.getElementById(id), tiles="FLOOR";
+const names={Idle:'Idle',Walk:'Caminhada',AttackUnarmed:'Soco',Hit:'Impacto',Defeat:'Queda'};
+let view='front_r',action='Walk',gear='on',idx=0,playing=true,start=performance.now(),clip,buttons,panels;
+const images=new Map();
+function img(url){if(!images.has(url)){let i=new Image();i.src=url;images.set(url,i)}return images.get(url)}
+function button(label,fn,parent){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+function setup(){
+ $('title').textContent=archer?'Archer · Tiro frontal direito':'Brawler V4 R3 · 20 clipes';
+ $('views').replaceChildren();
+ if(archer){
+  for(const [k,t] of [['on','Com equipamento'],['off','Só corpo']])button(t,()=>{gear=k;setup()},$('views')).setAttribute('aria-pressed',k===gear);
+ }else{
+  let select=document.createElement('select');select.ariaLabel='Direção';
+  ['Frente ↘','Frente ↙','Costas ↗','Costas ↖'].forEach((t,i)=>select.add(new Option(t,['front_r','front_l','back_r','back_l'][i])));
+  select.value=view;select.onchange=()=>{view=select.value;idx=0;setup()};$('views').append(select);
+  for(const [k,t] of Object.entries(names))button(t,()=>{idx=0;action=k;setup()},$('views')).setAttribute('aria-pressed',action===k);
+ }
+ clip=archer?data:data[view+'/'+action];
+ $('time').textContent=clip.ms.length+' quadros · '+clip.ms.reduce((a,b)=>a+b,0)+' ms';
+ $('strip').replaceChildren();buttons=clip.ms.map((ms,i)=>{let b=button('F'+String(i).padStart(2,'0'),()=>seek(i),$('strip'));if(!archer&&clip.flags[i]){b.className='flag';b.title=clip.flags[i]}return b});
+ let z=+$('zoom').value,wide=archer?176:128;
+ let list=archer?[[[data.ref],'Idle · 1×',1],[data.before[gear],'Anterior',z],[data.after[gear],'Corrigido',z]]:[[[data[view+'/Idle'].frames[0]],'Idle · 1×',1],[clip.frames,'Em jogo · 1×',1],[clip.frames,names[action],z]];
+ const W=$('stage').clientWidth;
+ $('stage').replaceChildren();
+ panels=list.map(([src,label,scale],i)=>{
+  let fig=document.createElement('figure'),cap=document.createElement('figcaption'),c=document.createElement('canvas');
+  if(i===0&&W<(archer?2*wide*z+128:256+128*z))fig.style.display='none';
+  if(i===1&&W<(archer?2*wide*z:128+128*z))fig.style.display='none';
+  c.width=(i===0?128:wide)*scale;c.height=128*scale;
+  cap.textContent=label+(i===2||archer&&i===1?' · '+scale+'×':'');fig.append(cap,c);$('stage').append(fig);
+  return {frames:src.map(img),scale,c};
+ });
+ $('stage').style.background=$('floor').value==='mud'?'url('+tiles+') repeat':$('floor').value;
+ start=performance.now();paint()
+}
+function paint(){
+ panels.forEach(({c,frames,scale})=>{
+  let im=frames[idx%frames.length],ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.imageSmoothingEnabled=false;
+  if(im.naturalWidth)ctx.drawImage(im,im.width===256?-76*scale:0,im.width===256?-64*scale:0,im.width*scale,im.height*scale);
+  else im.onload=paint;
+ });
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===idx));
+ $('pos').textContent='F'+String(idx).padStart(2,'0')+' · '+clip.ms[idx]+' ms';
+ $('hint').textContent=archer?['Início','Medalha parcialmente coberta','Conferir peito e cinto','Conferir pele, gola e botas','Conferir pele, gola e botas','Soltura','Retorno','Idle'][idx]:(clip.flags[idx]?'Revisar '+clip.flags[idx]:'Sem alerta neste quadro');
+}
+function seek(i){idx=(i+clip.ms.length)%clip.ms.length;playing=false;$('play').textContent='Reproduzir';paint()}
+$('prev').onclick=()=>seek(idx-1);$('next').onclick=()=>seek(idx+1);
+$('play').onclick=()=>{playing=!playing;start=performance.now();$('play').textContent=playing?'Pausar':'Reproduzir'};
+$('zoom').onchange=$('floor').onchange=setup;
+function tick(t){if(playing&&(t-start)*+$('speed').value>=clip.ms[idx]){start+=clip.ms[idx]/+$('speed').value;if(t-start>150)start=t;idx=(idx+1)%clip.ms.length;paint()}requestAnimationFrame(tick)}
+if(archer){
+ const colors=['#eb9a53','#54bc9c'];
+ $('chart').innerHTML='<div>Luma da pele da cabeça · sem equipamento<br><b style="color:#eb9a53">Anterior</b> 79–100 &nbsp; <b style="color:#54bc9c">Corrigido</b> 79–80</div><svg viewBox="0 0 294 64">'+data.series.map((s,i)=>'<polyline stroke="'+colors[i]+'" fill="none" stroke-width="3" points="'+s.map((v,j)=>(j*39+10)+','+(44-(v-78)*1.7)).join(' ')+'"/>').join('')+data.ms.map((_,i)=>'<text x="'+(i*39+10)+'" y="61" font-size="10" fill="currentColor" text-anchor="middle">F0'+i+'</text>').join('')+'</svg>'
+}else $('chart').textContent='Marca laranja indica alerta do Pixel Here. Selecione um quadro para pausar. A repetição das ações é só para inspeção.';
+setup();requestAnimationFrame(tick);
+</script></body></html>

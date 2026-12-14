@@ -63,3 +63,29 @@ node tools/pixel-here-comparison.mjs
 ~~~
 
 Para repetir a homologação ao vivo, redescubra o MCP, resolva o perfil atual e reutilize os argumentos arquivados substituindo as raízes de entrada e de saída por caminhos locais e uma nova pasta experimental. Refaça os hashes e as conferências com os novos retornos. Exija do motor tempos recuperáveis antes de liberar um leitor autônomo. Não alterar os resultados anteriores para simular aprovação.
+
+---
+
+## Atualização · 13/12/2026 — Conexão Completa MCP V2 (Prompt 08)
+
+Após a homologação inicial acima (preservada intacta em `experiments/pixel-here-v2/`), todas as quatro lacunas técnicas registradas foram corrigidas no motor `Pixel Here` e a `TacticsRPG-CharacterFactory` recebeu integração nativa com o servidor MCP V2 global (`src/pixel-here-v2.mjs`, zero dependências npm externas, protocolo JSON-RPC 2.0 sobre stdio).
+
+### Lacunas da homologação inicial fechadas no motor
+
+1. **Validação de estilo (`validate_style_profile` / `apply_style_profile`):** o motor agora aceita diretamente tanto o `profile.json` resolvido da fábrica (`schemaVersion: 2`, `profiles: list[str]`, `rules`, `productionColors`, `sharedMaterials`, `referencePalette`) quanto o `pixel-here.style.json` plano (`soft_snap`), sem erro interno de tipo.
+2. **Transparência e fallback de materiais (`apply_style_profile`):** passou a distinguir explicitamente `alpha_binary_mask_preserved` de `alpha_byte_exact` (contando `partial_alpha_pixels_binarized`) e a listar todos os `material_fallbacks` e `warnings` quando algum material recai em `global_palette`.
+3. **Validação de personagem e biblioteca de movimentos (`validate_character_spec`):** passou a reportar a contagem exata de ossos do `.blend` reaberto (`65` para `tripo_universal` male/female, `33` para `quadruped`, `39` para `v2`, `19` para `v1`), aceitar diretamente qualquer `clip_id` dos **23 clipes** da Motion Library (incluindo `attack_bow_shot`, `attack_melee_slash`, `block_shield_guard`, `death_standing_slump`, ações *cozy* e variações de velocidade com `speed_scale`) e informar `distinct_poses_count` (roteando `idle_cycle` para 5 poses reais).
+4. **Tempos nativos no `ProductionBundle` (`export_production_bundle`):** agora recebe `clip_durations_ms`, recupera automaticamente `durations_ms` de `factory-manifest.json` ou `.aseprite` mestre e valida/bloqueia com erro explícito quando `require_durations=true` e algum clipe ficar sem durações coerentes. O verificador autônomo `verifyProductionBundle()` da fábrica continua bloqueando o bundle histórico `experiments/pixel-here-v2/structured` e aprova apenas bundles com SHA-256, ZIP e `durations_ms` íntegros.
+
+### Comandos CLI de conexão direta (`src/cli.mjs`)
+
+~~~powershell
+node src/cli.mjs pxh-discover
+node src/cli.mjs pxh-motions [--action ...] [--tag ...]
+node src/cli.mjs pxh-spec --race Orc --job Archer [--mannequin male|female|quadruped] [--out spec.json]
+node src/cli.mjs pxh-verify-bundle <pasta_bundle>
+node src/cli.mjs pxh-qualify --race Orc --job Archer --clip attack_bow_shot --speed 1.25 --out <pasta_saida>
+node --test test/pixel-here-v2-bridge.test.mjs test/pixel-here-qualification.test.mjs
+~~~
+
+> **Governança preservada:** a conexão MCP V2 nunca concede aprovação artística (`creatorApproval: "PENDING_CREATOR"`, `unityAuthorized: false`), nunca dispara treinamento nem geração externa e mantém intactas as âncoras congeladas (`dist/orc-v1/guardrails-v11/`) e as evidências históricas (`experiments/pixel-here-v2/`).
