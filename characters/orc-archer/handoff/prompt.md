@@ -1,6 +1,8 @@
+Consulte production-context.json e atualize com node src/cli.mjs production-resume --character orc-archer antes de produzir.
+
 # Pedido de criacao — orc-archer
 
-Etapa: concept. Criar candidato de conceito 2D para aprovacao e preencher identityProof1x; nao produzir lote de sprites/animacoes finais nesta etapa.
+Etapa: representative. Produzir pose-chave e UM clipe representativo em front_r (Idle) no Aseprite com duracoes reais e revisar a 1x antes de expandir o lote.
 
 Leia AGENTS.md e os documentos apontados em handoff.json. Abra e observe as imagens antes de gerar.
 
@@ -503,8 +505,6 @@ Todos os personagens novos e variantes devem seguir docs/IDLE_ART_STANDARD.md e 
   ]
 }
 ```
-
-
 # Padrão visual recomendado para orcs
 
 Decisão do criador em 13/12/2026. Aplicar a novos orcs e revisões, em qualquer Job. A única âncora de estilo é o OrcWarrior V11. O Brawler V4 ilustra a correção da cabeça careca. O coque da V3 foi rejeitado.
@@ -543,3 +543,7 @@ Usar um subconjunto dos tons, variar a proporção das cores ou adaptar materiai
 ## Alcance da confirmação
 
 O desvio visual por si só não gera `FAIL` técnico nem exige uma receita racial aprovada. Mantenha os requisitos obrigatórios do AGENTS.md, inclusive proporção adulta, contorno, luz, equipamento independente, Caminho B, Aseprite e gates. Se houver conflito obrigatório, siga a regra de conflito correspondente. A confirmação estética não concede aprovação de arte, treino ou promoção.
+
+## Cabeça e quedas
+
+Ao revisar um Orc careca, observe a curva superior do crânio até as têmporas, os olhos sob a sobrancelha e a continuidade entre orelhas, mandíbula e pescoço. Preserve a faixa do Brawler como tecido. Em queda, separe visualmente nuca, faixa e ombros. A direção do corpo e os pontos de apoio seguem a [projeção de cada vista](PIXEL_HERE_WORKFLOW.md#projeção-da-queda-e-anatomia-da-cabeça).

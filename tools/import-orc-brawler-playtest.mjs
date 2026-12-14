@@ -12,10 +12,11 @@ import { verifyReferences } from '../src/references.mjs';
 import { run } from '../src/cli.mjs';
 
 const isCLI = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
-const values = isCLI ? parseArgs({ options: { bald: { type: 'boolean' }, matte: { type: 'boolean' }, input: { type: 'string' }, check: { type: 'boolean' }, 'stage-quarantine': { type: 'boolean' } } }).values : {};
+const values = isCLI ? parseArgs({ options: { bald: { type: 'boolean' }, matte: { type: 'boolean' }, r3: { type: 'boolean' }, input: { type: 'string' }, check: { type: 'boolean' }, 'stage-quarantine': { type: 'boolean' } } }).values : {};
 if (values.matte && !values.bald) throw Error('--matte exige --bald');
-const quarantineFolder = values.matte ? 'OrcBrawlerV4Matte' : values.bald ? 'OrcBrawlerV4' : 'OrcBrawler';
-const characterId = 'orc-brawler', runtimeVisualId = 'OrcBrawler', build = values.matte ? 'playtest-v4-matte' : values.bald ? 'playtest-v4' : 'playtest-v3';
+if (values.r3 && !values.matte) throw Error('--r3 exige --bald --matte');
+const quarantineFolder = values.r3 ? 'OrcBrawlerV4R3' : values.matte ? 'OrcBrawlerV4Matte' : values.bald ? 'OrcBrawlerV4' : 'OrcBrawler';
+const characterId = 'orc-brawler', runtimeVisualId = 'OrcBrawler', build = values.r3 ? 'playtest-v4-r3' : values.matte ? 'playtest-v4-matte' : values.bald ? 'playtest-v4' : 'playtest-v3';
 const packageId = `${characterId}.${build}`;
 const prefix = `Assets/Resources/Characters/${runtimeVisualId}/`;
 const archiveRel = `characters/${characterId}/${build}`, buildRel = `dist/${characterId}/${build}`;

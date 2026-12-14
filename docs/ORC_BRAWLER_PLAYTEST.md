@@ -1,8 +1,8 @@
 # OrcBrawler desarmado · playtest V4
 
-## Revisão de transparência · V4 careca
+## Revisão da nuca e transparência · V4 R3 careca
 
-A quarentena ativa para a comparação no Editor passou a ser OrcBrawlerV4Matte. A V4 original continua arquivada. A correção substitui apenas Walk back_r F05 e atualiza o manifesto. Para verificar a instalação a partir do build da fábrica, use `node tools/import-orc-brawler-playtest.mjs --bald --matte --stage-quarantine`. Sem promoção.
+A quarentena ativa para a comparação no Editor passou a ser `OrcBrawlerV4R3` (`packageTreeSha256 = 4317de7dcee25826c8ff749f6274d575ba9352c3f142193388b36abf4f5ddbf3`). As entregas anteriores `OrcBrawler`, `OrcBrawlerV4` e `OrcBrawlerV4Matte` continuam preservadas. O pacote `playtest-v4-r3` soma a remoção do fundo preso em `Walk back_r F05` à reconstrução aprovada de trapézio, vinco cervical, crânio careca, orelha e faixa vinho em `Defeat front_r F04`. Para verificar ou reinstalar a partir do build da fábrica, use `node tools/import-orc-brawler-playtest.mjs --bald --matte --r3 --stage-quarantine`. Sem promoção.
 
 
 ## Revisão em 13/12/2026 · playtest-v4

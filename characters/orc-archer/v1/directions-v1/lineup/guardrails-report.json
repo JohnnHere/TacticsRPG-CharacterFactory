@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 2,
+  "contract": "Docs/Art/VISUAL_GUARDRAILS.md",
+  "createdAt": "2026-12-14T01:21:53.973Z",
+  "summary": {
+    "filesAudited": 4,
+    "PASS": 51,
+    "FAIL": 0,
+    "WARNING": 0,
+    "REQUIRES_ARTISTIC_REVIEW": 0
+  },
+  "failures": [],
+  "artisticReviewsRequired": [],
+  "warnings": [],
+  "motionChecks": [],
+  "files": [
+    {
+      "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+      "sha256": "d9b3fdc63ace104bb343fc880aaab54ad4b1427575e4a6b4675152a21f04033c",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 5463,
+        "semiAlpha": 0,
+        "transparent": 10921,
+        "uniqueColors": 15,
+        "bbox": {
+          "minX": 17,
+          "maxX": 110,
+          "minY": 9,
+          "maxY": 126,
+          "w": 94,
+          "h": 118
+        },
+        "footBand": {
+          "centroidX": 53.27,
+          "pixels": 55
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.169,
+          "p90": 0.375,
+          "avg": 0.187
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.645,
+          "avg": 0.438
+        },
+        "border": {
+          "total": 430,
+          "dark": 430,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -8.27,
+          "dy": -22.88
+        },
+        "materialBuckets": {
+          "greenTone": 0.3,
+          "neutralIron": 0.29,
+          "redCloth": 0.142,
+          "leatherWood": 0.268
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=5463"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=15 (max 48)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-8.27, dy:-22.88); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.438 (max 0.45)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_l_00.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    },
+    {
+      "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+      "sha256": "c59da148825210b03f320ee8e823ee2ad68616b5cf9388d103398f1821f400a4",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 5335,
+        "semiAlpha": 0,
+        "transparent": 11049,
+        "uniqueColors": 17,
+        "bbox": {
+          "minX": 24,
+          "maxX": 102,
+          "minY": 9,
+          "maxY": 126,
+          "w": 79,
+          "h": 118
+        },
+        "footBand": {
+          "centroidX": 82.37,
+          "pixels": 60
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.169,
+          "p90": 0.375,
+          "avg": 0.185
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.645,
+          "avg": 0.44
+        },
+        "border": {
+          "total": 401,
+          "dark": 401,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -7.21,
+          "dy": -18.19
+        },
+        "materialBuckets": {
+          "greenTone": 0.297,
+          "neutralIron": 0.292,
+          "redCloth": 0.14,
+          "leatherWood": 0.271
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=5335"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=17 (max 48)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-7.21, dy:-18.19); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.44 (max 0.45)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_back_r_00.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    },
+    {
+      "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+      "sha256": "84871c0065f34df3cce26a2d3dca5cdf99cbd3cc93f90f028c2ecbab9745529b",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 5259,
+        "semiAlpha": 0,
+        "transparent": 11125,
+        "uniqueColors": 23,
+        "bbox": {
+          "minX": 25,
+          "maxX": 102,
+          "minY": 9,
+          "maxY": 126,
+          "w": 78,
+          "h": 118
+        },
+        "footBand": {
+          "centroidX": 67.91,
+          "pixels": 121
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.169,
+          "p90": 0.375,
+          "avg": 0.185
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.645,
+          "avg": 0.436
+        },
+        "border": {
+          "total": 486,
+          "dark": 486,
+          "darkPct": 100,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -2.21,
+          "dy": -21.6
+        },
+        "materialBuckets": {
+          "greenTone": 0.265,
+          "neutralIron": 0.237,
+          "redCloth": 0.205,
+          "leatherWood": 0.293
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=5259"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=23 (max 48)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=100% (min 95%)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-2.21, dy:-21.6); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.436 (max 0.45)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_l_00.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    },
+    {
+      "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+      "sha256": "1c617d2a9726298caf17ad02a30b3f8d11833ab9017096664c49035e2071af83",
+      "kind": "character",
+      "metrics": {
+        "width": 128,
+        "height": 128,
+        "opaque": 5417,
+        "semiAlpha": 0,
+        "transparent": 10967,
+        "uniqueColors": 22,
+        "bbox": {
+          "minX": 24,
+          "maxX": 103,
+          "minY": 9,
+          "maxY": 126,
+          "w": 80,
+          "h": 118
+        },
+        "footBand": {
+          "centroidX": 55.86,
+          "pixels": 125
+        },
+        "lum": {
+          "p10": 0.057,
+          "p50": 0.156,
+          "p90": 0.323,
+          "avg": 0.177
+        },
+        "sat": {
+          "p50": 0.431,
+          "p90": 0.643,
+          "avg": 0.431
+        },
+        "border": {
+          "total": 489,
+          "dark": 473,
+          "darkPct": 96.7,
+          "brightPx": 0
+        },
+        "lightDelta": {
+          "dx": -7.44,
+          "dy": -21.66
+        },
+        "materialBuckets": {
+          "greenTone": 0.275,
+          "neutralIron": 0.249,
+          "redCloth": 0.211,
+          "leatherWood": 0.264
+        },
+        "speckles": []
+      },
+      "checks": [
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "rgba8",
+          "status": "PASS",
+          "detail": "colorType=6, depth=8"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "non-empty",
+          "status": "PASS",
+          "detail": "visiblePx=5417"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "binary-alpha",
+          "status": "PASS",
+          "detail": "semiAlphaPx=0 (requer 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "enclosed-matte",
+          "status": "PASS",
+          "detail": "Nenhuma ilha neutra suspeita detectada."
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "palette-budget",
+          "status": "PASS",
+          "detail": "colors=22 (max 48)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-dark",
+          "status": "PASS",
+          "detail": "darkBorder=96.7% (min 95%)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "outer-outline-no-bright",
+          "status": "PASS",
+          "detail": "brightBorderPx=0 (max 0)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "lighting-top-left",
+          "status": "PASS",
+          "detail": "lightDelta=(dx:-7.44, dy:-21.66); esperado dy<0 e dx<=1.5"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "speckle-islands",
+          "status": "PASS",
+          "detail": "0 pixels soltos"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "fg-contrast-anchor",
+          "status": "PASS",
+          "detail": "p10Lum=0.057 (max 0.08)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "fg-saturation-cap",
+          "status": "PASS",
+          "detail": "avgSat=0.431 (max 0.45)"
+        },
+        {
+          "file": "sprites/Idle/orc_archer_idle_front_r_00.png",
+          "kind": "character",
+          "check": "ground-pin",
+          "status": "PASS",
+          "detail": "bottom=126 (alvo 126)"
+        }
+      ]
+    }
+  ]
+}

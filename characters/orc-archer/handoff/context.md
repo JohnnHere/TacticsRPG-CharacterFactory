@@ -4,6 +4,10 @@
 
 ## Antes de responder a qualquer prompt
 
+**Recuperação automática da [memória de produção](docs/PRODUCTION_MEMORY.md).** Antes de iniciar uma ficha, execute `node src/cli.mjs context --race <raça> --job <Job>`. Para retomar, revisar, exportar ou avaliar promoção, execute `node src/cli.mjs production-resume --character <id>` e selecione `--version` quando necessário. Consulte as fontes indicadas, o último gate válido, as decisões, as exceções e os aprendizados pertinentes. O histórico de conversa e o contexto salvo no handoff podem estar desatualizados. Não gere arte para responder consultas documentais.
+
+Antes da operação, confronte o pedido com o contexto e use `conflict-check --operation <operação>`. Declare desvios visuais com `--deviation` e `--change`. O agente identifica conflitos em linguagem natural e deve aplicar a regra abaixo mesmo quando a CLI não os reconhecer. Só use `exception-record` após resposta explícita. Registre os novos fatos, hipóteses, rejeições, correções e pendências com `memory-add`, referenciando evidências locais. Mantenha aprovações em seus contratos próprios. Não grave memória em pacotes congelados.
+
 Considere o [fluxo permanente da Character Factory com o Pixel Here](docs/PIXEL_HERE_WORKFLOW.md). A fábrica conduz a produção e mantém o contexto do jogo. Use o MCP global pixel-here para o motor, Blender em segundo plano e acabamento. Consulte o fluxo completo antes de criar, revisar, retomar ou integrar arte. Perguntas e tarefas documentais não disparam geração.
 
 **Conflito com guardrail** — antes de executar, compare o pedido com estas regras, o fluxo, as decisões registradas e os gates do personagem. Se o pedido atropelar uma regra, suspenda a parte conflitante, cite a regra e a fonte, explique a consequência concreta, ofereça o caminho compatível e pergunte explicitamente se o criador confirma aquela exceção. Aguarde a resposta. A solicitação inicial, o silêncio e a pressa não são confirmação. Continue o trabalho independente seguro. Não peça nova confirmação de uma exceção já confirmada para o mesmo escopo.
@@ -16,7 +20,15 @@ Limite a exceção ao personagem, versão e etapa autorizados. Registre decisão
 > - **Governança separada:** aprovação de **referência de estilo visual** (`CREATOR_APPROVED` em 2026-12-02, única âncora de personagem aprovada para estilo) registrada em `config/frozen-anchors.json`, `config/golden-lineup.json` e `../TacticsRPG/Assets/Art/Quarantine/promoted-packages.json` separadamente de **Gate 3 PlayMode** (`PENDING_CREATOR`). Estados históricos `complete-v1`, `rear-recovery-v2` e `final-candidate-v10` permanecem preservados.
 > - **Perfil ativo padrão (`factory-manifest-v1`):** `new`, `outfit`, `prepare`, `validate`, `review`, `export` e `stage-quarantine` operam no contrato ativo; fixtures legadas de 97 slots requerem `--profile legacy`.
 
+**Revisão de conceitos externos.** Consulte [funções das referências e comparação C01/C02](docs/PIXEL_HERE_WORKFLOW.md#conceito-com-acabamento-externo). Confira o prompt efetivo e compare o bruto com a âncora, a anatomia disponível e o guia antes de recomendar aceite. Preserve o gate do criador.
+
 ## Identidade ativa e acervo atual
+
+**[Biblioteca de pares V1](docs/TRAINING_PAIRS.md).** Ao receber guias, registre os vínculos explícitos em `characters/<id>/source/training-pairs.json` e preserve os passes antes de substituir arquivos. Use `pairs-capture --id <id>` para rotas externas à CLI e `pairs-report` antes da revisão. Confira orientação, articulações, máscara, transformação, escala e chão. Um conceito bruto não equivale a um quadro final. Ausência de guia confiável impede formar um par. A curadoria separa aceite artístico, verificação geométrica, direitos e autorização específica de treino. Captura e exportação local nunca autorizam ingestão ou treino.
+
+**Homologação MCP V2.** Siga a [matriz de suporte e limites](docs/PIXEL_HERE_QUALIFICATION.md). Descubra as capacidades em cada sessão. Resolva o perfil artístico antes do rig, valide os contratos adequados e inspecione os quadros distintos antes do acabamento. Em todo clipe execute `audit_animation_consistency` com tempos reais e referências, preserve as incertezas e gere o relatório temporal. Compare com a auditoria de imagem e o mestre reaberto. Verifique ação, durações e hashes do bundle contra o manifesto da fábrica. Um job concluído ou PASS temporal isolado não concede aceite. O rig V2 continua experimental.
+
+**[Perfis de identidade V2](docs/STYLE_PROFILES_V2.md).** Consulte `styleProfiles` na memória e resolva a seleção disponível com `node src/cli.mjs style-profile --race Orc --job Archer` ou `--character <id>`. Separe regras do universo, raça, Job e indivíduo. O perfil é candidato e não ativa receita. A paleta de 27 tons é referência do Idle, sem obrigação de usar todas as cores. Não use o modo de referência exata como padrão de produção. Se houver conflito de herança, preserve o contrato superior e aplique a regra de consulta ao criador.
 
 - **Única âncora de estilo aprovada:** **`orc-v1.guardrails-v11` (Verde Warcraft / `OrcWarrior`)** em `dist/orc-v1/guardrails-v11/` e `../TacticsRPG/Assets/Resources/Characters/OrcWarrior/`. Não alterar seus 292 arquivos nem `.meta`/GUIDs.
 - **Mestres históricos V10 (`characters/orc-v1/source/aseprite/final-candidate-v10/`):** preservados intactos; avaliação empírica em `reports/v10-master-reuse-evaluation.json` comprovou que reconstruir V11 a partir de V10 preserva estrutura de 4 camadas mas diverge em 10/14 frames (`106 px`) da V11 instalada, motivo pelo qual V11 segue congelada e todo trabalho novo exige `.aseprite` editável com camadas e durações reais.
@@ -41,6 +53,10 @@ Limite a exceção ao personagem, versão e etapa autorizados. Registre decisão
 
 - **Fronteira dos repositórios:** esta pasta é a fábrica local do projeto irmão `../TacticsRPG`. O snapshot em `references/tacticsrpg/` é somente leitura (conferir via `node src/cli.mjs doctor`). Todo pacote novo entra exclusivamente via `stage-quarantine` → `../TacticsRPG/Assets/Art/Quarantine/<Id>/` → inspeção isolada (`QuarantinePreviewHarness.cs`) → decisão 6/6 + Gate 3 em `promoted-packages.json` (`CharacterPromotionGate.cs`).
 - **Comandos principais:** `doctor`, `editor-check`, `master-check`, `new`, `outfit`, `prepare`, `import`, `preview`, `validate`, `guardrails-check`, `lineup`, `review`, `export`, `stage-quarantine`, `sync`. Nunca chamar geração paga nem aprovar arte pelo criador.
+
+**Vãos internos.** Antes do aceite de sprites, aplique [a verificação de fundo preso](docs/PIXEL_HERE_WORKFLOW.md#fundo-preso-em-vãos-internos). Inspecione alertas `enclosed-matte` sobre fundos contrastantes. Corrija somente resíduos confirmados no mestre e valide o alfa após reabrir. Preserve os materiais legítimos e os passes históricos.
+
+**Padronização de poses.** Na revisão de Defeat, confira a [projeção por vista e os apoios](docs/PIXEL_HERE_WORKFLOW.md#projeção-da-queda-e-anatomia-da-cabeça). Compare botas, quadril, ombros, cabeça e mãos na mesma direção da V11, em 1× e zoom inteiro. Uma queda de perfil em lugar de uma diagonal exige revisão mesmo quando altura e chão passam. Confira a cabeça careca e a continuidade da faixa nos movimentos do Brawler.
 
 
 # Contrato visual derivado
@@ -1523,6 +1539,10 @@ Usar um subconjunto dos tons, variar a proporção das cores ou adaptar materiai
 ## Alcance da confirmação
 
 O desvio visual por si só não gera `FAIL` técnico nem exige uma receita racial aprovada. Mantenha os requisitos obrigatórios do AGENTS.md, inclusive proporção adulta, contorno, luz, equipamento independente, Caminho B, Aseprite e gates. Se houver conflito obrigatório, siga a regra de conflito correspondente. A confirmação estética não concede aprovação de arte, treino ou promoção.
+
+## Cabeça e quedas
+
+Ao revisar um Orc careca, observe a curva superior do crânio até as têmporas, os olhos sob a sobrancelha e a continuidade entre orelhas, mandíbula e pescoço. Preserve a faixa do Brawler como tecido. Em queda, separe visualmente nuca, faixa e ombros. A direção do corpo e os pontos de apoio seguem a [projeção de cada vista](PIXEL_HERE_WORKFLOW.md#projeção-da-queda-e-anatomia-da-cabeça).
 
 
 ---

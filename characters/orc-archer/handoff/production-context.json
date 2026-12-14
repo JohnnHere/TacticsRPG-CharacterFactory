@@ -1,0 +1,972 @@
+{
+  "schemaVersion": 1,
+  "root": "C:\\Users\\João Orlando\\Documents\\Projetos Unity\\TacticsRPG-CharacterFactory",
+  "character": {
+    "id": "orc-archer",
+    "runtime": "OrcArcher",
+    "race": "orc",
+    "job": "archer",
+    "current": "v1",
+    "versions": [
+      "v1"
+    ],
+    "blocked": false
+  },
+  "race": {
+    "id": "orc",
+    "name": "Orc",
+    "fantasy": "Fúria",
+    "cultureProposal": "Clãs e confederações, aliados e inimigos",
+    "bodyProfile": "Robusto",
+    "source": "references/tacticsrpg/Docs/GameDesign/RACES.md",
+    "status": "source-design-not-runtime"
+  },
+  "job": {
+    "id": "archer",
+    "name": "Archer",
+    "category": "Básica",
+    "role": "Distância",
+    "affinities": "Wood Elf,Felino / Catfolk",
+    "source": "references/tacticsrpg/Docs/GameDesign/JOB_CATALOG.md",
+    "status": "source-design-not-runtime",
+    "approvedVisualRecipe": null
+  },
+  "styleProfiles": {
+    "registry": "config/style-v2/profiles.json",
+    "schemaVersion": 2,
+    "profiles": [
+      "universe/tactics@1",
+      "race/orc@1",
+      "job/archer@1",
+      "character/orc-archer/v1@1"
+    ]
+  },
+  "production": {
+    "version": "v1",
+    "reviews": [
+      {
+        "at": "2026-12-13T23:29:54.764Z",
+        "gate": "concept",
+        "decision": "approved",
+        "reviewer": "Criador",
+        "evidence": "Aprovo o C02. Conceito Orc Archer V1. Original v1/C02/nano_raw.jpg SHA256 895ad34b1c7784d1b696b620316ff80e5428a0527d26f6429711a27bb14303c4",
+        "digest": "ba94a50b3fbe3a1f5fcd9c00a3684924a043e97838d6ba59f55771ba479e8f06",
+        "attestation": "Registro informado pelo operador; nao e autenticacao nem aprovacao por testes.",
+        "valid": true
+      },
+      {
+        "at": "2026-12-14T01:38:24.341Z",
+        "gate": "base",
+        "decision": "approved",
+        "reviewer": "Criador",
+        "evidence": "aprovo as vistas direcionais, agora faça o clipe representativo (directions-v1 SHA256SUMS)",
+        "digest": "e479bc960e84f8d8138cce4a2002bac02091e5d7ae865f500ac10c6a86dc94ff",
+        "attestation": "Registro informado pelo operador; nao e autenticacao nem aprovacao por testes.",
+        "valid": true
+      }
+    ],
+    "currentApprovals": [
+      "concept",
+      "base"
+    ],
+    "pixelHere": {
+      "version": "0.1.0",
+      "exposed": [
+        "mcp__pixel_here__anim_library_search",
+        "mcp__pixel_here__animate_lpc",
+        "mcp__pixel_here__animate_original_character",
+        "mcp__pixel_here__aseprite_pack",
+        "mcp__pixel_here__aseprite_unpack",
+        "mcp__pixel_here__audit_sprite",
+        "mcp__pixel_here__catalog_search",
+        "mcp__pixel_here__catalog_stats",
+        "mcp__pixel_here__doctor",
+        "mcp__pixel_here__generate_sprite",
+        "mcp__pixel_here__generate_turnaround",
+        "mcp__pixel_here__generate_variations",
+        "mcp__pixel_here__ingest_dataset",
+        "mcp__pixel_here__list_models",
+        "mcp__pixel_here__masterize_external_art",
+        "mcp__pixel_here__mirror_25d",
+        "mcp__pixel_here__postprocess_image",
+        "mcp__pixel_here__preflight_check",
+        "mcp__pixel_here__prepare_reference_guide",
+        "mcp__pixel_here__render_3d_chassis"
+      ],
+      "used": [
+        "prepare_reference_guide"
+      ],
+      "guideManifests": [
+        "characters/orc-archer/v1/C01/guia/prep_guide_manifest.json",
+        "characters/orc-archer/v1/C02/guia-archer/prep_guide_manifest.json",
+        "characters/orc-archer/v1/C02/guia/prep_guide_manifest.json",
+        "characters/orc-archer/v1/directions-v1/guides_4x/prep_guide_manifest.json",
+        "characters/orc-archer/v1/directions-v1/molds_guide/prep_guide_manifest.json",
+        "characters/orc-archer/v1/referencias/anatomia-v4/prep_guide_manifest.json",
+        "characters/orc-archer/v1/referencias/anatomia/prep_guide_manifest.json",
+        "characters/orc-archer/v1/referencias/estilo/prep_guide_manifest.json",
+        "characters/orc-archer/v1/surgical-v1/guia/prep_guide_manifest.json",
+        "characters/orc-archer/v1/surgical-v2/guia/prep_guide_manifest.json",
+        "characters/orc-archer/v1/surgical-v2/queda/prep_guide_manifest.json",
+        "characters/orc-archer/v1/surgical-v3/guia/prep_guide_manifest.json",
+        "characters/orc-archer/v1/surgical-v3/warrior/prep_guide_manifest.json"
+      ]
+    },
+    "pinnedRecipes": [],
+    "sources": [
+      "characters/orc-archer/character.json",
+      "characters/orc-archer/reviews.json",
+      "characters/orc-archer/assets.json",
+      "characters/orc-archer/brief.md",
+      "characters/orc-archer/v1/SESSAO.md",
+      "characters/orc-archer/v1/sha256.json",
+      "characters/orc-archer/v1/pixel-here.json"
+    ],
+    "lastGate": "base",
+    "pending": "representative",
+    "status": "PENDING_CREATOR",
+    "next": "Revisar pose e clipe representativo em 1×.",
+    "artifacts": [
+      {
+        "path": "characters/orc-archer/v1/C01/molde.blend",
+        "sha256": "489c6f7448c072841654dff31d28ac11fd70be7b00d2822c4da2d59c64265b15",
+        "inventory": "MATCH"
+      },
+      {
+        "path": "characters/orc-archer/v1/C01/nano.txt",
+        "sha256": "2bd82c22726b2e6a64ae0e49308c68932944729dd9d6f45b413211d5eb9ff21e",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/C01/nano_raw.jpg",
+        "sha256": "c3f4e8a9e348d4456b35e090a6a58fc8fa2c97d6f9bd35f2d618e0ff2913cf39",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/C01/nano_raw.png",
+        "sha256": "0762219828170753deb155270618ab954f63bf9da7dae9771d3e626c2f4d3377",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/C01/pose.json",
+        "sha256": "c11d3f936e5b5d084512171a7c4dc7a758e75b2c0d27c4c97b46624207aa74b5",
+        "inventory": "MATCH"
+      },
+      {
+        "path": "characters/orc-archer/v1/C02/molde.blend",
+        "sha256": "767427447118870c19d5580f18e4e5da0f78fddaa1bb6a950dbc400b11c574ea",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/C02/nano.txt",
+        "sha256": "6007586057f57086e7d5223fbcd362d9a6de6a8d2c3378da0a9a78f1d923cef5",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/C02/nano_raw.jpg",
+        "sha256": "895ad34b1c7784d1b696b620316ff80e5428a0527d26f6429711a27bb14303c4",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/C02/pose.json",
+        "sha256": "506693f1d3abe8e07d4dbebcfb52b06c5161fd6e5d72c647f2b720e37071e637",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/directions-v1/directions.blend",
+        "sha256": "41ea7865fe7bff3ff991f3adc641119589d2bd592a443e9cfd16a102038a635c",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/Defeat.aseprite",
+        "sha256": "1dc6cb32f906f63c7b2c4ea586deea18f4ed7dbc926e814e6ff5e631f0e74722",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/Idle.aseprite",
+        "sha256": "3a3b4a2be74b482af64b3c8f332b557c2112ba266594df2d24ae91eb8f2848c4",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/molde.blend",
+        "sha256": "a2cfcf29bf00d3e4d1d3648718519187ff2d75c03afa9e12f80ef5d521e8c4d8",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/nano.txt",
+        "sha256": "11427c4da86f6c00d1fe4266f2769caf5c2d8d19b9a7f9925650a944783f2aa6",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/pass-01/Defeat.aseprite",
+        "sha256": "5d4a2b89480d929d9c6c87a3bb8d84e5d85bd2f8466cc2f17f75aeaddeb65448",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/pass-01/Idle.aseprite",
+        "sha256": "506a0412f0994ac3c0f7ce6c8df67c5573b384449aa369219536503a90067a57",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v1/pose.json",
+        "sha256": "2823c0d5f8ea859ad7861bab7a58e7d5f1c920fcdefef0cfd030deb37997eff0",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v2/Defeat.aseprite",
+        "sha256": "1f33e9fc519bdb023043555f5c32344ea7d523c55df785407425a6aaa08181ed",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v2/Idle.aseprite",
+        "sha256": "6a0193217a3a45699000c86b8d5b8469b88d97eafda0d7a35e6ac36bc8978f5d",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v2/molde.blend",
+        "sha256": "35956055c8fa6fc62c65c4701eb27d172a49ab43da990e1de6cd352a8233d27a",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v2/nano.txt",
+        "sha256": "b3f7ad9bbae4caa484e2459723f54c7f7e3fa9aa2d58a53d1cd8c4bf3995fdb4",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v2/pass-01/Defeat.aseprite",
+        "sha256": "28ba01a6bb3e1985ba0205e4d9bd44af1aaa3f7a8b6de1957f0853fba0fabac8",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v2/pose.json",
+        "sha256": "90e285fdb9994693d04439bcdb3b8e83c9e35a459cca48018b43ebe41946ffea",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v3/Defeat.aseprite",
+        "sha256": "d1a8d9a1d509d0bc03027add60b6b7bf7b8edfa7cd70f5da17aac4e60afeced5",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v3/Idle.aseprite",
+        "sha256": "6a0193217a3a45699000c86b8d5b8469b88d97eafda0d7a35e6ac36bc8978f5d",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v3/molde.blend",
+        "sha256": "29348eb9ec21a86145c96248bbef372d3c8322ddb2b9bbd879c495326633b535",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v3/nano.txt",
+        "sha256": "cefc7a9c4359eb49b99748565e52f510acd3495498c53447092740d69dac3fb6",
+        "inventory": "UNLISTED"
+      },
+      {
+        "path": "characters/orc-archer/v1/surgical-v3/pose.json",
+        "sha256": "03832c60f7e09be9ea53b933aa784e14dfc8c24fa45c2b84b92fbe6b72d73a3c",
+        "inventory": "UNLISTED"
+      }
+    ],
+    "recordedFollowUp": {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "pending",
+      "confidence": "fact",
+      "text": "Revisão 2 com olhos realçados e nova queda 3D de 48 px. Sem falhas estritas, aviso de iluminação no Defeat.",
+      "source": "characters/orc-archer/v1/surgical-v2/SESSAO.md",
+      "sourceSha256": "0deb5c8ed442460896e3c9c1b50c20989b1ec250509f3624199e4d65b46b098d",
+      "stage": "base",
+      "next": "Aguardar aceite dos quadros surgical-v2 antes do lote e playtest.",
+      "schemaVersion": 1,
+      "at": "2026-12-14T00:06:51.450Z",
+      "id": "47318676-8451-41dc-b332-89e296be48ca"
+    },
+    "engineHistory": []
+  },
+  "candidates": [
+    {
+      "id": "orc-archer",
+      "runtime": "OrcArcher",
+      "race": "orc",
+      "job": "archer",
+      "current": "v1",
+      "versions": [
+        "v1"
+      ],
+      "blocked": false
+    }
+  ],
+  "recipes": {
+    "race": {
+      "active": null,
+      "candidate": {
+        "path": "recipes/races/orc.candidate.json",
+        "status": "candidate",
+        "source": "orc-v1"
+      }
+    },
+    "job": {
+      "active": null,
+      "candidate": null
+    }
+  },
+  "references": [
+    {
+      "role": "estilo",
+      "path": "references/tacticsrpg/Assets/Resources/Characters/OrcWarrior/Idle/orc_idle_front_r_00.png",
+      "packageId": "orc-v1.guardrails-v11",
+      "status": "CREATOR_APPROVED",
+      "available": true
+    },
+    {
+      "role": "anatomia",
+      "path": "characters/orc-brawler/playtest-v4/package/Idle/orc_idle_front_r_00.png",
+      "status": "experimental",
+      "race": "orc",
+      "available": true
+    },
+    {
+      "role": "movimento",
+      "path": "characters/orc-brawler/playtest-v3/evidence/blender/OrcBrawler.blend",
+      "status": "experimental",
+      "race": "orc",
+      "available": true
+    },
+    {
+      "role": "movimento",
+      "path": "characters/orc-brawler/playtest-v3/evidence/blender/timeline.json",
+      "status": "experimental",
+      "race": "orc",
+      "available": true
+    },
+    {
+      "role": "paleta",
+      "path": "characters/orc-brawler/playtest-v3/evidence/OrcWarrior_v11.gpl",
+      "status": "recomendada",
+      "race": "orc",
+      "available": true
+    },
+    {
+      "role": "calibração",
+      "path": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "status": "experimental",
+      "race": "orc",
+      "available": true
+    },
+    {
+      "role": "figurino",
+      "path": "characters/orc-archer/v1/brief.md",
+      "status": "proposta",
+      "race": "orc",
+      "job": "archer",
+      "available": true
+    }
+  ],
+  "constraints": [
+    "AGENTS.md",
+    "docs/PIXEL_HERE_WORKFLOW.md",
+    "docs/WORKFLOW.md",
+    "docs/RECIPES.md",
+    "docs/ARTISTIC_QUALITY_GATES.md",
+    "config/golden-lineup.json",
+    "config/frozen-anchors.json",
+    "config/master-materials.json",
+    "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS.md",
+    "references/tacticsrpg/Docs/Art/VISUAL_GUARDRAILS_EXTENDED_DOMAINS.md",
+    "references/tacticsrpg/Docs/Art/AUDITORIA_ANTI_AI_SLOP_PERSONAGENS.md"
+  ],
+  "rules": [
+    {
+      "id": "orc-standard",
+      "source": "docs/ORC_VISUAL_STANDARD.md",
+      "impact": "Alterar pele, porte ou personalização muda a leitura do Orc.",
+      "alternative": "Preservar a paleta de partida, porte robusto e cabeça careca.",
+      "race": "orc"
+    },
+    {
+      "id": "surgical-gate",
+      "source": "AGENTS.md",
+      "impact": "Um lote antes da revisão propaga erros de pose.",
+      "alternative": "Revisar apenas Idle e uma ação 3D junto ao Warrior."
+    },
+    {
+      "id": "external-finish",
+      "source": "docs/PIXEL_HERE_WORKFLOW.md",
+      "impact": "O acabamento pode consolidar falhas de articulação.",
+      "alternative": "Inspecionar o molde 3D e corrigir as poses primeiro."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "soco",
+      "confidence": "fact",
+      "kind": "calibration",
+      "text": "Soco front_r V3. Conferir a projeção do ombro, cotovelo e punho direitos nos cinco quadros. O pico F02 consta no manifesto 3D. O pitch de 26° desse ensaio histórico fica fora do padrão atual de 35° a 40°. Não herdar a câmera do ensaio.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true,
+      "historicalPitch": 26,
+      "projection": [
+        {
+          "id": "attack_unarmed_front_r_00",
+          "right_arm_128": {
+            "shoulder": [
+              43.52,
+              39.14
+            ],
+            "elbow": [
+              34.38,
+              59.65
+            ],
+            "fist": [
+              37.67,
+              82.94
+            ]
+          }
+        },
+        {
+          "id": "attack_unarmed_front_r_01",
+          "right_arm_128": {
+            "shoulder": [
+              43.26,
+              37.31
+            ],
+            "elbow": [
+              25.16,
+              49.55
+            ],
+            "fist": [
+              27.66,
+              68.74
+            ]
+          }
+        },
+        {
+          "id": "attack_unarmed_front_r_02",
+          "right_arm_128": {
+            "shoulder": [
+              57.04,
+              39.98
+            ],
+            "elbow": [
+              79.31,
+              49.86
+            ],
+            "fist": [
+              103.57,
+              59.39
+            ]
+          }
+        },
+        {
+          "id": "attack_unarmed_front_r_03",
+          "right_arm_128": {
+            "shoulder": [
+              53.66,
+              39.19
+            ],
+            "elbow": [
+              70.75,
+              51.61
+            ],
+            "fist": [
+              94.39,
+              63.52
+            ]
+          }
+        },
+        {
+          "id": "attack_unarmed_front_r_04",
+          "right_arm_128": {
+            "shoulder": [
+              44.32,
+              37.95
+            ],
+            "elbow": [
+              36.38,
+              58.09
+            ],
+            "fist": [
+              41.57,
+              80.74
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "encurtamento",
+      "confidence": "hypothesis",
+      "kind": "problem",
+      "text": "Encurtamento visual do braço pode decorrer da projeção da câmera. Conferir comprimentos em 3D e alcance projetado antes de alongar o membro. Não há laudo de causa.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true
+    },
+    {
+      "id": "guarda",
+      "confidence": "hypothesis",
+      "kind": "problem",
+      "text": "Abertura excessiva da guarda pode prejudicar a leitura. Conferir a mão livre e o retorno em 1×. A trajetória direita sozinha não comprova esse defeito.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/prior/anim_surgical_attack_unarmed_v3/guides_3d/mode1_3d_b1/renders_3d/render_manifest.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true
+    },
+    {
+      "id": "acessorios",
+      "confidence": "fact",
+      "kind": "correction",
+      "text": "Alterações de acessórios exigiram retoques na braçadeira, na tira e na ombreira. Conferir lado anatômico e continuidade por vista.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true
+    },
+    {
+      "id": "coque",
+      "confidence": "confirmed",
+      "kind": "rejection",
+      "text": "O criador rejeitou o coque. Consultar a revisão careca V4 com faixa preservada. Não herdar o penteado da V3.",
+      "source": "characters/orc-brawler/playtest-v4/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v4",
+      "race": "orc",
+      "job": "brawler",
+      "available": true
+    },
+    {
+      "id": "luz",
+      "confidence": "fact",
+      "kind": "measurement",
+      "text": "A luminosidade média difere por ação mesmo com paleta compartilhada. Comparar luma de pixels opacos antes dos efeitos de jogo.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/qa/pixel-here.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true,
+      "measurements": {
+        "meanLumaOrder": [
+          "OrcWarrior",
+          "OrcBrawler"
+        ],
+        "meanLuma255": {
+          "Idle": [
+            43.399,
+            43.37
+          ],
+          "Walk": [
+            45.456,
+            45.26
+          ],
+          "AttackUnarmed": [
+            41.47,
+            41.818
+          ],
+          "Hit": [
+            44.824,
+            44.316
+          ],
+          "Defeat": [
+            45.365,
+            45.405
+          ]
+        }
+      }
+    },
+    {
+      "id": "paleta",
+      "confidence": "confirmed",
+      "kind": "race-rule",
+      "text": "Usar a paleta compartilhada do Idle V11 como ponto de partida. Confirmar desvios marcantes sem exigir os 27 tons em cada imagem.",
+      "source": "docs/ORC_VISUAL_STANDARD.md",
+      "character": "orc-v1",
+      "version": "guardrails-v11",
+      "race": "orc",
+      "job": "warrior",
+      "available": true
+    },
+    {
+      "id": "revisao-3d",
+      "confidence": "confirmed",
+      "kind": "workflow",
+      "text": "Revisar o molde 3D antes do acabamento externo. Corrigir apoio, articulações e perspectiva na fonte.",
+      "source": "docs/PIXEL_HERE_WORKFLOW.md",
+      "available": true
+    },
+    {
+      "id": "pranchas",
+      "confidence": "recommendation",
+      "kind": "workflow",
+      "text": "Verificar o fatiamento de pranchas antes de gerar. Walk e ações da V3 usam grades específicas. Não presumir suporte do MCP a todas as grades.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true
+    },
+    {
+      "id": "mestres",
+      "confidence": "recommendation",
+      "kind": "workflow",
+      "text": "Preservar o Blender editável e os mestres Aseprite. Conferir poses após reabertura e usar o manifesto para tempos.",
+      "source": "characters/orc-brawler/playtest-v3/evidence/provenance.json",
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "available": true
+    },
+    {
+      "id": "archer",
+      "confidence": "fact",
+      "kind": "problem",
+      "text": "O conceito C01 chegou em JPEG com sombras suavizadas. Consultar a proveniência do PNG e revisar acabamento e perspectiva antes do aceite.",
+      "source": "characters/orc-archer/v1/C01/nano.txt",
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "available": true
+    },
+    {
+      "id": "archer-job",
+      "confidence": "recommendation",
+      "kind": "job-rule",
+      "text": "Verificar leitura do Archer desarmado pelo corte do gibão, braçal e postura. O figurino de C01 ainda é proposta.",
+      "source": "characters/orc-archer/v1/brief.md",
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "available": true
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "Homologação retrospectiva localizou o bruto histórico C01. Sem clipe nativo para auditoria temporal. O conceito continua aguardando decisão do criador.",
+      "source": "docs/PIXEL_HERE_QUALIFICATION.md",
+      "sourceSha256": "e7c93298f20facfc0c3772947b82fee286ecc00fcb57271f128e5a80392df1c0",
+      "stage": "concept",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:21:53.895Z",
+      "id": "69e849e0-5cb6-4bf5-8c7a-93a66b9ae25c",
+      "available": true,
+      "sourceMatches": true
+    },
+    {
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "TrainingPair V1. 88 vínculos candidatos, 40 quadros reutilizados excluídos, 59 alertas geométricos e 29 pendentes. Conferir Defeat e AttackUnarmed_back_l_01. Nenhuma elegibilidade ou autorização de treino.",
+      "source": "docs/TRAINING_PAIRS.md",
+      "sourceSha256": "93a56ebd8d3e5d853927d93c88a8ed871a8cc18cc380a440dec9560f1ffc9984",
+      "stage": "review",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:32:21.599Z",
+      "id": "bb3d2903-18f2-4be6-ab94-10aefa692753",
+      "available": true,
+      "sourceMatches": true
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "TrainingPair V1 preserva C01 como RAW sem índice runtime e sem pixel art final. Aguardar aprovação do conceito antes de gerar quadros. Nenhuma autorização de treino.",
+      "source": "docs/TRAINING_PAIRS.md",
+      "sourceSha256": "93a56ebd8d3e5d853927d93c88a8ed871a8cc18cc380a440dec9560f1ffc9984",
+      "stage": "concept",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:32:21.846Z",
+      "id": "7b63b851-aac0-4a7b-b017-254007097ec9",
+      "available": true,
+      "sourceMatches": true
+    },
+    {
+      "character": "orc-brawler",
+      "version": "playtest-v3",
+      "race": "orc",
+      "job": "brawler",
+      "kind": "lesson",
+      "confidence": "recommendation",
+      "text": "Benchmark V2. Avaliar Local V2 para prototipagem e rota externa supervisionada para acabamento. Revisar a queda 3D e o contraste facial. Resultado limitado ao Brawler histórico. Decisão do criador pendente, sem mudança de receita.",
+      "source": "experiments/benchmark-v2/REPORT.md",
+      "sourceSha256": "db9a53fa911a1a0dbb339ff34be66bcc61de00bab6637c5352aa6bc1e0de5350",
+      "stage": "review",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:44:33.464Z",
+      "id": "bfdcc1de-6bc4-4583-9bb7-326cddd29b3b",
+      "available": true,
+      "sourceMatches": true
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "Criador elogiou C02. Mesma AN e referências artísticas do C01. Mudaram ordem, texto efetivo, câmera, musculatura, pose e capuz. Separar estilo, anatomia e guia, pedir redesenho de mãos e botas e comparar antes do aceite. Causa individual não isolada.",
+      "source": "docs/PIXEL_HERE_WORKFLOW.md",
+      "sourceSha256": "c8e230a8d9771c0cf1410e7de549cf6923c7197495e9a78c5f42b7b9ce7d76c6",
+      "stage": "concept",
+      "next": "Manter decisão do conceito pendente e conferir distinção do Archer sem arma.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T22:46:43.523Z",
+      "id": "2e1548e8-a1b0-4308-9a1c-8fa420665c13",
+      "available": true,
+      "sourceMatches": false
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "Idle F00 contém vão transparente confirmado após reabrir o mestre. O intermediário reteve 77 pixels cinza. Guardrail enclosed-matte e comparação sobre dois fundos.",
+      "source": "reports/matte-review/results.json",
+      "sourceSha256": "10ea78e1e38fff583c4b169caae33efbf685e47fc06e72ba253b58e424f77e03",
+      "stage": "base",
+      "next": "Usar o Idle.png da raiz surgical-v1 na revisão dos dois quadros.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T23:38:45.298Z",
+      "id": "92a882db-e5d8-4159-88a2-3695771ecea8",
+      "available": true,
+      "sourceMatches": true
+    }
+  ],
+  "records": [
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "Homologação retrospectiva localizou o bruto histórico C01. Sem clipe nativo para auditoria temporal. O conceito continua aguardando decisão do criador.",
+      "source": "docs/PIXEL_HERE_QUALIFICATION.md",
+      "sourceSha256": "e7c93298f20facfc0c3772947b82fee286ecc00fcb57271f128e5a80392df1c0",
+      "stage": "concept",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:21:53.895Z",
+      "id": "69e849e0-5cb6-4bf5-8c7a-93a66b9ae25c"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "TrainingPair V1 preserva C01 como RAW sem índice runtime e sem pixel art final. Aguardar aprovação do conceito antes de gerar quadros. Nenhuma autorização de treino.",
+      "source": "docs/TRAINING_PAIRS.md",
+      "sourceSha256": "93a56ebd8d3e5d853927d93c88a8ed871a8cc18cc380a440dec9560f1ffc9984",
+      "stage": "concept",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:32:21.846Z",
+      "id": "7b63b851-aac0-4a7b-b017-254007097ec9"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "rejection",
+      "confidence": "fact",
+      "text": "Criador criticou a distância estética do C01 frente ao Warrior e Brawler. Revisão ARTISTIC_REVISION_REQUIRED. Escorço elevado, mãos simplificadas, couro sem leitura e acabamento volumétrico.",
+      "source": "characters/orc-archer/v1/C01/nano_raw.png",
+      "sourceSha256": "0762219828170753deb155270618ab954f63bf9da7dae9771d3e626c2f4d3377",
+      "stage": "concept",
+      "next": "Rever molde e comparar com V11 e V4 antes de reapresentar conceito. Sem avanço ao gate cirúrgico.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T21:56:06.220Z",
+      "id": "f3ead15e-44f5-4011-b6cd-963dfb3c4419"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "correction",
+      "confidence": "fact",
+      "text": "C02 preparado com ombros e braços reforçados, câmera a 35 graus e capuz abaixado. Solicitado Nano Banana A2. C01 preservado.",
+      "source": "characters/orc-archer/v1/C02/SESSAO.md",
+      "sourceSha256": "b6da4838f55339a687aadc252b872ffb84771843b4c573b25586faf821f0076c",
+      "stage": "concept",
+      "next": "Conferir retorno e comparar com Warrior V11 e Brawler V4 antes de avançar.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T22:02:54.282Z",
+      "id": "91721506-1b44-4ab2-9aa9-5e55de25ed82"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "pending",
+      "confidence": "fact",
+      "text": "C02 entregue pela AN após cota A2 e falha de sessão A1. JPEG bruto 1024, VISUAL_REVIEW_REQUIRED. Comparado com V11, V4 e C01. Rever distinção do Job e capuz fundido à gola.",
+      "source": "characters/orc-archer/v1/C02/SESSAO.md",
+      "sourceSha256": "de28b2ac17d346d0a072bcf29de9d9834bf2b7b93287d3dc6f2b43cb629e611e",
+      "stage": "concept",
+      "next": "Aguardar decisão do criador sobre C02 antes dos dois quadros.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T22:20:27.468Z",
+      "id": "19b8d2cc-1d21-4318-8316-db81e40d31d6"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "Criador elogiou C02. Mesma AN e referências artísticas do C01. Mudaram ordem, texto efetivo, câmera, musculatura, pose e capuz. Separar estilo, anatomia e guia, pedir redesenho de mãos e botas e comparar antes do aceite. Causa individual não isolada.",
+      "source": "docs/PIXEL_HERE_WORKFLOW.md",
+      "sourceSha256": "c8e230a8d9771c0cf1410e7de549cf6923c7197495e9a78c5f42b7b9ce7d76c6",
+      "stage": "concept",
+      "next": "Manter decisão do conceito pendente e conferir distinção do Archer sem arma.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T22:46:43.523Z",
+      "id": "2e1548e8-a1b0-4308-9a1c-8fa420665c13"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "pending",
+      "confidence": "fact",
+      "text": "C02 aprovado em reviews.json. Criador exige revisão do Idle F00 e Defeat F04 antes do lote. Dois mestres e equipamentos separados em revisão. Alerta de iluminação na queda.",
+      "source": "characters/orc-archer/v1/surgical-v1/SESSAO.md",
+      "sourceSha256": "61cc3dbd124529b210e751d63773468cd8056e18675fb156c440c8593e1790eb",
+      "stage": "base",
+      "next": "Aguardar aceite cirúrgico e seguir para base e vistas antes dos clipes e playtest.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T23:35:04.319Z",
+      "id": "dd0a4f91-04d2-47d3-97da-dd868c117b07"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "lesson",
+      "confidence": "fact",
+      "text": "Idle F00 contém vão transparente confirmado após reabrir o mestre. O intermediário reteve 77 pixels cinza. Guardrail enclosed-matte e comparação sobre dois fundos.",
+      "source": "reports/matte-review/results.json",
+      "sourceSha256": "10ea78e1e38fff583c4b169caae33efbf685e47fc06e72ba253b58e424f77e03",
+      "stage": "base",
+      "next": "Usar o Idle.png da raiz surgical-v1 na revisão dos dois quadros.",
+      "schemaVersion": 1,
+      "at": "2026-12-13T23:38:45.298Z",
+      "id": "92a882db-e5d8-4159-88a2-3695771ecea8"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "rejection",
+      "confidence": "fact",
+      "text": "Criador rejeitou a queda alta com mão junto ao rosto e a ausência de leitura dos olhos do Archer. Reiterou revisão dos dois quadros antes do lote.",
+      "source": "characters/orc-archer/v1/surgical-v1/review.html",
+      "sourceSha256": "88e24a6d59c76b99a4bd6c9d12055443f554db7e79431dfa215a8d0e336ba0bf",
+      "stage": "base",
+      "next": "Reapresentar Idle e Defeat corrigidos.",
+      "schemaVersion": 1,
+      "at": "2026-12-14T00:04:26.942Z",
+      "id": "53b2cd2e-e8ca-4a81-8867-eafebca2f139"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "pending",
+      "confidence": "fact",
+      "text": "Revisão 2 com olhos realçados e nova queda 3D de 48 px. Sem falhas estritas, aviso de iluminação no Defeat.",
+      "source": "characters/orc-archer/v1/surgical-v2/SESSAO.md",
+      "sourceSha256": "0deb5c8ed442460896e3c9c1b50c20989b1ec250509f3624199e4d65b46b098d",
+      "stage": "base",
+      "next": "Aguardar aceite dos quadros surgical-v2 antes do lote e playtest.",
+      "schemaVersion": 1,
+      "at": "2026-12-14T00:06:51.450Z",
+      "id": "47318676-8451-41dc-b332-89e296be48ca"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "correction",
+      "confidence": "fact",
+      "text": "Rejeitada queda de perfil. F04 em diagonal refeito no Blender e masterizado. Projeção comparada à V11 nas 16 faixas.",
+      "source": "characters/orc-archer/v1/surgical-v3/SESSAO.md",
+      "sourceSha256": "be002744bf68c636b4f5d2cf9305dced488f2b6f78de2cebae68dfb4eaaa793e",
+      "stage": "base",
+      "next": "Aguardar aprovação de surgical-v3 pelo criador antes de avançar. Sem playtest novo.",
+      "schemaVersion": 1,
+      "at": "2026-12-14T00:19:05.858Z",
+      "id": "dffcfa2e-d58e-4445-8757-b837f3f129ca"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "decision",
+      "confidence": "fact",
+      "text": "Criador considerou boa a queda de surgical-v3. Preservar Defeat front_r F04. Comentário limitado à queda.",
+      "source": "characters/orc-archer/v1/surgical-v3/Defeat.png",
+      "sourceSha256": "a52b3f69d745a0b3ab8cae9bab1eea4bb153cd824e6a5c21a1c43eece051a7d3",
+      "stage": "base",
+      "next": "Aguardar aceite do conjunto antes do lote.",
+      "schemaVersion": 1,
+      "at": "2026-12-14T00:28:40.769Z",
+      "id": "ad5e41d5-b1bb-4196-b0dd-c188188fe3c9"
+    },
+    {
+      "character": "orc-archer",
+      "version": "v1",
+      "race": "orc",
+      "job": "archer",
+      "kind": "decision",
+      "confidence": "fact",
+      "text": "Criador aprovou os dois quadros cirurgicos (surgical-v3). Produzidas e importadas as 4 vistas direcionais (front_r, front_l, back_r, back_l) sem espelhamento (validate directions 62 PASS/0 FAIL, guardrails 51 PASS/0 FAIL) + icones 96x96 independentes trail-bow-icon e trail-arrow-icon (7/7 PASS).",
+      "source": "characters/orc-archer/v1/directions-v1/SESSAO.md",
+      "sourceSha256": "1863a7bbdf2169468acff549018656cf78973562c875d55e62a096cf8ab9060c",
+      "stage": "base",
+      "next": "Aguardar aprovacao de Gate base (4 vistas) e decisao sobre Gate representative vs excecao de lote completo para o playtest.",
+      "schemaVersion": 1,
+      "at": "2026-12-14T01:23:19.144Z",
+      "id": "7b81d9e8-6701-423f-9948-a4d62a1d53ac"
+    }
+  ]
+}
